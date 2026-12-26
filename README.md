@@ -292,6 +292,10 @@ outcomes are not redistributed; download them from TCIA and join on `patient_id`
 The scripts in [`scripts/`](scripts/) are the **exact files used, byte for byte**, with the file paths of the
 author's machine at the top of each (edit them for your layout).
 
+They are grouped by stage: `1_data_prep/` (steps 1–2), `2_measurement/` (steps 3–4 and QC), `3_analysis/`
+(steps 5–8) and `4_figures/` (step 9). The folders were added after the model was fixed; the files' contents are
+unchanged, and `sha256sum -c model/SHA256SUMS` verifies them at their new paths.
+
 | Step | Script(s) | Output |
 |---|---|---|
 | 1. Download from TCIA | `tcia_download_clean.py`, `select_acrin_pretreatment.py`, `download_nsclc_radiomics.py`, `reorganize_nsclc_radiomics.py` | DICOM |
@@ -301,7 +305,7 @@ author's machine at the top of each (edit them for your layout).
 | 5. Development, sensitivity, QC | `analyze.py`, `sensitivity.py`, `qc_dice.py`, `qc_outliers.py` | `results/` |
 | 6. Fix the model | `freeze_model.py` | `model/lung1_frozen_2026-12-23.json` |
 | 7. External test | `validate_external.py --cohort radiogenomics` / `acrin` | `results/validation_*.md` |
-| 8. Exploratory, post hoc | `pooled.py`, `fair_lr.py`, `posthoc_round1.py` | `results/` |
+| 8. Exploratory, post hoc | `pooled.py`, `posthoc_round1.py` | `results/` |
 | 9. Figures | `make_figures_tex.py`, `figstyle.py` | `figures/` |
 
 **Software:** Python 3.11.18 · TotalSegmentator 2.18.0 (nnU-Net v2 2.9.0, PyTorch 2.6.0) · lifelines 0.30.3 ·
@@ -316,10 +320,10 @@ pandas 2.3.3 · numpy 2.4.6 · scipy 1.17.1 · nibabel 5.5.0 · matplotlib 3.11.
 ct-bodycomp-nsclc/
 ├── src/ctbodycomp/   installable package: measure · model · CLI · fixed model file
 ├── model/            fixed model + SHA256SUMS
-├── scripts/          exact study code, in run order
+├── scripts/          exact study code: 1_data_prep → 2_measurement → 3_analysis → 4_figures
 ├── data/             per-patient CT measurements · arm position · analysis sets · acquisition summary
 ├── results/          every result report: validation, sensitivity, pooled, post hoc, QC
-├── figures/          main and supplementary figures (PNG + vector PDF)
+├── figures/          the figures shown on these pages
 ├── docs/             METHODS.md · RESULTS.md · dated protocol log · data dictionary
 ├── examples/         quickstart.py
 └── tests/            reproduction tests (run on every push)
@@ -333,9 +337,9 @@ ct-bodycomp-nsclc/
 
 | Skill | Where to see it |
 |---|---|
-| **Medical image analysis at scale**: automated segmentation and quantitative CT on 873 scans from three public collections | [`scripts/extract.py`](scripts/extract.py), [`figures/fig2_measurements.png`](figures/fig2_measurements.png) |
+| **Medical image analysis at scale**: automated segmentation and quantitative CT on 873 scans from three public collections | [`scripts/2_measurement/extract.py`](scripts/2_measurement/extract.py), [`figures/fig2_measurements.png`](figures/fig2_measurements.png) |
 | **Study design and prespecification**: development, fixing, blind external testing, dated decision log | [`docs/protocol_log.md`](docs/protocol_log.md), [`model/`](model/) |
-| **Survival statistics**: Cox models, likelihood-ratio tests, optimism-corrected C-index, calibration slope, power | [`scripts/analyze.py`](scripts/analyze.py), [`scripts/validate_external.py`](scripts/validate_external.py) |
+| **Survival statistics**: Cox models, likelihood-ratio tests, optimism-corrected C-index, calibration slope, power | [`scripts/3_analysis/analyze.py`](scripts/3_analysis/analyze.py), [`scripts/3_analysis/validate_external.py`](scripts/3_analysis/validate_external.py) |
 | **Critical analysis of a negative result**: acquisition protocol, arm position, kernel, case mix | [`results/posthoc_round1.md`](results/posthoc_round1.md), [`data/acquisition_by_cohort.csv`](data/acquisition_by_cohort.csv) |
 | **Reproducible research software**: installable package, tests that reproduce the paper's numbers, continuous integration | [`src/ctbodycomp/`](src/ctbodycomp/), [`tests/`](tests/) |
 

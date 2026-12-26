@@ -116,14 +116,8 @@ The rule was revised twice, **both times before any ACRIN outcome was analyzed**
   are acquired without IV contrast and usually with the arms up.
 - **v3 (2026-12-24):** for 7 patients the "most slices" tie-break had picked the **abdominal** part of a
   chest/abdomen/pelvis exam (no T4 vertebra, only the lung bases). The chosen CT must now contain the T4
-  vertebra and the lungs. Supplementary figure S1 shows every affected patient:
-
-![ACRIN rule v3 cases](../figures/figS1_rulev3.png)
-
-*Supplementary figure S1. Coronal slice of the CT used for each patient affected by rule v3. Blue: lung outline
-from TotalSegmentator. Dashed: the T4 mid-slice where muscle and fat are measured. The bottom line gives slices ×
-thickness. ACRIN-024 and -184 needed the "last resort" (a 200–249 mm series); ACRIN-024 has its lung bases cut
-off, so its emphysema value is set to missing.*
+  vertebra and the lungs. Two patients (ACRIN-024 and -184) needed a "last resort" 200–249 mm series; ACRIN-024
+  has its lung bases cut off, so its emphysema value is set to missing.
 
 All DICOM series were converted to NIfTI in Hounsfield units (HU) with exact duplicate slices removed and any
 conflicting duplicates treated as an error.
@@ -158,7 +152,7 @@ red = skeletal muscle, yellow = subcutaneous and chest-wall fat, green = vertebr
 arms down: the humerus (pink) lies in the slice, so arm muscle and fat would be counted; such scans were excluded.
 **d** Key with the exact HU windows.*
 
-| # | Marker | Exact definition (from [`extract.py`](../scripts/extract.py)) | Why it might matter |
+| # | Marker | Exact definition (from [`extract.py`](../scripts/2_measurement/extract.py)) | Why it might matter |
 |---|---|---|---|
 | 1 | **Emphysema** | % of lung voxels below −950 HU (%LAA−950). Lung = TotalSegmentator lung lobes, minus the tumor and a 5 mm margin where a tumor mask exists. Entered as log(1 + %). | marker of COPD and smoking damage |
 | 2 | **T4 muscle area** (cm²) | area of TotalSegmentator "skeletal muscle" voxels between −29 and +150 HU on the T4 mid-slice | low muscle mass (sarcopenia) |
@@ -180,7 +174,7 @@ stops above it. L3 was fully inside the scan in only **3%** of Lung1 scans and 9
   DICOM header recorded a contrast agent. Headers alone were unreliable: no Lung1 header recorded contrast,
   yet the images showed 94 enhanced scans. The contrast flag enters every model as a covariate.
 - **Arm position.** If the humerus covers more than 0.5 cm² on either side of the T4 mid-slice, the arms are down
-  ([`arm_position.py`](../scripts/arm_position.py)). Then arm muscle and fat lie in the slice and inflate markers 2–4.
+  ([`arm_position.py`](../scripts/2_measurement/arm_position.py)). Then arm muscle and fat lie in the slice and inflate markers 2–4.
   These scans were excluded from all primary analyses.
 
 **Secondary marker: coronary calcium.** An Agatston-type score inside the coronary-artery mask dilated by 2 mm
@@ -193,7 +187,7 @@ part of the model.
 
 **Segmentation accuracy.** Lung1 comes with manual radiotherapy contours of the lungs, heart, spinal cord and
 esophagus. TotalSegmentator was compared with them using the Dice coefficient (1 = perfect overlap)
-([`qc_dice.py`](../scripts/qc_dice.py), [`qc_dice_lung1.csv`](../data/qc_dice_lung1.csv)):
+([`qc_dice.py`](../scripts/2_measurement/qc_dice.py), [`qc_dice_lung1.csv`](../data/qc_dice_lung1.csv)):
 
 ![Dice](../figures/figS2_dice.png)
 
@@ -205,7 +199,7 @@ failures (S1 in [`sensitivity.md`](../results/sensitivity.md)) is identical to t
 The lower esophagus values are expected: it is a thin tube and manual contours of it vary between observers.
 
 **Outliers.** Every Lung1 value more than 3 SD from the mean (12 patients) was reviewed on the images **before the
-model was fixed**, and a sensitivity analysis excluded them ([`qc_outliers.py`](../scripts/qc_outliers.py),
+model was fixed**, and a sensitivity analysis excluded them ([`qc_outliers.py`](../scripts/2_measurement/qc_outliers.py),
 [`sensitivity.md`](../results/sensitivity.md)).
 
 ---
@@ -244,7 +238,7 @@ came from PET/CT, where the arms are often down.
 ## 8. Building the model in Lung1
 
 Survival was analyzed with **Cox proportional hazards models** (Python `lifelines`, small ridge penalty 0.01 for
-numerical stability) ([`analyze.py`](../scripts/analyze.py)).
+numerical stability) ([`analyze.py`](../scripts/3_analysis/analyze.py)).
 
 Three nested models were fitted in Lung1:
 
@@ -295,7 +289,7 @@ On **2026-12-23**, before the ACRIN 6668 outcomes were analyzed:
 
 - the means, SDs and weights above were written to
   [`model/lung1_frozen_2026-12-23.json`](../model/lung1_frozen_2026-12-23.json) and the file was made read-only;
-- the test script [`validate_external.py`](../scripts/validate_external.py) was finished, with the primary analysis
+- the test script [`validate_external.py`](../scripts/3_analysis/validate_external.py) was finished, with the primary analysis
   and the success rule written in its docstring. It refuses to run if the model file's checksum is not recorded in
   the protocol log;
 - the checksums of the model and scripts were recorded ([`model/SHA256SUMS`](../model/SHA256SUMS)), and the
@@ -313,7 +307,7 @@ The ACRIN 6668 test was then run **once** with outcomes, after a dry run on 9 pa
 
 ## 10. The external test
 
-For each external cohort ([`validate_external.py`](../scripts/validate_external.py)):
+For each external cohort ([`validate_external.py`](../scripts/3_analysis/validate_external.py)):
 
 1. measure the five markers exactly as in Lung1, apply the same exclusions;
 2. compute the score with the fixed Lung1 weights, means and SDs;
@@ -348,7 +342,7 @@ labeled in every file.
 
 | Analysis | What it asks | File |
 |---|---|---|
-| **Pooled, stratified** (plan logged 2026-12-25) | if each cohort is allowed its own baseline and its own scale (markers standardized within each cohort), are the markers associated with survival at all? | [`pooled.py`](../scripts/pooled.py), [`pooled_exploratory.md`](../results/pooled_exploratory.md) |
+| **Pooled, stratified** (plan logged 2026-12-25) | if each cohort is allowed its own baseline and its own scale (markers standardized within each cohort), are the markers associated with survival at all? | [`pooled.py`](../scripts/3_analysis/pooled.py), [`pooled_exploratory.md`](../results/pooled_exploratory.md) |
 | **Acquisition by cohort** | how do slice thickness, kernel, contrast, kVp, field of view differ, and do the marker values follow them? | [`posthoc_round1.md`](../results/posthoc_round1.md) A, A2, R2 |
 | **Arms-down vs arms-up** | who was excluded, and did they differ in survival? | section C |
 | **Calibration and power** | adjusted slopes; how likely was each test to detect a real effect? | sections D, R2.5 |

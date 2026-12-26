@@ -269,10 +269,7 @@ gave HR 0.74 (0.36–1.53), the same conclusion.
 
 ## 9. Coronary calcium (secondary)
 
-![Coronary calcium](../figures/figS4_cac.png)
-
-*Supplementary figure S4. **a** HR per within-cohort SD of log(1 + calcium score), unenhanced scans only, with the
-pooled estimates. **b** Calcium categories against a score of 0, per cohort.*
+Source: [`pooled_exploratory.md`](../results/pooled_exploratory.md) (section E) and the two validation reports.
 
 Coronary calcium predicted death in Lung1 (HR 1.17 per SD, p = 0.024; adjusted HR 1.19 in the development model)
 but not in Radiogenomics (1.24, 0.72–2.14) or ACRIN 6668 (0.93, 0.74–1.17). Without Lung1, the pooled HR was 1.00.

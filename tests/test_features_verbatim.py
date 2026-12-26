@@ -1,4 +1,4 @@
-"""ctbodycomp._features must stay identical to the study code in scripts/extract.py."""
+"""ctbodycomp._features must stay identical to the study code in scripts/2_measurement/extract.py."""
 import ast
 from pathlib import Path
 
@@ -12,6 +12,6 @@ def _defs(path):
 
 def test_functions_identical():
     pkg = _defs(ROOT / "src" / "ctbodycomp" / "_features.py")
-    study = _defs(ROOT / "scripts" / "extract.py")
+    study = _defs(ROOT / "scripts" / "2_measurement" / "extract.py")
     for name, body in pkg.items():
         assert study[name] == body, name

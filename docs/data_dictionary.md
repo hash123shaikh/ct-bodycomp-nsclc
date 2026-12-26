@@ -3,7 +3,7 @@
 All files are keyed by `dataset` (`lung1`, `radiogenomics`, `acrin`) and `patient_id` (the TCIA patient ID).
 No clinical variables or outcomes are included; download them from TCIA and join on these two columns.
 Measurements come from one pretreatment chest CT per patient and the TotalSegmentator label maps
-(`scripts/extract.py`, identical to `ctbodycomp._features`).
+(`scripts/2_measurement/extract.py`, identical to `ctbodycomp._features`).
 
 ## data/ct_measurements_all.csv — one row per segmented patient (873 rows)
 
