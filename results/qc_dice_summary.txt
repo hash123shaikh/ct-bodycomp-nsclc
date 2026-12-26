@@ -1,0 +1,26 @@
+             count    25%    50%    75%    min
+organ                                         
+esophagus    355.0  0.749  0.786  0.821  0.000
+heart        127.0  0.795  0.820  0.843  0.627
+lung_left    312.0  0.965  0.969  0.972  0.042
+lung_right   312.0  0.964  0.970  0.973  0.146
+spinal_cord  411.0  0.827  0.846  0.863  0.354
+
+Low-Dice cases (<0.6), n=16:
+patient_id       organ     dice  voxels_manual  voxels_auto
+ LUNG1-246   esophagus 0.000000           9909            0
+ LUNG1-246   lung_left 0.041517         647060        14700
+ LUNG1-246  lung_right 0.145952         773323        68777
+ LUNG1-246 spinal_cord 0.354212          27019        17892
+ LUNG1-385   esophagus 0.358912           5408         6021
+ LUNG1-138   esophagus 0.359022          16272         5125
+ LUNG1-408   esophagus 0.402796           8878         8292
+ LUNG1-056   esophagus 0.502636           7732         8013
+ LUNG1-085   esophagus 0.508208          10360        12119
+ LUNG1-322   esophagus 0.546054          17000        13052
+ LUNG1-088   esophagus 0.546332          16173        10752
+ LUNG1-194   esophagus 0.555636          12657        10970
+ LUNG1-130   esophagus 0.569965          11645        13932
+ LUNG1-158   esophagus 0.581657          10993        11130
+ LUNG1-387   esophagus 0.593748          11172         7287
+ LUNG1-069   esophagus 0.598769          10348         9957

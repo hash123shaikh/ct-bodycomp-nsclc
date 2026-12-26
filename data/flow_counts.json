@@ -1,0 +1,34 @@
+{
+ "lung1": {
+  "clinical": 422,
+  "with_ct": 422,
+  "segmented": 422,
+  "all_markers": 421,
+  "arms_down_excluded": 14,
+  "no_usable_os": 0,
+  "no_tumour_volume": 1,
+  "analysis_development": 406,
+  "analysis": 407,
+  "deaths": 359
+ },
+ "radiogenomics": {
+  "clinical": 211,
+  "with_ct": 211,
+  "segmented": 211,
+  "all_markers": 207,
+  "arms_down_excluded": 5,
+  "no_usable_os": 0,
+  "analysis": 202,
+  "deaths": 63
+ },
+ "acrin": {
+  "clinical": 251,
+  "with_ct": 240,
+  "segmented": 240,
+  "all_markers": 237,
+  "arms_down_excluded": 52,
+  "no_usable_os": 13,
+  "analysis": 172,
+  "deaths": 132
+ }
+}

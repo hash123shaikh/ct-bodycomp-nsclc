@@ -1,0 +1,1378 @@
+{
+ "A": [
+  {
+   "analysis_set": "all segmented",
+   "arms_down_n": 14,
+   "arms_down_pct": 3.317535545,
+   "cohort": "Lung1",
+   "contrast_n": 94,
+   "contrast_pct": 22.2748815166,
+   "contrast_tag_n": 0,
+   "diagnostic_n": null,
+   "fov_truncated_t4": 1,
+   "fov_truncated_t4_pct": 0.2369668246,
+   "kernel_medium": 19,
+   "kernel_sharp": 0,
+   "kernel_soft": 305,
+   "kernel_unknown": 98,
+   "kvp_100": 0,
+   "kvp_120": 245,
+   "kvp_130": 0,
+   "kvp_135": 0,
+   "kvp_140": 79,
+   "kvp_median": 120.0,
+   "kvp_missing": 98,
+   "laa950_median": 0.8844661394,
+   "lung_mean_hu_median": -755.5526705841,
+   "lung_mean_hu_q1": -792.7473515334,
+   "lung_mean_hu_q3": -708.7134557571,
+   "lung_vol_l_median": 3.907078743,
+   "lung_vol_l_q1": 3.1963801996,
+   "lung_vol_l_q3": 4.8144979477,
+   "lung_vol_missing": 0,
+   "manufacturer": "SIEMENS: 324 ; CMS; Inc.: 97 ; Plastimatch: 1",
+   "n": 422,
+   "pct_medium_or_sharp_of_known": 5.8641975309,
+   "pct_sharp_of_known": 0.0,
+   "petct_n": null,
+   "petct_pct": null,
+   "slice_thickness_max": 3.0,
+   "slice_thickness_median": 3.0,
+   "slice_thickness_min": 3.0,
+   "slice_thickness_q1": 3.0,
+   "slice_thickness_q3": 3.0,
+   "t4_assessed": 422
+  },
+  {
+   "analysis_set": "primary analysis set",
+   "arms_down_n": 0,
+   "arms_down_pct": 0.0,
+   "cohort": "Lung1",
+   "contrast_n": 91,
+   "contrast_pct": 22.4137931034,
+   "contrast_tag_n": 0,
+   "diagnostic_n": null,
+   "fov_truncated_t4": 1,
+   "fov_truncated_t4_pct": 0.2463054187,
+   "kernel_medium": 18,
+   "kernel_sharp": 0,
+   "kernel_soft": 295,
+   "kernel_unknown": 93,
+   "kvp_100": 0,
+   "kvp_120": 238,
+   "kvp_130": 0,
+   "kvp_135": 0,
+   "kvp_140": 75,
+   "kvp_median": 120.0,
+   "kvp_missing": 93,
+   "laa950_median": 0.9244772161,
+   "lung_mean_hu_median": -756.9552885424,
+   "lung_mean_hu_q1": -792.9231530163,
+   "lung_mean_hu_q3": -711.6429974633,
+   "lung_vol_l_median": 3.9161624908,
+   "lung_vol_l_q1": 3.2329237461,
+   "lung_vol_l_q3": 4.8251774311,
+   "lung_vol_missing": 0,
+   "manufacturer": "SIEMENS: 313 ; CMS; Inc.: 92 ; Plastimatch: 1",
+   "n": 406,
+   "pct_medium_or_sharp_of_known": 5.750798722,
+   "pct_sharp_of_known": 0.0,
+   "petct_n": null,
+   "petct_pct": null,
+   "slice_thickness_max": 3.0,
+   "slice_thickness_median": 3.0,
+   "slice_thickness_min": 3.0,
+   "slice_thickness_q1": 3.0,
+   "slice_thickness_q3": 3.0,
+   "t4_assessed": 406
+  },
+  {
+   "analysis_set": "all segmented",
+   "arms_down_n": 5,
+   "arms_down_pct": 2.3696682464,
+   "cohort": "Radiogenomics",
+   "contrast_n": 119,
+   "contrast_pct": 56.3981042654,
+   "contrast_tag_n": 105,
+   "diagnostic_n": null,
+   "fov_truncated_t4": 121,
+   "fov_truncated_t4_pct": 58.4541062802,
+   "kernel_medium": 45,
+   "kernel_sharp": 109,
+   "kernel_soft": 57,
+   "kernel_unknown": 0,
+   "kvp_100": 10,
+   "kvp_120": 192,
+   "kvp_130": 1,
+   "kvp_135": 0,
+   "kvp_140": 8,
+   "kvp_median": 120.0,
+   "kvp_missing": 0,
+   "laa950_median": 5.8136072319,
+   "lung_mean_hu_median": -803.9333465599,
+   "lung_mean_hu_q1": -832.2630846898,
+   "lung_mean_hu_q3": -766.4055513097,
+   "lung_vol_l_median": 4.6367688904,
+   "lung_vol_l_q1": 3.8516937077,
+   "lung_vol_l_q3": 5.5901177183,
+   "lung_vol_missing": 0,
+   "manufacturer": "GE MEDICAL SYSTEMS: 142 ; SIEMENS: 54 ; missing: 9 ; Philips: 5 ; TOSHIBA: 1",
+   "n": 211,
+   "pct_medium_or_sharp_of_known": 72.9857819905,
+   "pct_sharp_of_known": 51.6587677725,
+   "petct_n": null,
+   "petct_pct": null,
+   "slice_thickness_max": 5.0,
+   "slice_thickness_median": 1.25,
+   "slice_thickness_min": 0.625,
+   "slice_thickness_q1": 1.0,
+   "slice_thickness_q3": 1.25,
+   "t4_assessed": 207
+  },
+  {
+   "analysis_set": "primary analysis set",
+   "arms_down_n": 0,
+   "arms_down_pct": 0.0,
+   "cohort": "Radiogenomics",
+   "contrast_n": 114,
+   "contrast_pct": 56.4356435644,
+   "contrast_tag_n": 101,
+   "diagnostic_n": null,
+   "fov_truncated_t4": 116,
+   "fov_truncated_t4_pct": 57.4257425743,
+   "kernel_medium": 44,
+   "kernel_sharp": 106,
+   "kernel_soft": 52,
+   "kernel_unknown": 0,
+   "kvp_100": 9,
+   "kvp_120": 184,
+   "kvp_130": 1,
+   "kvp_135": 0,
+   "kvp_140": 8,
+   "kvp_median": 120.0,
+   "kvp_missing": 0,
+   "laa950_median": 6.1040203161,
+   "lung_mean_hu_median": -804.5558808715,
+   "lung_mean_hu_q1": -832.4838423344,
+   "lung_mean_hu_q3": -766.9916142066,
+   "lung_vol_l_median": 4.6608569743,
+   "lung_vol_l_q1": 3.8789867747,
+   "lung_vol_l_q3": 5.6087487799,
+   "lung_vol_missing": 0,
+   "manufacturer": "GE MEDICAL SYSTEMS: 137 ; SIEMENS: 51 ; missing: 8 ; Philips: 5 ; TOSHIBA: 1",
+   "n": 202,
+   "pct_medium_or_sharp_of_known": 74.2574257426,
+   "pct_sharp_of_known": 52.4752475248,
+   "petct_n": null,
+   "petct_pct": null,
+   "slice_thickness_max": 5.0,
+   "slice_thickness_median": 1.25,
+   "slice_thickness_min": 0.625,
+   "slice_thickness_q1": 1.0,
+   "slice_thickness_q3": 1.25,
+   "t4_assessed": 202
+  },
+  {
+   "analysis_set": "all segmented",
+   "arms_down_n": 53,
+   "arms_down_pct": 22.0833333333,
+   "cohort": "ACRIN",
+   "contrast_n": 64,
+   "contrast_pct": 26.6666666667,
+   "contrast_tag_n": 43,
+   "diagnostic_n": 71.0,
+   "fov_truncated_t4": 50,
+   "fov_truncated_t4_pct": 20.9205020921,
+   "kernel_medium": 38,
+   "kernel_sharp": 2,
+   "kernel_soft": 191,
+   "kernel_unknown": 9,
+   "kvp_100": 2,
+   "kvp_120": 115,
+   "kvp_130": 67,
+   "kvp_135": 1,
+   "kvp_140": 55,
+   "kvp_median": 130.0,
+   "kvp_missing": 0,
+   "laa950_median": 0.1380058271,
+   "lung_mean_hu_median": -716.4920070984,
+   "lung_mean_hu_q1": -771.3439732721,
+   "lung_mean_hu_q3": -675.250601007,
+   "lung_vol_l_median": 3.6572516112,
+   "lung_vol_l_q1": 3.0481706058,
+   "lung_vol_l_q3": 4.4914434427,
+   "lung_vol_missing": 2,
+   "manufacturer": "GE MEDICAL SYSTEMS: 113 ; SIEMENS: 110 ; GE MEDICAL SYSTEMS / MIMvista: 7 ; Philips: 5 ; TOSHIBA: 4 ; Philips / MIMvista: 1",
+   "n": 240,
+   "pct_medium_or_sharp_of_known": 17.316017316,
+   "pct_sharp_of_known": 0.8658008658,
+   "petct_n": 169.0,
+   "petct_pct": 70.4166666667,
+   "slice_thickness_max": 5.0,
+   "slice_thickness_median": 5.0,
+   "slice_thickness_min": 1.0,
+   "slice_thickness_q1": 3.75,
+   "slice_thickness_q3": 5.0,
+   "t4_assessed": 239
+  },
+  {
+   "analysis_set": "primary analysis set",
+   "arms_down_n": 0,
+   "arms_down_pct": 0.0,
+   "cohort": "ACRIN",
+   "contrast_n": 50,
+   "contrast_pct": 29.0697674419,
+   "contrast_tag_n": 32,
+   "diagnostic_n": 58.0,
+   "fov_truncated_t4": 39,
+   "fov_truncated_t4_pct": 22.6744186047,
+   "kernel_medium": 21,
+   "kernel_sharp": 1,
+   "kernel_soft": 150,
+   "kernel_unknown": 0,
+   "kvp_100": 1,
+   "kvp_120": 89,
+   "kvp_130": 49,
+   "kvp_135": 1,
+   "kvp_140": 32,
+   "kvp_median": 120.0,
+   "kvp_missing": 0,
+   "laa950_median": 0.1588014752,
+   "lung_mean_hu_median": -722.0271112672,
+   "lung_mean_hu_q1": -775.8466698518,
+   "lung_mean_hu_q3": -679.1775099749,
+   "lung_vol_l_median": 3.7218862418,
+   "lung_vol_l_q1": 3.0592463493,
+   "lung_vol_l_q3": 4.6516036987,
+   "lung_vol_missing": 0,
+   "manufacturer": "SIEMENS: 83 ; GE MEDICAL SYSTEMS: 74 ; GE MEDICAL SYSTEMS / MIMvista: 6 ; Philips: 5 ; TOSHIBA: 4",
+   "n": 172,
+   "pct_medium_or_sharp_of_known": 12.7906976744,
+   "pct_sharp_of_known": 0.5813953488,
+   "petct_n": 114.0,
+   "petct_pct": 66.2790697674,
+   "slice_thickness_max": 5.0,
+   "slice_thickness_median": 5.0,
+   "slice_thickness_min": 1.0,
+   "slice_thickness_q1": 3.75,
+   "slice_thickness_q3": 5.0,
+   "t4_assessed": 172
+  },
+  {
+   "analysis_set": "all segmented",
+   "arms_down_n": 10,
+   "arms_down_pct": 11.2359550562,
+   "cohort": "Lung3",
+   "contrast_n": 65,
+   "contrast_pct": 73.0337078652,
+   "contrast_tag_n": 34,
+   "diagnostic_n": null,
+   "fov_truncated_t4": 33,
+   "fov_truncated_t4_pct": 37.5,
+   "kernel_medium": 9,
+   "kernel_sharp": 35,
+   "kernel_soft": 45,
+   "kernel_unknown": 0,
+   "kvp_100": 0,
+   "kvp_120": 74,
+   "kvp_130": 6,
+   "kvp_135": 0,
+   "kvp_140": 9,
+   "kvp_median": 120.0,
+   "kvp_missing": 0,
+   "laa950_median": 0.2241567971,
+   "lung_mean_hu_median": -723.6363511468,
+   "lung_mean_hu_q1": -766.3807145452,
+   "lung_mean_hu_q3": -673.2769284466,
+   "lung_vol_l_median": 3.9397203143,
+   "lung_vol_l_q1": 3.5286140442,
+   "lung_vol_l_q3": 4.8145522716,
+   "lung_vol_missing": 0,
+   "manufacturer": "Philips: 49 ; SIEMENS: 39 ; GE MEDICAL SYSTEMS: 1",
+   "n": 89,
+   "pct_medium_or_sharp_of_known": 49.4382022472,
+   "pct_sharp_of_known": 39.3258426966,
+   "petct_n": null,
+   "petct_pct": null,
+   "slice_thickness_max": 5.0,
+   "slice_thickness_median": 5.0,
+   "slice_thickness_min": 1.5010000467,
+   "slice_thickness_q1": 4.0,
+   "slice_thickness_q3": 5.0,
+   "t4_assessed": 88
+  }
+ ],
+ "B": {
+  "missing": {
+   "ACRIN|ECOG PS": [
+    0,
+    172
+   ],
+   "ACRIN|age": [
+    0,
+    172
+   ],
+   "ACRIN|contrast flag": [
+    0,
+    172
+   ],
+   "ACRIN|host markers": [
+    0,
+    172
+   ],
+   "ACRIN|overall stage 'other'": [
+    1,
+    172
+   ],
+   "ACRIN|overall stage missing": [
+    0,
+    172
+   ],
+   "Lung1|age": [
+    20,
+    406
+   ],
+   "Lung1|contrast flag": [
+    0,
+    406
+   ],
+   "Lung1|histology": [
+    39,
+    406
+   ],
+   "Lung1|host markers": [
+    0,
+    406
+   ],
+   "Lung1|non-standard codes": [
+    3,
+    406
+   ],
+   "Lung1|overall stage": [
+    1,
+    406
+   ],
+   "Lung1|sex": [
+    0,
+    406
+   ],
+   "Lung1|tumour volume (GTV)": [
+    1,
+    407
+   ],
+   "Radiogenomics|age": [
+    0,
+    202
+   ],
+   "Radiogenomics|contrast flag": [
+    0,
+    202
+   ],
+   "Radiogenomics|host markers": [
+    0,
+    202
+   ],
+   "Radiogenomics|pT and pN both missing": [
+    44,
+    202
+   ],
+   "Radiogenomics|pTis": [
+    5,
+    202
+   ],
+   "Radiogenomics|pathological N": [
+    44,
+    202
+   ],
+   "Radiogenomics|pathological T": [
+    44,
+    202
+   ]
+  },
+  "time_origin": {
+   "acrin": "date of first treatment (T1 form)",
+   "lung1": "start of treatment (per dataset)",
+   "radiogenomics": "CT date"
+  }
+ },
+ "C": {
+  "acrin": {
+   "age_down": 64.0,
+   "age_up": 65.0,
+   "contrast_down": 8.16326530612245,
+   "contrast_up": 29.069767441860463,
+   "d_down": 38,
+   "d_up": 132,
+   "logrank_p": 0.8315614841078391,
+   "male_down": 77.55102040816327,
+   "male_up": 61.04651162790697,
+   "mk_arms": 52,
+   "mk_n": 237,
+   "mos_down": 686.0,
+   "mos_up": 595.0,
+   "n_down": 49,
+   "n_up": 172,
+   "petct_down": 95.91836734693878,
+   "petct_up": 66.27906976744185,
+   "seg_arms": 53,
+   "seg_n": 240
+  },
+  "lung1": {
+   "age_down": 62.1,
+   "age_up": 68.75,
+   "contrast_down": 21.428571428571427,
+   "contrast_up": 22.413793103448278,
+   "d_down": 14,
+   "d_up": 359,
+   "logrank_p": 0.000578380941163679,
+   "male_down": 71.42857142857143,
+   "male_up": 68.96551724137932,
+   "mk_arms": 14,
+   "mk_n": 421,
+   "mos_down": 312.0,
+   "mos_up": 573.0,
+   "n_down": 14,
+   "n_up": 406,
+   "seg_arms": 14,
+   "seg_n": 422
+  },
+  "radiogenomics": {
+   "age_down": 73.0,
+   "age_up": 68.5,
+   "contrast_down": 40.0,
+   "contrast_up": 56.43564356435643,
+   "d_down": 0,
+   "d_up": 63,
+   "logrank_p": 0.1796889865608985,
+   "male_down": 40.0,
+   "male_up": 65.34653465346534,
+   "mk_arms": 5,
+   "mk_n": 207,
+   "mos_down": null,
+   "mos_up": null,
+   "n_down": 5,
+   "n_up": 202,
+   "seg_arms": 5,
+   "seg_n": 211
+  }
+ },
+ "D": {
+  "acrin": {
+   "adj_slope": -0.36540093327274686,
+   "adj_slope_hi": 0.3390642244693212,
+   "adj_slope_lo": -1.069866091014815,
+   "adj_slope_se": 0.3594276034145522,
+   "adj_slope_unpen": -0.39868095615874377,
+   "adj_slope_unpen_hi": 0.3202121904606078,
+   "adj_slope_unpen_lo": -1.1175741027780952,
+   "c0": 0.6058810291801066,
+   "c1": 0.6113569874728078,
+   "c_clin_unpen": 0.6058060160528093,
+   "c_offset": 0.5719750956417373,
+   "c_score_alone": 0.5161653289325632,
+   "check_ok": true,
+   "events": 132,
+   "hr": 0.6939183801305407,
+   "n": 172,
+   "offset_impl_maxdiff": 0.00027215959581938787,
+   "p": 0.31049500644662464,
+   "power_one": 0.8206630345741049,
+   "power_se_one": 0.7945301779043028,
+   "power_se_shrunk": 0.500492052906686,
+   "power_shrunk": 0.527358151357186,
+   "r2_score_on_clin": 0.44213862110087876,
+   "score_sd": 0.33536596944722963,
+   "unadj_slope": 0.22634170320249056,
+   "unadj_slope_hi": 0.7497238105757117,
+   "unadj_slope_lo": -0.2970404041707305,
+   "wz_hi": 1.4215226050801242,
+   "wz_hr": 0.6452441987847398,
+   "wz_hr_per_sd": 0.8776388976908079,
+   "wz_lo": 0.2928831905855579,
+   "wz_lr": 1.1770296159181726,
+   "wz_p": 0.27796153732761975,
+   "wz_sd": 0.2979049857422787
+  },
+  "meta_adj_slope": {
+   "est": 0.009880139139737737,
+   "hi": 0.6004899538562823,
+   "lo": -0.5807296755768069,
+   "p": 0.9738439146598535,
+   "q": 3.6691137611284104,
+   "q_p": 0.05542965009424322
+  },
+  "radiogenomics": {
+   "adj_slope": 0.8976689227153017,
+   "adj_slope_hi": 1.9811866335123023,
+   "adj_slope_lo": -0.1858487880816989,
+   "adj_slope_se": 0.5528253168648252,
+   "adj_slope_unpen": 1.0558698687183954,
+   "adj_slope_unpen_hi": 2.1952965330555596,
+   "adj_slope_unpen_lo": -0.08355679561876905,
+   "c0": 0.7165567593028733,
+   "c1": 0.7184408855393312,
+   "c_clin_unpen": 0.7177343382006595,
+   "c_offset": 0.7190296749882242,
+   "c_score_alone": 0.4851625058878945,
+   "check_ok": true,
+   "events": 63,
+   "hr": 2.4538762636704723,
+   "n": 202,
+   "offset_impl_maxdiff": 5.1292041503003816e-08,
+   "p": 0.10235774366900481,
+   "power_one": 0.44983401723193167,
+   "power_se_one": 0.4400405429176665,
+   "power_se_shrunk": 0.24730095629378027,
+   "power_shrunk": 0.25281465674680464,
+   "r2_score_on_clin": 0.4203453960760256,
+   "score_sd": 0.30343966921683424,
+   "unadj_slope": -0.2652185068567046,
+   "unadj_slope_hi": 0.502873277844279,
+   "unadj_slope_lo": -1.0333102915576884,
+   "wz_hi": 11.745425240539555,
+   "wz_hr": 3.254651139726642,
+   "wz_hr_per_sd": 1.3521308090339978,
+   "wz_lo": 0.9018621143458341,
+   "wz_lr": 3.284955943531372,
+   "wz_p": 0.06991750479574277,
+   "wz_sd": 0.25564404374548005
+  }
+ },
+ "E": {
+  "ph": {
+   "age": {
+    "p": 0.7236484212041369,
+    "stat": 0.12502376381000604
+   },
+   "age_missing": {
+    "p": 0.1774055216177408,
+    "stat": 1.819225278751732
+   },
+   "bone_hu_thoracic_mean": {
+    "p": 0.13391823823566865,
+    "stat": 2.2464856102638397
+   },
+   "contrast": {
+    "p": 0.5952717873774493,
+    "stat": 0.28218632832072016
+   },
+   "emphysema_laa950_log": {
+    "p": 0.39607569847487845,
+    "stat": 0.7202079737368221
+   },
+   "hist_adenocarcinoma": {
+    "p": 0.0685695386663118,
+    "stat": 3.316935367692966
+   },
+   "hist_large_cell": {
+    "p": 0.30123661494033216,
+    "stat": 1.0687117384683051
+   },
+   "hist_missing": {
+    "p": 0.24208529604930312,
+    "stat": 1.3684097650673295
+   },
+   "hist_nos_other": {
+    "p": 0.6918812345057092,
+    "stat": 0.15705636852117313
+   },
+   "log_gtv": {
+    "p": 0.008152330496249199,
+    "stat": 6.999701584767305
+   },
+   "male": {
+    "p": 0.9298093670133314,
+    "stat": 0.007758912096804904
+   },
+   "stage_IIIa": {
+    "p": 0.02511891511526875,
+    "stat": 5.01566944471609
+   },
+   "stage_IIIb": {
+    "p": 0.01639143460467501,
+    "stat": 5.760389844539773
+   },
+   "t4_sat_cm2": {
+    "p": 0.42470631321606345,
+    "stat": 0.6372556594676203
+   },
+   "t4_smm_cm2": {
+    "p": 0.45773679389604005,
+    "stat": 0.5514231115534818
+   },
+   "t4_smm_hu": {
+    "p": 0.23791319293476695,
+    "stat": 1.3929164794413382
+   }
+  },
+  "ph_global": {
+   "df": 16,
+   "p": 0.006034588411108434,
+   "stat": 33.6605305386193
+  },
+  "ph_score": {
+   "p": 0.5001758545036432,
+   "stat": 0.4545632783359846
+  },
+  "rcs": {
+   "bone_hu_thoracic_mean": {
+    "df": 2,
+    "lr": 2.279815535272064,
+    "p": 0.31984852084108945
+   },
+   "emphysema_laa950_log": {
+    "df": 2,
+    "lr": 1.6705947419100085,
+    "p": 0.43374547894584226
+   },
+   "t4_sat_cm2": {
+    "df": 2,
+    "lr": 0.27785900544313336,
+    "p": 0.8702893793283836
+   },
+   "t4_smm_cm2": {
+    "df": 2,
+    "lr": 0.024771600377334835,
+    "p": 0.9876905881324151
+   },
+   "t4_smm_hu": {
+    "df": 2,
+    "lr": 0.10777932362952924,
+    "p": 0.9475366502085388
+   }
+  },
+  "slope": {
+   "apparent": 1.0038753673977758,
+   "apparent_unpen": 1.0182705284789901,
+   "boot": 200,
+   "corrected": 0.7361130484905091,
+   "inc_apparent": 0.9949750589744191,
+   "inc_corrected": 0.7956216658756148,
+   "inc_optimism": 0.19935339309880426,
+   "optimism": 0.26776231890726676,
+   "seed": 2026,
+   "unadj_lung1": 0.4149816628766401,
+   "unadj_lung1_hi": 0.7797658012498859,
+   "unadj_lung1_lo": 0.05019752450339432
+  }
+ },
+ "F": {
+  "_forest_maxdiff": 1.6306400674181987e-16,
+  "bone_hu_thoracic_mean": {
+   "I2": 72.31893870750604,
+   "Q": 7.225156502732511,
+   "Q_p": 0.02698219023993979,
+   "df": 2,
+   "lr": 6.489425137956459,
+   "p": 0.038979766741434656,
+   "p_bonf": 0.19489883370717329,
+   "pi_hi": 12.616211037211311,
+   "pi_lo": 0.08778170652855846,
+   "re_hi": 1.3070410900492317,
+   "re_hr": 1.0523652097873835,
+   "re_lo": 0.8473127151106847,
+   "tau2": 0.02598940820170467
+  },
+  "emphysema_laa950_log": {
+   "I2": 1.795109389582921,
+   "Q": 2.036558451996127,
+   "Q_p": 0.3612159767499118,
+   "df": 2,
+   "lr": 0.7949073408490221,
+   "p": 0.6720290767482104,
+   "p_bonf": 1.0,
+   "pi_hi": 1.9749019180399237,
+   "pi_lo": 0.4714737838483469,
+   "re_hi": 1.0739011863533132,
+   "re_hr": 0.9649427340664526,
+   "re_lo": 0.8670392507801031,
+   "tau2": 0.00019767566096502291
+  },
+  "t4_sat_cm2": {
+   "I2": 9.971258722048134,
+   "Q": 2.2215127875944236,
+   "Q_p": 0.32930977897299485,
+   "df": 2,
+   "lr": 3.1123547820998283,
+   "p": 0.21094087647518805,
+   "p_bonf": 1.0,
+   "pi_hi": 2.1746064934066243,
+   "pi_lo": 0.36346094904723036,
+   "re_hi": 1.0002895652015835,
+   "re_hr": 0.8890357360071873,
+   "re_lo": 0.7901557382922004,
+   "tau2": 0.0013366160622033986
+  },
+  "t4_smm_cm2": {
+   "I2": 0.0,
+   "Q": 1.4636391805128488,
+   "Q_p": 0.4810329104820287,
+   "df": 2,
+   "lr": 2.4358607658241453,
+   "p": 0.2958418130406565,
+   "p_bonf": 1.0,
+   "pi_hi": 2.0873395350800257,
+   "pi_lo": 0.3493559230545382,
+   "re_hi": 0.9801795654118314,
+   "re_hr": 0.8539463859084556,
+   "re_lo": 0.7439702435540194,
+   "tau2": 0.0
+  },
+  "t4_smm_hu": {
+   "I2": 0.0,
+   "Q": 0.8030324886124691,
+   "Q_p": 0.6693044472250114,
+   "df": 2,
+   "lr": 2.666986404299678,
+   "p": 0.26355500052155534,
+   "p_bonf": 1.0,
+   "pi_hi": 2.029927787927554,
+   "pi_lo": 0.3885521497785515,
+   "re_hi": 1.0088904609179699,
+   "re_hr": 0.8881063032624364,
+   "re_lo": 0.7817824000207299,
+   "tau2": 0.0
+  }
+ },
+ "G": {
+  "ac_nofov": {
+   "events": 105,
+   "hi": 2.3698578005111113,
+   "hr": 1.0308307427640548,
+   "label": "ACRIN, FOV-truncated scans excluded",
+   "lo": 0.4483864052933124,
+   "n": 133,
+   "p": 0.9430022064253695,
+   "slope": 0.030365023530672313,
+   "slope_hi": 0.8628299535626394,
+   "slope_lo": -0.8020999065012948
+  },
+  "ac_soft": {
+   "events": 116,
+   "hi": 1.2678738985083655,
+   "hr": 0.5901218629334044,
+   "label": "ACRIN, soft kernel only",
+   "lo": 0.27466754660829856,
+   "n": 150,
+   "p": 0.1769101019544288,
+   "slope": -0.5274262160655847,
+   "slope_hi": 0.2373414019437473,
+   "slope_lo": -1.2921938340749168
+  },
+  "rg_complete": {
+   "events": 58,
+   "hi": 10.582920927441155,
+   "hr": 3.308021828111845,
+   "label": "Radiogenomics, complete clinical data (no imputed/indicator/N0-coded covariate)",
+   "lo": 1.0340253404794495,
+   "n": 158,
+   "p": 0.04260510309145274,
+   "slope": 1.196350375722457,
+   "slope_hi": 2.3592414684254637,
+   "slope_lo": 0.033459283019450226
+  },
+  "rg_nofov": {
+   "events": 29,
+   "hi": 11.86660439652217,
+   "hr": 2.2457162755199165,
+   "label": "Radiogenomics, FOV-truncated scans excluded",
+   "lo": 0.42499449898347536,
+   "n": 86,
+   "p": 0.33820427769527606,
+   "slope": 0.809024523991119,
+   "slope_hi": 2.47372810169202,
+   "slope_lo": -0.8556790537097821
+  },
+  "rg_soft": {
+   "events": 18,
+   "hi": 27.081421434890977,
+   "hr": 2.6653432557058787,
+   "label": "Radiogenomics, soft kernel only",
+   "lo": 0.26232207522106427,
+   "n": 52,
+   "p": 0.39194298828647145,
+   "slope": 0.9803328507141945,
+   "slope_hi": 3.2988479368766654,
+   "slope_lo": -1.3381822354482766
+  },
+  "rg_softmed": {
+   "events": 27,
+   "hi": 10.072048462732084,
+   "hr": 1.635119050352476,
+   "label": "Radiogenomics, soft or medium kernel (sharp excluded)",
+   "lo": 0.2654489122762177,
+   "n": 96,
+   "p": 0.591010270891883,
+   "slope": 0.4917156153696691,
+   "slope_hi": 2.3097641083599463,
+   "slope_lo": -1.3263328776206083
+  },
+  "rg_unenh": {
+   "events": 24,
+   "hi": 27.38245781376849,
+   "hr": 5.0681460997783665,
+   "label": "Radiogenomics, unenhanced only",
+   "lo": 0.9380496470913265,
+   "n": 88,
+   "p": 0.059746604186484316,
+   "slope": 1.6229750899396607,
+   "slope_hi": 3.3099025825871147,
+   "slope_lo": -0.06395240270779334
+  }
+ },
+ "H": {
+  "contrastM1_all": {
+   "df_0.0": 5,
+   "df_0.01": 5,
+   "events": 373,
+   "lr_0.0": 14.588488975335167,
+   "lr_0.01": 14.069916778974402,
+   "n": 420,
+   "p_0.0": 0.012273272634996623,
+   "p_0.01": 0.015171342155461369
+  },
+  "contrastM1_armsrule": {
+   "df_0.0": 5,
+   "df_0.01": 5,
+   "events": 359,
+   "lr_0.0": 17.45299862658976,
+   "lr_0.01": 16.941615418553738,
+   "n": 406,
+   "p_0.0": 0.0037161713821001795,
+   "p_0.01": 0.004611866316821535
+  },
+  "orig_noarms_contrastM2": {
+   "df_0.0": 6,
+   "df_0.01": 6,
+   "events": 373,
+   "lr_0.0": 18.248663687045337,
+   "lr_0.01": 17.680885206457333,
+   "n": 420,
+   "p_0.0": 0.005639910020832879,
+   "p_0.01": 0.007081181944749222
+  }
+ },
+ "R2": {
+  "A2": {
+   "acrin|contrast_no": {
+    "bone": 196.58333333333331,
+    "emphlog": 0.14164581733689757,
+    "laa": 0.15217625075938468,
+    "lunghu": -712.4492306810778,
+    "musclearea": 169.90184783935547,
+    "musclehu": 37.26429748158341,
+    "n": 122,
+    "sat": 173.5189973982051
+   },
+   "acrin|contrast_yes": {
+    "bone": 205.14166666666665,
+    "emphlog": 0.17586452587436785,
+    "laa": 0.19244873145798463,
+    "lunghu": -740.4640412083202,
+    "musclearea": 165.05350628262386,
+    "musclehu": 41.32079453236398,
+    "n": 50,
+    "sat": 150.99932945496403
+   },
+   "acrin|fov_no": {
+    "bone": 198.41666666666666,
+    "emphlog": 0.14531425028246975,
+    "laa": 0.15640291311683088,
+    "lunghu": -715.2044323725487,
+    "musclearea": 173.0823516845703,
+    "musclehu": 37.28054992941754,
+    "n": 133,
+    "sat": 158.86291248723865
+   },
+   "acrin|fov_yes": {
+    "bone": 200.9090909090909,
+    "emphlog": 0.15886855890158097,
+    "laa": 0.172183863419946,
+    "lunghu": -761.5874273139871,
+    "musclearea": 155.16287231445312,
+    "musclehu": 41.23122303128371,
+    "n": 39,
+    "sat": 168.25971774943173
+   },
+   "acrin|kernel_medium": {
+    "bone": 211.4090909090909,
+    "emphlog": 0.06823231487787125,
+    "laa": 0.0706139991508443,
+    "lunghu": -718.8417587522671,
+    "musclearea": 155.3630828857422,
+    "musclehu": 38.214119578601725,
+    "n": 21,
+    "sat": 178.44200134277344
+   },
+   "acrin|kernel_sharp": {
+    "bone": 298.5833333333333,
+    "emphlog": 0.5890727246342504,
+    "laa": 0.8023163967108363,
+    "lunghu": -798.4900676323307,
+    "musclearea": 188.97055677324533,
+    "musclehu": 41.410366033444255,
+    "n": 1,
+    "sat": 10.128681752830744
+   },
+   "acrin|kernel_soft": {
+    "bone": 198.04166666666669,
+    "emphlog": 0.17302088847732158,
+    "laa": 0.1890100014845342,
+    "lunghu": -722.2403537601724,
+    "musclearea": 168.7479019165039,
+    "musclehu": 38.425367471071155,
+    "n": 150,
+    "sat": 158.23348805308342
+   },
+   "lung1|contrast_no": {
+    "bone": 147.1818181818182,
+    "emphlog": 0.7908575603137845,
+    "laa": 1.2052867820178197,
+    "lunghu": -764.2392003285518,
+    "musclearea": 162.2772216796875,
+    "musclehu": 32.869812189754875,
+    "n": 315,
+    "sat": 138.38768005371094
+   },
+   "lung1|contrast_yes": {
+    "bone": 177.58333333333334,
+    "emphlog": 0.2748951876645484,
+    "laa": 0.31639269344409904,
+    "lunghu": -734.997555203356,
+    "musclearea": 168.11370849609375,
+    "musclehu": 41.5394862036156,
+    "n": 91,
+    "sat": 123.77738952636719
+   },
+   "lung1|fov_no": {
+    "bone": 153.91666666666666,
+    "emphlog": 0.65689767726054,
+    "laa": 0.9287992851400131,
+    "lunghu": -757.031748362042,
+    "musclearea": 164.09873962402344,
+    "musclehu": 34.02682759409679,
+    "n": 405,
+    "sat": 137.88223266601562
+   },
+   "lung1|fov_yes": {
+    "bone": 159.16666666666666,
+    "emphlog": 0.018493642188161612,
+    "laa": 0.018665708664085002,
+    "lunghu": -642.3349439964817,
+    "musclearea": 188.87771364860237,
+    "musclehu": 42.8630238697613,
+    "n": 1,
+    "sat": 168.6363636846654
+   },
+   "lung1|kernel_medium": {
+    "bone": 167.33333333333331,
+    "emphlog": 0.07438361236971727,
+    "laa": 0.07752380758513983,
+    "lunghu": -744.0600870817674,
+    "musclearea": 158.71047973632812,
+    "musclehu": 35.34124741145143,
+    "n": 18,
+    "sat": 121.41704559326172
+   },
+   "lung1|kernel_soft": {
+    "bone": 149.58333333333334,
+    "emphlog": 0.7225558196678517,
+    "laa": 1.0596906871689789,
+    "lunghu": -762.2124760201572,
+    "musclearea": 162.69683837890625,
+    "musclehu": 33.298929070308866,
+    "n": 295,
+    "sat": 138.38768005371094
+   },
+   "lung1|kernel_unknown": {
+    "bone": 167.33333333333334,
+    "emphlog": 0.5446351700406724,
+    "laa": 0.723979308329944,
+    "lunghu": -738.5735005907472,
+    "musclearea": 169.22844483796507,
+    "musclehu": 38.16386982811332,
+    "n": 93,
+    "sat": 139.89576894044876
+   },
+   "radiogenomics|contrast_no": {
+    "bone": 201.875,
+    "emphlog": 1.5068792929973858,
+    "laa": 3.5128980701124695,
+    "lunghu": -810.9406760195322,
+    "musclearea": 149.4369195504114,
+    "musclehu": 44.35673018413073,
+    "n": 88,
+    "sat": 150.43374055530876
+   },
+   "radiogenomics|contrast_yes": {
+    "bone": 183.22727272727275,
+    "emphlog": 2.1991212359047045,
+    "laa": 8.018153927922352,
+    "lunghu": -801.7794609236162,
+    "musclearea": 139.0749592781067,
+    "musclehu": 51.70554689997742,
+    "n": 114,
+    "sat": 132.24618818657473
+   },
+   "radiogenomics|fov_no": {
+    "bone": 185.8939393939394,
+    "emphlog": 2.0881060176074318,
+    "laa": 7.069846245309841,
+    "lunghu": -804.5558808714961,
+    "musclearea": 151.219923007302,
+    "musclehu": 48.75707539704135,
+    "n": 86,
+    "sat": 150.43374055530876
+   },
+   "radiogenomics|fov_yes": {
+    "bone": 188.48333333333335,
+    "emphlog": 1.8941229429045352,
+    "laa": 5.647205535088712,
+    "lunghu": -803.7344391163178,
+    "musclearea": 136.42074806732126,
+    "musclehu": 46.826504294237274,
+    "n": 116,
+    "sat": 142.3583984375
+   },
+   "radiogenomics|kernel_medium": {
+    "bone": 192.8,
+    "emphlog": 1.6473542199876445,
+    "laa": 4.196336745795028,
+    "lunghu": -816.9804763963563,
+    "musclearea": 136.9190106370952,
+    "musclehu": 40.30173122505579,
+    "n": 44,
+    "sat": 174.3746361376252
+   },
+   "radiogenomics|kernel_sharp": {
+    "bone": 185.63636363636363,
+    "emphlog": 2.583126856283705,
+    "laa": 12.238790973855728,
+    "lunghu": -810.338314092407,
+    "musclearea": 134.6193447918631,
+    "musclehu": 52.91646286011696,
+    "n": 106,
+    "sat": 133.53588805231266
+   },
+   "radiogenomics|kernel_soft": {
+    "bone": 186.4375,
+    "emphlog": 0.12681461317534062,
+    "laa": 0.13520668708858966,
+    "lunghu": -770.8415008186803,
+    "musclearea": 171.087646484375,
+    "musclehu": 41.688145752778624,
+    "n": 52,
+    "sat": 142.3583984375
+   }
+  },
+  "acrin_sens": {
+   "excluded_alive_no_time": 0,
+   "excluded_event_missing": 3,
+   "preoutcome_excluded": 13,
+   "preoutcome_n": 185,
+   "sexmm_excluded": {
+    "events": 131,
+    "hi": 1.534469826859694,
+    "hr": 0.7410094369233629,
+    "lo": 0.35784019730984673,
+    "n": 170,
+    "p": 0.42142344915426544,
+    "slope": -0.2997419183779909,
+    "slope_hi": 0.42818493171045935,
+    "slope_lo": -1.0276687684664412
+   },
+   "sexmm_ids_in_set": [
+    "ACRIN-NSCLC-FDG-PET-015",
+    "ACRIN-NSCLC-FDG-PET-187"
+   ],
+   "sexmm_in_set": 2,
+   "sexmm_total": 4,
+   "unknown_date_deaths_clinical": 13,
+   "unknown_date_deaths_preoutcome": 10
+  },
+  "contrast_agreement": {
+   "acrin|all": {
+    "agree_pct": 87.91666666666667,
+    "img0_tag0": 176,
+    "img0_tag1": 8,
+    "img1_tag0": 21,
+    "img1_tag1": 35,
+    "img_missing": 0,
+    "kappa": 0.6326013513513513,
+    "n": 240
+   },
+   "acrin|prim": {
+    "agree_pct": 87.20930232558139,
+    "img0_tag0": 122,
+    "img0_tag1": 4,
+    "img1_tag0": 18,
+    "img1_tag1": 28,
+    "img_missing": 0,
+    "kappa": 0.638655462184874,
+    "n": 172
+   },
+   "lung1|all": {
+    "agree_pct": 77.67220902612827,
+    "img0_tag0": 327,
+    "img0_tag1": 0,
+    "img1_tag0": 94,
+    "img1_tag1": 0,
+    "img_missing": 1,
+    "kappa": 0.0,
+    "n": 422
+   },
+   "lung1|prim": {
+    "agree_pct": 77.58620689655173,
+    "img0_tag0": 315,
+    "img0_tag1": 0,
+    "img1_tag0": 91,
+    "img1_tag1": 0,
+    "img_missing": 0,
+    "kappa": 0.0,
+    "n": 406
+   },
+   "lung3|all": {
+    "agree_pct": 62.92134831460674,
+    "img0_tag0": 24,
+    "img0_tag1": 2,
+    "img1_tag0": 31,
+    "img1_tag1": 32,
+    "img_missing": 0,
+    "kappa": 0.32467233846861343,
+    "n": 89
+   },
+   "radiogenomics|all": {
+    "agree_pct": 89.57345971563981,
+    "img0_tag0": 92,
+    "img0_tag1": 8,
+    "img1_tag0": 14,
+    "img1_tag1": 97,
+    "img_missing": 0,
+    "kappa": 0.7915207042127012,
+    "n": 211
+   },
+   "radiogenomics|prim": {
+    "agree_pct": 89.60396039603961,
+    "img0_tag0": 88,
+    "img0_tag1": 8,
+    "img1_tag0": 13,
+    "img1_tag1": 93,
+    "img_missing": 0,
+    "kappa": 0.7920792079207921,
+    "n": 202
+   }
+  },
+  "coverage": {
+   "acrin|all": {
+    "l1": 198,
+    "l1_pct": 82.5,
+    "l1l3": 177,
+    "l1l3_pct": 73.75,
+    "l3": 177,
+    "l3_pct": 73.75,
+    "n": 240
+   },
+   "acrin|prim": {
+    "l1": 138,
+    "l1_pct": 80.23255813953489,
+    "l1l3": 121,
+    "l1l3_pct": 70.34883720930233,
+    "l3": 121,
+    "l3_pct": 70.34883720930233,
+    "n": 172
+   },
+   "lung1|all": {
+    "l1": 150,
+    "l1_pct": 35.54502369668246,
+    "l1l3": 15,
+    "l1l3_pct": 3.5545023696682465,
+    "l3": 15,
+    "l3_pct": 3.5545023696682465,
+    "n": 422
+   },
+   "lung1|prim": {
+    "l1": 145,
+    "l1_pct": 35.714285714285715,
+    "l1l3": 14,
+    "l1l3_pct": 3.4482758620689653,
+    "l3": 14,
+    "l3_pct": 3.4482758620689653,
+    "n": 406
+   },
+   "lung3|all": {
+    "l1": 48,
+    "l1_pct": 53.93258426966292,
+    "l1l3": 34,
+    "l1l3_pct": 38.20224719101124,
+    "l3": 34,
+    "l3_pct": 38.20224719101124,
+    "n": 89
+   },
+   "radiogenomics|all": {
+    "l1": 76,
+    "l1_pct": 36.018957345971565,
+    "l1l3": 21,
+    "l1l3_pct": 9.95260663507109,
+    "l3": 22,
+    "l3_pct": 10.42654028436019,
+    "n": 211
+   },
+   "radiogenomics|prim": {
+    "l1": 71,
+    "l1_pct": 35.148514851485146,
+    "l1l3": 17,
+    "l1l3_pct": 8.415841584158416,
+    "l3": 18,
+    "l3_pct": 8.910891089108912,
+    "n": 202
+   }
+  },
+  "kvp": {
+   "acrin|all": {
+    "known": 240,
+    "missing": 0,
+    "n": 240,
+    "n100": 2,
+    "n120": 115,
+    "n130": 67,
+    "n130_140": 123,
+    "n135": 1,
+    "n140": 55,
+    "pct100": 0.8333333333333334,
+    "pct120": 47.916666666666664,
+    "pct130": 27.916666666666668,
+    "pct130_140": 51.25,
+    "pct135": 0.4166666666666667,
+    "pct140": 22.916666666666668
+   },
+   "acrin|prim": {
+    "known": 172,
+    "missing": 0,
+    "n": 172,
+    "n100": 1,
+    "n120": 89,
+    "n130": 49,
+    "n130_140": 82,
+    "n135": 1,
+    "n140": 32,
+    "pct100": 0.5813953488372093,
+    "pct120": 51.74418604651163,
+    "pct130": 28.488372093023255,
+    "pct130_140": 47.674418604651166,
+    "pct135": 0.5813953488372093,
+    "pct140": 18.6046511627907
+   },
+   "lung1|all": {
+    "known": 324,
+    "missing": 98,
+    "n": 422,
+    "n100": 0,
+    "n120": 245,
+    "n130": 0,
+    "n130_140": 79,
+    "n135": 0,
+    "n140": 79,
+    "pct100": 0.0,
+    "pct120": 75.61728395061728,
+    "pct130": 0.0,
+    "pct130_140": 24.382716049382715,
+    "pct135": 0.0,
+    "pct140": 24.382716049382715
+   },
+   "lung1|prim": {
+    "known": 313,
+    "missing": 93,
+    "n": 406,
+    "n100": 0,
+    "n120": 238,
+    "n130": 0,
+    "n130_140": 75,
+    "n135": 0,
+    "n140": 75,
+    "pct100": 0.0,
+    "pct120": 76.03833865814697,
+    "pct130": 0.0,
+    "pct130_140": 23.961661341853034,
+    "pct135": 0.0,
+    "pct140": 23.961661341853034
+   },
+   "lung3|all": {
+    "known": 89,
+    "missing": 0,
+    "n": 89,
+    "n100": 0,
+    "n120": 74,
+    "n130": 6,
+    "n130_140": 15,
+    "n135": 0,
+    "n140": 9,
+    "pct100": 0.0,
+    "pct120": 83.14606741573034,
+    "pct130": 6.741573033707865,
+    "pct130_140": 16.853932584269664,
+    "pct135": 0.0,
+    "pct140": 10.112359550561798
+   },
+   "radiogenomics|all": {
+    "known": 211,
+    "missing": 0,
+    "n": 211,
+    "n100": 10,
+    "n120": 192,
+    "n130": 1,
+    "n130_140": 9,
+    "n135": 0,
+    "n140": 8,
+    "pct100": 4.739336492890995,
+    "pct120": 90.99526066350711,
+    "pct130": 0.47393364928909953,
+    "pct130_140": 4.265402843601896,
+    "pct135": 0.0,
+    "pct140": 3.7914691943127963
+   },
+   "radiogenomics|prim": {
+    "known": 202,
+    "missing": 0,
+    "n": 202,
+    "n100": 9,
+    "n120": 184,
+    "n130": 1,
+    "n130_140": 9,
+    "n135": 0,
+    "n140": 8,
+    "pct100": 4.455445544554456,
+    "pct120": 91.08910891089108,
+    "pct130": 0.49504950495049505,
+    "pct130_140": 4.455445544554456,
+    "pct135": 0.0,
+    "pct140": 3.9603960396039604
+   }
+  },
+  "power_boot": {
+   "acrin": {
+    "beta": 0.7956216658756148,
+    "power_boot": 0.6292052530918889,
+    "power_se_boot": 0.600118788520444
+   },
+   "radiogenomics": {
+    "beta": 0.7956216658756148,
+    "power_boot": 0.3084873029406463,
+    "power_se_boot": 0.30160071397178023
+   }
+  }
+ },
+ "meta": {
+  "boot": 200,
+  "locked_sha256": "78c52b6f6066c635cbc438d1ebca23df8cb7d2a43cd9a77e0e9856258b09608c",
+  "lung1_events": 359,
+  "lung1_lr": 16.941615418553738,
+  "lung1_lr_df": 5,
+  "lung1_lr_p": 0.004611866316821535,
+  "lung1_n": 406,
+  "mean_maxdiff": 0.0,
+  "model_sha256": "c2c03b41ec3b16b83572b773a47753d65075edc4f171f62b93a29112f4c34858",
+  "seed": 2026,
+  "shrinkage": 0.7048687579978818,
+  "weight_maxdiff": 0.0
+ }
+}

@@ -1,0 +1,129 @@
+{
+ "name": "Lung1 host-biomarker model (M2), frozen for external validation",
+ "frozen_on": "2026-12-23",
+ "development_cohort": {
+  "dataset": "NSCLC-Radiomics (Lung1)",
+  "n": 406,
+  "deaths": 359
+ },
+ "analysis_set_rule": "Lung1 patients with OS, tumour volume and all 5 host markers; arms-down scans excluded (humerus > 0.5 cm2 on the T4 mid-slice, arm_position.py). Apply the same exclusion to every external cohort.",
+ "host_markers": {
+  "emphysema_laa950_log": {
+   "label": "Emphysema, log(1+%LAA-950)",
+   "lung1_mean": 0.9699768184887583,
+   "lung1_sd": 0.9360540367033543,
+   "weight_log_hr_per_sd": -0.05840696153084961,
+   "hr_per_sd": 0.9432659963415653,
+   "hr_95ci": [
+    0.8240053321813651,
+    1.0797875997948154
+   ]
+  },
+  "t4_smm_cm2": {
+   "label": "Skeletal muscle area at T4 (cm\u00b2)",
+   "lung1_mean": 164.16445437101922,
+   "lung1_sd": 33.87898036784666,
+   "weight_log_hr_per_sd": -0.15307909056289445,
+   "hr_per_sd": 0.8580618545325253,
+   "hr_95ci": [
+    0.7222510199749915,
+    1.0194103238916719
+   ]
+  },
+  "t4_smm_hu": {
+   "label": "Skeletal muscle density at T4 (HU)",
+   "lung1_mean": 34.304572250671185,
+   "lung1_sd": 6.853355900479041,
+   "weight_log_hr_per_sd": -0.14342403450326643,
+   "hr_per_sd": 0.8663866131768881,
+   "hr_95ci": [
+    0.7314635260631732,
+    1.026197119536608
+   ]
+  },
+  "t4_sat_cm2": {
+   "label": "Subcutaneous fat area at T4 (cm\u00b2)",
+   "lung1_mean": 149.2600973732735,
+   "lung1_sd": 86.08595082751128,
+   "weight_log_hr_per_sd": -0.05523471085310878,
+   "hr_per_sd": 0.9462630236854609,
+   "hr_95ci": [
+    0.8305991323439704,
+    1.0780335243879589
+   ]
+  },
+  "bone_hu_thoracic_mean": {
+   "label": "Thoracic vertebral bone density (HU)",
+   "lung1_mean": 159.15292096723746,
+   "lung1_sd": 41.238181113626474,
+   "weight_log_hr_per_sd": -0.11713716182096108,
+   "hr_per_sd": 0.88946318440608,
+   "hr_95ci": [
+    0.7822030365894256,
+    1.0114314562921751
+   ]
+  }
+ },
+ "marker_definitions": {
+  "emphysema_laa950_log": "log(1 + % lung voxels < -950 HU), lungs minus tumour + 5 mm (extract.py)",
+  "t4_smm_cm2": "tissue_types skeletal muscle, -29..150 HU, T4 mid-slice, cm2",
+  "t4_smm_hu": "mean HU of that muscle mask",
+  "t4_sat_cm2": "tissue_types subcutaneous fat, -190..-30 HU, T4 mid-slice, cm2",
+  "bone_hu_thoracic_mean": "mean over T1-T12 (not truncated) of median HU of eroded vertebral-body core"
+ },
+ "host_score": "sum over markers of weight * (value - lung1_mean) / lung1_sd; higher = higher hazard. Validate as one covariate added to the cohort's own clinical model (+ contrast flag).",
+ "m2_all_coefficients_log_hr": {
+  "age": 0.006648876000326558,
+  "age_missing": 0.339739791950684,
+  "male": 0.45939618777446256,
+  "stage_IIIa": 0.08520592243703501,
+  "stage_IIIb": -0.12934369717685465,
+  "hist_adenocarcinoma": -0.11501449820204473,
+  "hist_large_cell": -0.14404835093509316,
+  "hist_nos_other": -0.1302334924454666,
+  "hist_missing": 0.04351640193005118,
+  "log_gtv": 0.16284750986757424,
+  "contrast": 0.49545540339734967,
+  "emphysema_laa950_log": -0.05840696153084961,
+  "t4_smm_cm2": -0.15307909056289445,
+  "t4_smm_hu": -0.14342403450326643,
+  "t4_sat_cm2": -0.05523471085310878,
+  "bone_hu_thoracic_mean": -0.11713716182096108
+ },
+ "secondary_coronary_calcium": {
+  "variable": "log(1 + coronary Agatston), unenhanced scans only",
+  "lung1_mean": 4.575893462338347,
+  "lung1_sd": 2.5244571897374017,
+  "n": 315,
+  "deaths": 279,
+  "hr_per_sd": 1.1908292816787527,
+  "hr_95ci": [
+   1.0372866671118595,
+   1.3670997835650491
+  ],
+  "categories_agatston": [
+   "0",
+   "1-100",
+   "101-400",
+   ">400"
+  ]
+ },
+ "provenance": {
+  "code_sha256": {
+   "extract.py": "4eac0d0975e1adfc67ca5e4bd39741cc3ad8b12b84a201721bd85dfb8bc3cfa5",
+   "analyze.py": "ed7d7a57d403c72a0c0c4249049698eab22bd37c0a06b7153e6adcc297bc5d31",
+   "arm_position.py": "4831285d643b10fd0f49df8119c1870833254f579f7fb51c0f76ef768663567b",
+   "freeze_model.py": "6831aed85e94f6334a269181d02af98e5f2771db161fdad5da2f84333a6f35ad"
+  },
+  "input_sha256": {
+   "features_all.csv": "bf4457c18c1edcc4242d5ed92cc13ed7da5ebefc09ac3d2e1fef3bcef7ef0be8",
+   "arm_position.csv": "ba4e52a2ca8f1b04c194d24ce0251ca3e53844bad2b52442bc0dd6aa357551d1",
+   "clinical_harmonized.csv": "bf1220cbefa680a256b2898397cf9488e5c827d50b86c67d20fe8ef787717c2b"
+  },
+  "python": "3.11.18",
+  "lifelines": "0.30.3",
+  "pandas": "2.3.3",
+  "numpy": "2.4.6",
+  "cox_penalizer": 0.01
+ }
+}

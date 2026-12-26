@@ -1,0 +1,19 @@
+# Environment used in the study (CUDA 11.8 build of PyTorch). For scoring only, `pip install -e .` is enough.
+name: ctbodycomp
+channels: [conda-forge]
+dependencies:
+  - python=3.11
+  - pip
+  - pip:
+      - numpy==2.4.6
+      - pandas==2.3.3
+      - scipy==1.17.1
+      - nibabel==5.5.0
+      - lifelines==0.30.3
+      - matplotlib==3.11.2
+      - openpyxl==3.1.5
+      - Pillow==13.0.0
+      - TotalSegmentator==2.18.0
+      - nnunetv2==2.9.0
+      - pytest
+      - -e .

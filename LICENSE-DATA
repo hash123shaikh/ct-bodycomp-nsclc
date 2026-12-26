@@ -1,0 +1,22 @@
+Derived data, model file, results and figures
+=============================================
+
+The contents of data/, model/, results/, figures/ and src/ctbodycomp/data/ are
+Copyright (c) 2026 Hasan Shaikh and are licensed under the Creative Commons
+Attribution-NonCommercial 4.0 International License (CC BY-NC 4.0):
+https://creativecommons.org/licenses/by-nc/4.0/
+
+They are derived from public collections of The Cancer Imaging Archive (TCIA).
+NSCLC-Radiomics (Lung1) is licensed CC BY-NC 3.0, which is why the derived
+material is offered for non-commercial use only. When you use it, cite this
+repository and the source collections:
+
+- NSCLC-Radiomics: doi:10.7937/K9/TCIA.2015.PF0M9REI (CC BY-NC 3.0)
+- NSCLC Radiogenomics: doi:10.7937/K9/TCIA.2017.7hs46erv (CC BY 3.0)
+- ACRIN-NSCLC-FDG-PET: doi:10.7937/tcia.2019.30ilqfcl (CC BY 3.0)
+
+No images, clinical variables or survival outcomes are redistributed here;
+obtain them from TCIA under its data usage policy.
+
+The source code (src/, scripts/, tests/, examples/) is licensed separately
+under the MIT License (see LICENSE).
