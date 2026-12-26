@@ -1,256 +1,281 @@
-# ct-bodycomp-nsclc
+<p align="center">
+  <img src="assets/banner.png" alt="ct-bodycomp-nsclc: automated muscle, fat and bone segmentation on a staging chest CT" width="100%">
+</p>
 
-**Automated chest CT body composition, bone and emphysema measurements in non-small cell lung cancer: a fixed prognostic model and its external validation in three public cohorts.**
+<p align="center">
+  <a href="https://github.com/hash123shaikh/ct-bodycomp-nsclc/actions/workflows/tests.yml"><img src="https://github.com/hash123shaikh/ct-bodycomp-nsclc/actions/workflows/tests.yml/badge.svg" alt="tests"></a>
+  <img src="https://img.shields.io/badge/python-3.10%2B-3776AB?logo=python&logoColor=white" alt="python">
+  <img src="https://img.shields.io/badge/segmentation-TotalSegmentator-0B7A75" alt="TotalSegmentator">
+  <img src="https://img.shields.io/badge/data-TCIA%20public-5B5FC7" alt="TCIA">
+  <img src="https://img.shields.io/badge/code-MIT-2EA44F" alt="MIT">
+  <img src="https://img.shields.io/badge/data-CC%20BY--NC%204.0-lightgrey" alt="CC BY-NC 4.0">
+</p>
 
-[![tests](https://github.com/hash123shaikh/ct-bodycomp-nsclc/actions/workflows/tests.yml/badge.svg)](https://github.com/hash123shaikh/ct-bodycomp-nsclc/actions/workflows/tests.yml)
-![python](https://img.shields.io/badge/python-3.10%2B-blue)
-![code license](https://img.shields.io/badge/code-MIT-green)
-![data license](https://img.shields.io/badge/data-CC%20BY--NC%204.0-lightgrey)
-
-Almost every patient with lung cancer has a staging chest CT. Besides the tumor, that scan shows the patient's
-muscle, fat, bone and lungs, and open software ([TotalSegmentator](https://github.com/wasserth/TotalSegmentator))
-can now measure them automatically. This repository asks a practical question: **if a survival model is built
-from these automated measurements in one cohort, does it still add information in other hospitals' patients
-and scans?**
-
-It contains everything needed to check, reuse or extend the study: the code, the fixed model file, per-patient
-CT measurements, every result report (including the negative and exploratory ones), the dated protocol log and
-the figures.
-
-> **Short answer.** The model helped a little in the cohort it was built in, but its prespecified success
-> criterion was **not met** in either external cohort. The measured values themselves differed with scan
-> protocol (reconstruction kernel, contrast, arm position) between cohorts. Automated CT body composition
-> should be tested locally, on local scan protocols, before it is used for prognosis.
+<p align="center">
+  <b><a href="#-the-story">The story</a></b> ·
+  <b><a href="#-results-at-a-glance">Results</a></b> ·
+  <b><a href="#-what-it-means">What it means</a></b> ·
+  <b><a href="#-use-it">Use it</a></b> ·
+  <b><a href="#-reproduce-it">Reproduce it</a></b> ·
+  <b><a href="#-citation">Cite</a></b>
+</p>
 
 ---
 
-## Contents
+Every patient with lung cancer gets a staging CT. Doctors read it for the **tumor**, but the same scan also
+shows the **patient**: how much muscle they have, how fatty that muscle is, their fat reserves, their bone
+density and their emphysema. Software can now measure all of this automatically, at no extra cost and no extra
+radiation.
 
-- [The study in one page](#the-study-in-one-page)
-- [Results](#results)
-- [How to interpret the results](#how-to-interpret-the-results)
-- [Use the package](#use-the-package)
-- [Reproduce the study](#reproduce-the-study)
-- [Repository layout](#repository-layout)
-- [Data sources and licenses](#data-sources-and-licenses)
-- [Limitations](#limitations)
-- [Citation](#citation)
+So it is tempting to turn these measurements into a survival model. This project asks the question that comes
+**before** anyone should use such a model in a clinic:
+
+> ### *If a model is built from automated CT body composition in one hospital's patients, does it still work on another hospital's patients and scans?*
+
+> [!IMPORTANT]
+> **The answer here was no.** A model built in one cohort and **fixed before testing** did not meet its
+> prespecified success criterion in either of two external cohorts. The same software also produced
+> systematically different values on different scan protocols. This repository documents that result
+> completely, including the code, the model file, the data and a dated log of every analysis decision.
 
 ---
 
-## The study in one page
+## 📖 The story
 
-**Cohorts** (all public, from [The Cancer Imaging Archive](https://www.cancerimagingarchive.net/), TCIA):
+### 1 · The question
 
-| Role | Cohort | Treatment | Analysis set | Deaths |
-|---|---|---|---|---|
-| Development | NSCLC-Radiomics (Lung1) | Radiotherapy | 406 | 359 |
-| External validation 1 | NSCLC Radiogenomics | Surgery | 202 | 63 |
-| External validation 2 | ACRIN 6668 (ACRIN-NSCLC-FDG-PET) | Chemoradiotherapy | 172 | 132 |
+Low muscle mass (sarcopenia), fatty muscle (myosteatosis), emphysema and low bone density have all been linked
+with worse outcomes in lung cancer, mostly in **single-center** studies. Few have tested a **fixed** model on
+**outside** data, and almost none ask whether the *scan itself* changes the numbers.
 
-**Five CT measurements**, all fully automated from one pretreatment chest CT per patient:
+### 2 · What I built
 
-| Measurement | How it is measured |
+An end-to-end, fully automated pipeline for **873 pretreatment chest CTs** from three public cohorts of
+The Cancer Imaging Archive (TCIA):
+
+```mermaid
+flowchart LR
+    A["📥 TCIA download<br/>3 public NSCLC cohorts"] --> B["🗂️ One CT per patient<br/>DICOM → NIfTI, rules logged"]
+    B --> C["🧠 TotalSegmentator<br/>organs · vertebrae · tissue types"]
+    C --> D["📏 5 measurements<br/>emphysema · T4 muscle area & HU<br/>T4 fat · vertebral bone HU"]
+    D --> E["🙋 Arm position check<br/>arms-down scans excluded"]
+    E --> F["📈 Cox model<br/>developed in Lung1"]
+    F --> G["🔒 Model fixed<br/>2026-12-23"]
+    G --> H["🧪 External test<br/>Radiogenomics · ACRIN 6668"]
+```
+
+<table>
+<tr>
+<td width="55%"><img src="figures/fig2_measurements.png" alt="Measurements on real CT"></td>
+<td>
+
+**The five measurements**, all automatic:
+
+| | Measurement |
 |---|---|
-| Emphysema | % of lung voxels below −950 HU (%LAA−950), tumor plus a 5-mm margin removed; modelled as log(1 + %) |
-| T4 muscle area | Skeletal muscle (−29 to 150 HU) on the mid-vertebral slice of T4, cm² |
-| T4 muscle attenuation | Mean HU of that muscle (lower = fattier muscle, myosteatosis) |
-| T4 subcutaneous and chest-wall fat | Fat (−190 to −30 HU) in the subcutaneous compartment on the same slice, cm² |
-| Thoracic vertebral bone attenuation | Median HU of the eroded vertebral-body core, averaged over T1–T12 (uncalibrated) |
+| 🫁 | **Emphysema**: % of lung below −950 HU |
+| 💪 | **Muscle area** at the T4 vertebra |
+| 🥩 | **Muscle attenuation** at T4 (lower = fattier) |
+| 🧈 | **Subcutaneous and chest-wall fat** at T4 |
+| 🦴 | **Vertebral bone attenuation**, T1–T12 |
 
-T4 was used instead of the usual L3 because L3 is often outside a chest CT (L3 was covered in only 3% of Lung1
-and 9% of Radiogenomics scans). Scans with the **arms down at T4** were excluded in every cohort, because arm
-tissue inflates T4 muscle and fat.
+T4 was chosen over the usual L3 because L3 is
+often outside a chest CT (covered in only 3% of
+Lung1 scans). Scans with the **arms down** were
+excluded: arm tissue inflates T4 muscle and fat
+(panel c).
 
-![Study flow](figures/fig1_flow.png)
+</td>
+</tr>
+</table>
 
-**Design.** A Cox model (clinical factors + tumor volume + contrast + the five measurements) was fitted in
-Lung1. The five measurement weights and the Lung1 means and SDs were then **fixed** on 2026-12-23 in
-[`model/lung1_frozen_2026-12-23.json`](model/lung1_frozen_2026-12-23.json), together with the external-test
-script ([`scripts/validate_external.py`](scripts/validate_external.py)). In each external cohort the fixed
-score was added to that cohort's own clinical model.
+### 3 · The test, fixed in advance
 
-**Prespecified success criterion:** likelihood-ratio (LR) test p < 0.05 **and** hazard ratio (HR) > 1 for the score.
+| Role | Cohort | Treatment | Patients | Deaths |
+|---|---|---|---:|---:|
+| 🟢 Development | NSCLC-Radiomics (Lung1), Netherlands | Radiotherapy | 406 | 359 |
+| 🟠 External test 1 | NSCLC Radiogenomics, USA | Surgery | 202 | 63 |
+| 🟣 External test 2 | ACRIN 6668, US multicenter trial | Chemoradiotherapy | 172 | 132 |
 
-**Transparency notes** (also in the paper):
+The model weights and the Lung1 scaling were saved to a file and **fixed on 2026-12-23**, together with the test
+script, before the ACRIN 6668 outcomes were analyzed. The rule for success was set in advance:
+**likelihood-ratio p < 0.05 and hazard ratio > 1**.
+
+<details>
+<summary><b>🔍 Transparency notes</b> (click to expand)</summary>
+
 - The Radiogenomics outcomes had already been analyzed with the development code **before** the model was
-  fixed (see the dated [protocol log](docs/protocol_log.md)), so Radiogenomics is not a blind test.
-  ACRIN 6668 outcomes were analyzed only with the fixed model, after a dry run without outcome data.
-- File checksums ([`model/SHA256SUMS`](model/SHA256SUMS)) show the model and script have not changed since; they cannot prove *when*
-  the files were made.
-- Deviations from the original protocol are recorded in the protocol log. The pooled analysis and all post hoc
-  analyses are labelled as such.
+  fixed, so Radiogenomics is not a blind test. ACRIN 6668 is the blind test: its outcomes were analyzed only with
+  the fixed model, after a dry run without outcome data.
+- [`model/SHA256SUMS`](model/SHA256SUMS) shows the model file and scripts are unchanged since they were fixed.
+  Checksums cannot prove *when* a file was made; the dated [protocol log](docs/protocol_log.md) records the
+  timeline, including every deviation from the original plan.
+- Pooled and post hoc analyses are labeled as such everywhere.
 
----
+</details>
 
-## Results
-
-### 1. Development (Lung1)
-
-Adding the five measurements to the clinical model improved fit (LR p = 0.0046), but only modestly: the
-optimism-corrected C-index rose from 0.584 to 0.597. Each of the five measurements had a hazard ratio below 1
-per Lung1 SD (0.86–0.95), so higher values went with lower hazard. For muscle, fat and bone this is the
-expected direction; for emphysema it is not. No single measurement was significant on its own. Per-marker weights: [`model/lung1_frozen_2026-12-23.json`](model/lung1_frozen_2026-12-23.json).
-
-### 2. External validation — prespecified test
+### 4 · What happened
 
 ![External validation](figures/fig4_validation.png)
 
-| Cohort | n (deaths) | HR per unit of score (95% CI) | LR p | C clinical → + score | ΔC (95% CI) | Success |
-|---|---|---|---|---|---|---|
-| Radiogenomics | 202 (63) | 2.45 (0.83–7.25) | 0.10 | 0.717 → 0.718 | +0.002 (−0.010 to +0.026) | **not met** |
-| ACRIN 6668 | 172 (132) | 0.69 (0.34–1.40) | 0.31 | 0.606 → 0.611 | +0.005 (−0.005 to +0.026) | **not met** |
+In Lung1 the five measurements improved the model only a little (optimism-corrected C-index **0.584 → 0.597**).
+In the external cohorts the fixed score added **nothing measurable**: neither cohort met the success criterion.
 
-Full tables, including sensitivity analyses (arms-down scans included, PET/CT-only, diagnostic-CT-only,
-lossy-compressed scans removed): [`results/validation_radiogenomics.md`](results/validation_radiogenomics.md),
-[`results/validation_acrin.md`](results/validation_acrin.md). None met the criterion.
+### 5 · Why: the scans themselves were different
 
-### 3. The measured values differ between cohorts and scan protocols
+![Marker values by cohort and protocol](figures/fig3_markers.png)
 
-![Marker values by cohort](figures/fig3_markers.png)
+The same software gave systematically different values in each cohort. In Radiogenomics, where most scans
+were thin, sharp-kernel reconstructions, median emphysema was **9.4%** on sharp/medium kernels versus
+**0.14%** on soft kernels. Muscle attenuation was higher on contrast-enhanced scans in all three cohorts.
+A weight learned on one scan protocol can mean something different on another. *(Kernel, slice thickness and
+inspiration were intertwined in Radiogenomics, and the cohorts also differ in treatment and case mix, so this is
+an association, not proof of cause.)*
 
-The same software produced systematically different values in each cohort. For example, in Radiogenomics,
-where most scans were thin, sharp-kernel reconstructions, median emphysema was **9.4%** on sharp/medium kernels
-versus **0.14%** on soft kernels. (In Lung1 and ACRIN the few non-soft scans did not show this pattern; kernel,
-slice thickness and inspiration were intertwined in Radiogenomics.) Muscle attenuation was higher on contrast-enhanced
-scans in all three cohorts. Acquisition details per cohort: [`data/acquisition_by_cohort.csv`](data/acquisition_by_cohort.csv).
+---
 
-### 4. Exploratory pooled analysis (not a validation)
+## 📊 Results at a glance
+
+| | Lung1 (development) | Radiogenomics | ACRIN 6668 (blind) |
+|---|:---:|:---:|:---:|
+| **Patients / deaths** | 406 / 359 | 202 / 63 | 172 / 132 |
+| **HR per unit of score (95% CI)** | fitted here | 2.45 (0.83–7.25) | 0.69 (0.34–1.40) |
+| **Likelihood-ratio p** | 0.0046 | 0.10 | 0.31 |
+| **C-index, clinical → + score** | 0.584 → 0.597 ¹ | 0.717 → 0.718 | 0.606 → 0.611 |
+| **Prespecified criterion** | — | ❌ not met | ❌ not met |
+
+¹ optimism-corrected. Full tables and every sensitivity analysis:
+[`results/validation_radiogenomics.md`](results/validation_radiogenomics.md),
+[`results/validation_acrin.md`](results/validation_acrin.md), [`results/results.md`](results/results.md).
+
+<details>
+<summary><b>📈 Exploratory pooled analysis and post hoc checks</b> (not validation)</summary>
 
 ![Forest plot](figures/fig5_forest.png)
 
-With each measurement standardized within its own cohort and the Cox model stratified by cohort, the five
-measurements were jointly associated with survival when Lung1 was included (joint p = 0.0027), but not in the
-two external cohorts alone (p = 0.087). See [`results/pooled_exploratory.md`](results/pooled_exploratory.md).
+- **Pooled, exploratory:** with each measurement standardized within its cohort and the Cox model stratified
+  by cohort, the five measurements were jointly associated with survival when Lung1 was included (p = 0.0027),
+  but not in the two external cohorts alone (p = 0.087).
+  [`results/pooled_exploratory.md`](results/pooled_exploratory.md)
+- **Power, post hoc:** to detect an effect 80% as large as in Lung1, power was 31% in Radiogenomics and 63%
+  in ACRIN 6668, so Radiogenomics was too small to decide either way.
+- **Other post hoc checks** (covariate-adjusted slopes, heterogeneity, kernel subsets, field-of-view truncation,
+  L3 coverage): [`results/posthoc_round1.md`](results/posthoc_round1.md).
 
-### 5. Post hoc checks
-
-Post hoc power to detect an effect 80% as large as in Lung1 (the Lung1 optimism-corrected slope) was low:
-31% in Radiogenomics and 63% in ACRIN 6668.
-Other post hoc analyses (covariate-adjusted slopes, heterogeneity, kernel subsets, field-of-view truncation,
-L3 coverage): [`results/posthoc_round1.md`](results/posthoc_round1.md). These were not prespecified and are
-reported for interpretation only.
-
----
-
-## How to interpret the results
-
-- **The negative result is the main finding.** A model built from automated CT body composition in one cohort
-  did not add useful prognostic information in two external cohorts. ACRIN 6668 is the informative, blind test;
-  Radiogenomics was small (63 deaths) and too underpowered to decide either way.
-- **Why might it not transfer?** The measured values changed with things radiology departments control: the
-  reconstruction kernel, slice thickness, contrast phase, field of view and arm position. A standardized cut
-  point or weight learned on one protocol can mean something different on another. Differences in case mix and
-  treatment (radiotherapy, surgery, chemoradiotherapy) are an equally possible explanation, and segmentation
-  error was not reader-verified in every scan.
-- **This does not mean body composition is unimportant.** Many single-center studies link low muscle mass and
-  quality with worse outcomes. The point here is narrower: a *fixed, automated* score did not carry over between
-  centers and protocols.
-- **Practical implications** (not tested in this study): report the source series and reconstruction kernel with
-  any automated value; prefer soft-kernel, arms-up, full-field-of-view reconstructions for quantification; build
-  protocol-specific reference values or recalibrate locally; and test any such model on local data before use.
+</details>
 
 ---
 
-## Use the package
+## 💡 What it means
 
-The `ctbodycomp` package lets you (1) measure the five markers on your own CT, exactly as in the study, and
-(2) apply the fixed Lung1 model, for example to validate it on your own cohort.
+| | Take-home message |
+|---|---|
+| 🧭 | **The negative result is the finding.** A fixed, automated body-composition score did not carry over to new centers. ACRIN 6668 is the informative, blind test. |
+| 🖥️ | **Scan protocol matters.** Kernel, slice thickness, contrast, field of view and arm position all differed with the measured values, and radiology departments control all of them. |
+| 🫀 | **Body composition still matters.** This study does not say muscle or fat are unimportant; it says a single fixed score built at one center should not be assumed to transfer. |
+| ✅ | **Before using such a model** (not tested here): report the source series and kernel, prefer soft-kernel, arms-up, full-field-of-view reconstructions, recalibrate locally, and validate on local data. |
+
+---
+
+## 🚀 Use it
+
+The **`ctbodycomp`** package measures the five markers on your own CT **exactly as in the study** (the code is
+verified identical by a test) and applies the fixed model, for example to validate it on your own cohort.
 
 ```bash
-git clone https://github.com/hash123shaikh/ct-bodycomp-nsclc.git
-cd ct-bodycomp-nsclc
-pip install -e .                 # scoring only (numpy, pandas, scipy, nibabel)
-pip install -e ".[segment]"      # + TotalSegmentator, to segment new scans
-pip install -e ".[analysis,test]" # + survival analysis, figures and tests
-pytest                           # checks the package reproduces the study's numbers
+git clone https://github.com/hash123shaikh/ct-bodycomp-nsclc.git && cd ct-bodycomp-nsclc
+pip install -e ".[segment,test]"   # drop "segment" if you only want to score existing measurements
+pytest                             # reproduces the study's score distributions
 ```
 
-**Measure one CT** (NIfTI in HU). The `tissue_types` task needs a free academic licence from the
-TotalSegmentator authors (`totalseg_set_license -l <key>`).
+**Measure one CT** (NIfTI, HU), then **score** a table of patients:
 
 ```bash
 ctbodycomp measure ct.nii.gz segs/patient001 --segment --out patient001.json
-```
-
-```python
-from ctbodycomp.measure import segment, measure
-segment("ct.nii.gz", "segs/patient001")                  # four TotalSegmentator tasks
-f = measure("ct.nii.gz", "segs/patient001", gtv_path=None)
-print(f["laa950_pct"], f["t4_smm_cm2"], f["t4_smm_hu"], f["t4_sat_cm2"],
-      f["bone_hu_thoracic_mean"], f["contrast"], f["arms_down_t4"])
-```
-
-**Score a table of measurements** with the fixed model:
-
-```bash
 ctbodycomp score my_measurements.csv --out my_scores.csv
 ```
 
 ```python
-import pandas as pd
+from ctbodycomp.measure import segment, measure
 from ctbodycomp import score
-s = score(pd.read_csv("my_measurements.csv"))   # adds z-scores, 'score', 'score_usable'
+
+segment("ct.nii.gz", "segs/patient001")            # four TotalSegmentator tasks
+f = measure("ct.nii.gz", "segs/patient001")         # emphysema, T4 muscle/fat, bone, contrast, arm position
 ```
 
-The score is `sum_k w_k (x_k − mean_k) / sd_k` with the Lung1 weights, means and SDs; higher means higher
-predicted hazard **in Lung1**. Arms-down scans and rows with a missing marker are flagged as unusable. A worked
-example on the published measurements is in [`examples/quickstart.py`](examples/quickstart.py).
+> [!NOTE]
+> The `tissue_types` task needs a free academic licence from the TotalSegmentator authors
+> (`totalseg_set_license -l <key>`). A worked example on the published data:
+> [`examples/quickstart.py`](examples/quickstart.py).
 
-> ⚠️ **Research use only.** The model did not meet its prespecified criterion in external data. Do not use it
-> for patient care.
+> [!WARNING]
+> **Research use only.** The model did not meet its prespecified criterion on external data. Do not use it for
+> patient care.
 
 ---
 
-## Reproduce the study
+## 🔁 Reproduce it
 
-The scripts in [`scripts/`](scripts/) are the **exact files used**, byte for byte, with the file paths of the
-author's machine at the top of each file (edit them, or recreate the same layout). The checksums of the key
-files are in [`model/SHA256SUMS`](model/SHA256SUMS) and in the model file's `provenance` block.
+You can check the statistics without re-segmenting anything: the per-patient CT measurements are in
+[`data/`](data/) (described in [`docs/data_dictionary.md`](docs/data_dictionary.md)). Clinical data and
+outcomes are not redistributed; download them from TCIA and join on `patient_id`.
+
+<details>
+<summary><b>🛠️ Full pipeline, step by step</b></summary>
+
+The scripts in [`scripts/`](scripts/) are the **exact files used, byte for byte**, with the file paths of the
+author's machine at the top of each (edit them for your layout).
 
 | Step | Script(s) | Output |
 |---|---|---|
-| 1. Download from TCIA | `tcia_download_clean.py`, `select_acrin_pretreatment.py` (Lung1: `download_nsclc_radiomics.py`, `reorganize_nsclc_radiomics.py`) | DICOM |
-| 2. Convert and select one CT per patient | `build_ready.py`, `acrin_ct_candidates.py` | NIfTI CT, tumor masks, harmonized clinical table |
+| 1. Download from TCIA | `tcia_download_clean.py`, `select_acrin_pretreatment.py`, `download_nsclc_radiomics.py`, `reorganize_nsclc_radiomics.py` | DICOM |
+| 2. One CT per patient, NIfTI | `build_ready.py`, `acrin_ct_candidates.py` | CT, tumor masks, harmonized clinical table |
 | 3. Segment and measure | `run.sh` / `run_all.sh` → `extract.py` | per-patient `features.json` |
 | 4. Arm position at T4 | `arm_position.py` | `arm_position.csv` |
-| 5. Development, sensitivity, QC | `analyze.py`, `sensitivity.py`, `qc_dice.py`, `qc_outliers.py` | `results/results.md`, `sensitivity.md`, QC |
+| 5. Development, sensitivity, QC | `analyze.py`, `sensitivity.py`, `qc_dice.py`, `qc_outliers.py` | `results/` |
 | 6. Fix the model | `freeze_model.py` | `model/lung1_frozen_2026-12-23.json` |
-| 7. External test | `validate_external.py --cohort radiogenomics|acrin` | `results/validation_*.md` |
-| 8. Exploratory and post hoc | `pooled.py`, `fair_lr.py`, `posthoc_round1.py` | `results/pooled_exploratory.md`, `posthoc_round1.*` |
+| 7. External test | `validate_external.py --cohort radiogenomics` / `acrin` | `results/validation_*.md` |
+| 8. Exploratory, post hoc | `pooled.py`, `fair_lr.py`, `posthoc_round1.py` | `results/` |
 | 9. Figures | `make_figures_tex.py`, `figstyle.py` | `figures/` |
 
-Software used: Python 3.11.18, TotalSegmentator 2.18.0 (nnU-Net v2 2.9.0, PyTorch 2.6.0), lifelines 0.30.3,
-pandas 2.3.3, numpy 2.4.6, scipy 1.17.1, nibabel 5.5.0, matplotlib 3.11.2. See [`environment.yml`](environment.yml).
+**Software:** Python 3.11.18 · TotalSegmentator 2.18.0 (nnU-Net v2 2.9.0, PyTorch 2.6.0) · lifelines 0.30.3 ·
+pandas 2.3.3 · numpy 2.4.6 · scipy 1.17.1 · nibabel 5.5.0 · matplotlib 3.11.2 ([`environment.yml`](environment.yml)).
 
-You do not need to re-segment to check the statistics: the per-patient measurements are in
-[`data/`](data/). Survival outcomes and clinical variables are not redistributed; download them from TCIA
-(links below) and join on `patient_id`.
+</details>
 
----
-
-## Repository layout
+<details>
+<summary><b>🗺️ Repository map</b></summary>
 
 ```
 ct-bodycomp-nsclc/
-├── src/ctbodycomp/      installable package: measure.py, model.py, cli.py, data/ (fixed model)
-├── model/               fixed model file + SHA256SUMS
-├── scripts/             exact study code, in the run order above
-├── data/                per-patient CT measurements, arm position, analysis sets, acquisition summary
-├── results/             every result report (validation, sensitivity, pooled, post hoc, QC)
-├── figures/             main and supplementary figures (PNG + vector PDF)
-├── docs/                dated protocol log, data dictionary
-├── examples/            quickstart.py
-└── tests/               reproduction tests
+├── src/ctbodycomp/   installable package: measure · model · CLI · fixed model file
+├── model/            fixed model + SHA256SUMS
+├── scripts/          exact study code, in run order
+├── data/             per-patient CT measurements · arm position · analysis sets · acquisition summary
+├── results/          every result report: validation, sensitivity, pooled, post hoc, QC
+├── figures/          main and supplementary figures (PNG + vector PDF)
+├── docs/             dated protocol log · data dictionary
+├── examples/         quickstart.py
+└── tests/            reproduction tests (run on every push)
 ```
 
-The columns of every data file are described in [`docs/data_dictionary.md`](docs/data_dictionary.md).
+</details>
 
 ---
 
-## Data sources and licenses
+## 🎓 What this project demonstrates
 
-Images and clinical data come from TCIA. Please cite the collections and TCIA when you use the data:
+| Skill | Where to see it |
+|---|---|
+| **Medical image analysis at scale**: automated segmentation and quantitative CT on 873 scans from three public collections | [`scripts/extract.py`](scripts/extract.py), [`figures/fig2_measurements.png`](figures/fig2_measurements.png) |
+| **Study design and prespecification**: development, fixing, blind external testing, dated decision log | [`docs/protocol_log.md`](docs/protocol_log.md), [`model/`](model/) |
+| **Survival statistics**: Cox models, likelihood-ratio tests, optimism-corrected C-index, calibration slope, power | [`scripts/analyze.py`](scripts/analyze.py), [`scripts/validate_external.py`](scripts/validate_external.py) |
+| **Critical analysis of a negative result**: acquisition protocol, arm position, kernel, case mix | [`results/posthoc_round1.md`](results/posthoc_round1.md), [`data/acquisition_by_cohort.csv`](data/acquisition_by_cohort.csv) |
+| **Reproducible research software**: installable package, tests that reproduce the paper's numbers, continuous integration | [`src/ctbodycomp/`](src/ctbodycomp/), [`tests/`](tests/) |
+
+---
+
+## 📚 Data sources and licenses
 
 | Collection | DOI | License |
 |---|---|---|
@@ -258,39 +283,46 @@ Images and clinical data come from TCIA. Please cite the collections and TCIA wh
 | NSCLC Radiogenomics | [10.7937/K9/TCIA.2017.7hs46erv](https://doi.org/10.7937/K9/TCIA.2017.7hs46erv) | CC BY 3.0 |
 | ACRIN-NSCLC-FDG-PET (ACRIN 6668) | [10.7937/tcia.2019.30ilqfcl](https://doi.org/10.7937/tcia.2019.30ilqfcl) | CC BY 3.0 |
 
-- **Code** (`src/`, `scripts/`, `tests/`, `examples/`): [MIT License](LICENSE).
-- **Derived data, results and figures** (`data/`, `results/`, `figures/`, `model/`): [CC BY-NC 4.0](LICENSE-DATA),
-  because they are derived in part from Lung1, which is licensed for non-commercial use.
-- TotalSegmentator is licensed by its authors; the `tissue_types` task requires their (free, academic) licence.
+- **Code** (`src/`, `scripts/`, `tests/`, `examples/`): [MIT](LICENSE).
+- **Derived data, model, results and figures**: [CC BY-NC 4.0](LICENSE-DATA), because they derive in part from
+  Lung1, which is licensed for non-commercial use.
+- TotalSegmentator is licensed by its authors; `tissue_types` needs their free academic licence.
 
----
+<details>
+<summary><b>⚠️ Limitations</b></summary>
 
-## Limitations
-
-- One CT per patient; segmentations were checked against manual lung, heart, spinal cord and esophagus contours
+- One CT per patient. Segmentations were checked against manual lung, heart, spinal cord and esophagus contours
   in Lung1 and by visual review of outlying Lung1 values, but not reader-verified in every scan.
 - Bone attenuation is uncalibrated (no phantom) and is affected by contrast and kernel.
-- The external cohorts are modest (63 and 132 deaths); post hoc power was low.
-- The cohorts differ in treatment, era and scanner as well as in protocol, so protocol effects cannot be fully
+- The external cohorts are modest (63 and 132 deaths) and post hoc power was low.
+- The cohorts differ in treatment, era and scanner as well as protocol, so protocol effects cannot be fully
   separated from case mix.
 - Coronary calcium was measured on non-gated scans and only as a secondary marker.
 
+</details>
+
 ---
 
-## Citation
+## 📝 Citation
 
 The manuscript is in preparation. Until it is published, please cite this repository (GitHub's
-"Cite this repository" button uses [`CITATION.cff`](CITATION.cff)):
+**"Cite this repository"** button uses [`CITATION.cff`](CITATION.cff)):
 
-> Shaikh H. ct-bodycomp-nsclc: automated chest CT body composition and lung markers in non-small cell lung
-> cancer — external validation in three public cohorts. GitHub repository, 2026.
-> https://github.com/hash123shaikh/ct-bodycomp-nsclc
+```text
+Shaikh H. ct-bodycomp-nsclc: automated chest CT body composition and lung markers in non-small cell lung
+cancer, external validation in three public cohorts. GitHub repository, 2026.
+https://github.com/hash123shaikh/ct-bodycomp-nsclc
+```
 
-Please also cite TotalSegmentator (Wasserthal et al., *Radiology: Artificial Intelligence* 2023) and the TCIA
-collections above.
+Please also cite [TotalSegmentator](https://doi.org/10.1148/ryai.230024) (Wasserthal et al., *Radiology:
+Artificial Intelligence*, 2023) and the TCIA collections above.
 
-**Author:** Hasan Shaikh, Department of Computer Science and Engineering, Aligarh Muslim University, India.
-Questions and bug reports: please open a [GitHub issue](https://github.com/hash123shaikh/ct-bodycomp-nsclc/issues).
+---
 
-**Use of AI tools:** a large language model (Claude, Anthropic) assisted with code, figures, literature searching
-and writing. The author designed the study and verified all code, numbers and text.
+<p align="center">
+  <b>Hasan Shaikh</b> · Department of Computer Science and Engineering, Aligarh Muslim University, India<br>
+  Questions, ideas or collaboration: please open a <a href="https://github.com/hash123shaikh/ct-bodycomp-nsclc/issues">GitHub issue</a>.
+</p>
+
+<sub>A large language model (Claude, Anthropic) assisted with code, figures, literature searching and writing.
+The author designed the study and verified all code, numbers and text.</sub>
