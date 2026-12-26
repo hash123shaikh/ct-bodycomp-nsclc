@@ -13,7 +13,7 @@
   <img src="https://img.shields.io/badge/data-CC%20BY--NC%204.0-lightgrey" alt="CC BY-NC 4.0">
 </p>
 
-<h1 align="center">External validation of an automated CT body-composition model in non-small cell lung cancer</h3>
+<h1 align="center">External validation of an automated CT body-composition model in non-small cell lung cancer</h1>
 
 <p align="center">
   <a href="#1-overview">Overview</a> ·
