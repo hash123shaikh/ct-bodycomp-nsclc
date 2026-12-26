@@ -1,11 +1,14 @@
-# Data dictionary
+# data/
+
+Per-patient CT measurements and analysis sets from the study (licensed [CC BY-NC 4.0](../LICENSE-DATA)).
+This page is the data dictionary.
 
 All files are keyed by `dataset` (`lung1`, `radiogenomics`, `acrin`) and `patient_id` (the TCIA patient ID).
 No clinical variables or outcomes are included; download them from TCIA and join on these two columns.
 Measurements come from one pretreatment chest CT per patient and the TotalSegmentator label maps
 (`scripts/2_measurement/extract.py`, identical to `ctbodycomp._features`).
 
-## data/ct_measurements_all.csv — one row per segmented patient (873 rows)
+## ct_measurements_all.csv — one row per segmented patient (873 rows)
 
 **Model inputs** (the five measurements of the fixed model; `emphysema_laa950_log = log(1 + laa950_pct)`):
 
@@ -37,7 +40,7 @@ Measurements come from one pretreatment chest CT per patient and the TotalSegmen
 | `seg_seconds` | s | Segmentation run time |
 | `qc_override` | text | Reason a value was set to missing after quality control (2 patients) |
 
-## data/arm_position.csv
+## arm_position.csv
 
 | Column | Definition |
 |---|---|
@@ -46,27 +49,21 @@ Measurements come from one pretreatment chest CT per patient and the TotalSegmen
 | `arms_down_t4` | Either side > 0.5 cm²: arms down; excluded from the primary analysis in every cohort |
 | `humerus_slices_in_scan` | Slices containing any humerus |
 
-## data/primary_analysis_sets.csv
+## primary_analysis_sets.csv
 
 Patients in the primary analysis sets (Lung1 406, Radiogenomics 202, ACRIN 172), built with the study code
 (arms-down excluded, all five markers present, usable survival data; Lung1 also needs a tumor volume).
 
-## data/acquisition_by_cohort.csv
+## acquisition_by_cohort.csv
 
 Acquisition summary per cohort, for all segmented patients and for the primary set: slice thickness, kernel
 class (soft / medium / sharp, one rule for all cohorts, see `results/posthoc_round1.md`), kVp, contrast,
 manufacturer, PET/CT vs diagnostic CT, field-of-view truncation at T4, arms-down count and lung attenuation.
 
-## data/qc_dice_lung1.csv
+## qc_dice_lung1.csv
 
 Dice overlap between TotalSegmentator and the manual Lung1 contours (lungs, heart, spinal cord, esophagus).
 
-## data/flow_counts.json
+## flow_counts.json
 
 Patient counts at each step of the flow diagram (Figure 1).
-
-## model/lung1_frozen_2026-12-23.json
-
-The fixed model: for each measurement the Lung1 mean, SD and weight (log HR per Lung1 SD), the full development
-model coefficients, measurement definitions, the secondary coronary-calcium model and a provenance block
-(checksums of code and inputs, software versions, Cox penalizer 0.01).

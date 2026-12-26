@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="230" viewBox="0 0 1200 230" role="img" aria-label="Key findings: development C-index 0.584 to 0.597; external test not met in Radiogenomics or ACRIN 6668; emphysema 12.2% vs 0.14% by kernel">
+<rect width="1200" height="230" fill="#ffffff"/>
+<rect x="4" y="4" width="376" height="222" rx="14" fill="#ffffff" stroke="#d0d7de" stroke-width="1.5"/>
+<rect x="4" y="4" width="376" height="8" rx="4" fill="#009090"/>
+<rect x="4" y="8" width="376" height="6" fill="#009090"/>
+<circle cx="34" cy="52" r="7" fill="#009090"/>
+<text x="50" y="58" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="700" letter-spacing="1.5" fill="#57606a">DEVELOPMENT · LUNG1</text>
+<text x="28" y="122" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="40" font-weight="700" fill="#1f2328">0.584 → 0.597</text>
+<text x="28" y="165" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="18" fill="#57606a">C-index with the five CT measurements</text>
+<text x="28" y="193" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="18" fill="#57606a">likelihood-ratio p = 0.0046 (n = 406)</text>
+<rect x="412" y="4" width="376" height="222" rx="14" fill="#ffffff" stroke="#d0d7de" stroke-width="1.5"/>
+<rect x="412" y="4" width="376" height="8" rx="4" fill="#C4661A"/>
+<rect x="412" y="8" width="376" height="6" fill="#C4661A"/>
+<circle cx="442" cy="52" r="7" fill="#C4661A"/>
+<text x="458" y="58" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="700" letter-spacing="1.5" fill="#57606a">EXTERNAL TEST</text>
+<text x="436" y="122" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="40" font-weight="700" fill="#1f2328">Not met</text>
+<text x="436" y="165" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="18" fill="#57606a">Radiogenomics HR 2.45 (0.83–7.25)</text>
+<text x="436" y="193" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="18" fill="#57606a">ACRIN 6668 (blind) HR 0.69 (0.34–1.40)</text>
+<rect x="820" y="4" width="376" height="222" rx="14" fill="#ffffff" stroke="#d0d7de" stroke-width="1.5"/>
+<rect x="820" y="4" width="376" height="8" rx="4" fill="#5B5FC7"/>
+<rect x="820" y="8" width="376" height="6" fill="#5B5FC7"/>
+<circle cx="850" cy="52" r="7" fill="#5B5FC7"/>
+<text x="866" y="58" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="700" letter-spacing="1.5" fill="#57606a">SCAN PROTOCOL</text>
+<text x="844" y="122" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="40" font-weight="700" fill="#1f2328">12.2% vs 0.14%</text>
+<text x="844" y="165" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="18" fill="#57606a">median emphysema, sharp vs soft kernel</text>
+<text x="844" y="193" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="18" fill="#57606a">Radiogenomics, same software</text>
+</svg>
