@@ -12,7 +12,7 @@
   <img src="https://img.shields.io/badge/data-CC%20BY--NC%204.0-lightgrey" alt="CC BY-NC 4.0">
 </p>
 
-<h3 align="center">External validation of an automated CT body-composition model in non-small cell lung cancer</h3>
+<h1 align="center">External validation of an automated CT body-composition model in non-small cell lung cancer</h3>
 
 <p align="center">
   <a href="#1-overview">Overview</a> ·
@@ -27,17 +27,6 @@
   <a href="#10-reproducibility">Reproducibility</a> ·
   <a href="#13-citation">Citation</a>
 </p>
-
-<table>
-<tr>
-<td><b>How to read this page.</b> Coloured boxes follow one code throughout:
-<img src="https://img.shields.io/badge/-how%20to%20read-0969DA" alt="blue"> &nbsp;
-<img src="https://img.shields.io/badge/-what%20it%20means-1A7F37" alt="green"> &nbsp;
-<img src="https://img.shields.io/badge/-key%20result-8250DF" alt="purple"> &nbsp;
-<img src="https://img.shields.io/badge/-caution-9A6700" alt="yellow"> &nbsp;
-<img src="https://img.shields.io/badge/-limitation-CF222E" alt="red"></td>
-</tr>
-</table>
 
 ---
 
@@ -546,5 +535,3 @@ Artificial Intelligence*, 2023) and the TCIA collections above.
   <b>Hasan Shaikh</b> · Department of Computer Science and Engineering, Aligarh Muslim University, India<br>
   Questions and collaboration: please open a <a href="https://github.com/hash123shaikh/ct-bodycomp-nsclc/issues">GitHub issue</a>.
 </p>
-
-<p align="center"><sub>Developed with assistance from Claude (Anthropic) for programming and drafting. The author designed the study and verified all code, analyses and text.</sub></p>
