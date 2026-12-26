@@ -389,6 +389,3 @@ Artificial Intelligence*, 2023) and the TCIA collections above.
   <b>Hasan Shaikh</b> · Department of Computer Science and Engineering, Aligarh Muslim University, India<br>
   Questions, ideas or collaboration: please open a <a href="https://github.com/hash123shaikh/ct-bodycomp-nsclc/issues">GitHub issue</a>.
 </p>
-
-<sub>A large language model (Claude, Anthropic) assisted with code, figures, literature searching and writing.
-The author designed the study and verified all code, numbers and text.</sub>
