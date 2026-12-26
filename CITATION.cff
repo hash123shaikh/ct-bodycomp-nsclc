@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this code, model or data, please cite it as below, together with the TCIA collections and TotalSegmentator."
-title: "ct-bodycomp-nsclc: external validation of an automated chest CT body-composition and emphysema prognostic model in non-small cell lung cancer, a study in three public cohorts"
+title: "ct-bodycomp-nsclc: external validation of an automated CT body-composition and emphysema prognostic model in non-small cell lung cancer across three public cohorts"
 type: software
 authors:
   - family-names: Shaikh

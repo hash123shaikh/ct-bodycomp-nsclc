@@ -486,8 +486,8 @@ The manuscript is in preparation. Until it is published, please cite this reposi
 **Cite this repository** button uses [`CITATION.cff`](CITATION.cff)):
 
 ```text
-Shaikh H. ct-bodycomp-nsclc: external validation of an automated chest CT body-composition and emphysema
-prognostic model in non-small cell lung cancer, a study in three public cohorts. GitHub repository, 2026.
+Shaikh H. ct-bodycomp-nsclc: external validation of an automated CT body-composition and emphysema
+prognostic model in non-small cell lung cancer across three public cohorts. GitHub repository, 2026.
 https://github.com/hash123shaikh/ct-bodycomp-nsclc
 ```
 
