@@ -17,6 +17,8 @@
   <b><a href="#-what-it-means">What it means</a></b> ·
   <b><a href="#-use-it">Use it</a></b> ·
   <b><a href="#-reproduce-it">Reproduce it</a></b> ·
+  <b><a href="docs/METHODS.md">Full methods</a></b> ·
+  <b><a href="docs/RESULTS.md">Full results</a></b> ·
   <b><a href="#-citation">Cite</a></b>
 </p>
 
@@ -64,6 +66,29 @@ flowchart LR
     G --> H["🧪 External test<br/>Radiogenomics · ACRIN 6668"]
 ```
 
+**Reading the diagram, step by step:**
+
+1. **📥 Download.** Three public lung cancer collections from TCIA, from three different settings
+   (Dutch radiotherapy, US surgery, a US multicenter chemoradiotherapy trial).
+2. **🗂️ One CT per patient.** Many patients have several scans. A written rule per cohort, applied by a script
+   *before* any survival data were looked at, picks one pretreatment chest CT, so the choice cannot be tuned
+   to the result.
+3. **🧠 Segmentation.** TotalSegmentator, a public deep-learning model, outlines the lungs, every vertebra, the
+   heart and aorta, muscle and fat. Nothing is drawn or corrected by hand, so the same scan always gives the same
+   numbers.
+4. **📏 Measurement.** Five numbers per patient (table below), plus a check of whether IV contrast was given
+   (aortic blood above 100 HU), because contrast brightens muscle and bone.
+5. **🙋 Arm position.** If the arms lie beside the body, arm muscle and fat fall into the chest slice and inflate
+   the values. Those scans are detected automatically (humerus in the T4 slice) and excluded.
+6. **📈 Model.** In Lung1 only, a Cox survival model learns how much each measurement adds to the usual clinical
+   factors (age, sex, stage, histology, tumor volume). The five learned weights combine into one **CT score**.
+7. **🔒 Fix.** The weights, plus the Lung1 means and SDs used to scale each measurement, are saved to one file
+   that is never changed again. The test and its success rule are written down at the same time.
+8. **🧪 Test.** The file is applied unchanged to the two other cohorts: does the score add anything to each
+   cohort's own clinical model?
+
+Every step, with exact definitions and thresholds: **[docs/METHODS.md](docs/METHODS.md)**.
+
 <table>
 <tr>
 <td width="55%"><img src="figures/fig2_measurements.png" alt="Measurements on real CT"></td>
@@ -90,6 +115,13 @@ excluded: arm tissue inflates T4 muscle and fat
 </table>
 
 ### 3 · The test, fixed in advance
+
+![Patient flow](figures/fig1_flow.png)
+
+*Who was analyzed. Each column follows one cohort from all patients down to the analysis set (gray). Side boxes
+give every exclusion and its count; the same rules applied everywhere. The band at the bottom shows the order of
+the study. ACRIN 6668 lost the most patients to the arm rule because 70% of its CTs came from PET/CT, where the
+arms are often down.*
 
 | Role | Cohort | Treatment | Patients | Deaths |
 |---|---|---|---:|---:|
@@ -118,17 +150,44 @@ script, before the ACRIN 6668 outcomes were analyzed. The rule for success was s
 
 ![External validation](figures/fig4_validation.png)
 
-In Lung1 the five measurements improved the model only a little (optimism-corrected C-index **0.584 → 0.597**).
-In the external cohorts the fixed score added **nothing measurable**: neither cohort met the success criterion.
+**How to read it.** **a** The C-index measures how well a model ranks patients by risk (0.5 = coin toss,
+1 = perfect). The bar is each cohort's clinical model; the dot is the same model with the CT score added. In Lung1
+the dot moves a little to the right (**0.584 → 0.597**, corrected for overfitting; markers jointly p = 0.0046). In
+the external cohorts it barely moves (+0.002 and +0.005). **b** The prespecified test: a hazard ratio above 1 with
+p < 0.05 was needed. Radiogenomics points the right way but is uncertain (p = 0.10); ACRIN 6668, the blind test,
+points the **wrong** way (HR 0.69, p = 0.31). **c** Left: the gain in C-index, with confidence intervals that
+include zero. Right: the slope of the score, where 1 would mean "as strong as in Lung1" and 0 "no effect"; both
+external slopes are near 0.
+
+**What it means.** The score that helped a little in Lung1 added nothing measurable in new hospitals.
+Radiogenomics was small (31% power), so on its own it cannot decide; ACRIN 6668 had 63% power and its estimate went
+the wrong way, which makes it the informative test.
+
+Marker by marker, muscle area, muscle attenuation and fat kept the Lung1 direction in both external cohorts, but
+**bone attenuation reversed** in both, pulling the score toward zero.
 
 ### 5 · Why: the scans themselves were different
 
 ![Marker values by cohort and protocol](figures/fig3_markers.png)
 
-The same software gave systematically different values in each cohort. In Radiogenomics, where most scans
-were thin, sharp-kernel reconstructions, median emphysema was **9.4%** on sharp/medium kernels versus
-**0.14%** on soft kernels. Muscle attenuation was higher on contrast-enhanced scans in all three cohorts.
-A weight learned on one scan protocol can mean something different on another. *(Kernel, slice thickness and
+*Raw values in their own units, by cohort and scan type. Hollow boxes = unenhanced (or soft kernel in panel a),
+filled = contrast-enhanced (or medium/sharp kernel). The median is printed above each box; n is below.*
+
+The same software gave systematically different values depending on how the scan was made:
+
+- **a · Emphysema depends on the reconstruction kernel.** In Radiogenomics, where half the scans were sharp
+  "lung" reconstructions, median emphysema was **9.4%** on medium/sharp kernels versus **0.14%** on soft kernels.
+  Sharp kernels add noise, and noise pushes normal lung below the −950 HU threshold.
+- **c · Muscle attenuation depends on contrast.** Contrast-enhanced scans read higher in every cohort
+  (Lung1 33 → 42 HU, Radiogenomics 44 → 52, ACRIN 37 → 41): a shift larger than one Lung1 SD (6.9 HU).
+- **e · Bone attenuation** reads much higher in both external cohorts than in Lung1, on every scan type,
+  and contrast pushes it up in two cohorts but down in the third.
+- **b, d · Areas** shift less, but Radiogenomics muscle area is lower, partly because the body was cut off at
+  the image edge in 57% of its scans.
+
+On the Lung1 scale, average Radiogenomics muscle attenuation sits almost **two SDs** above Lung1. The patients
+are not that different; the scans are. A weight learned on one scan protocol means something different on
+another. *(Kernel, slice thickness and
 inspiration were intertwined in Radiogenomics, and the cohorts also differ in treatment and case mix, so this is
 an association, not proof of cause.)*
 
@@ -144,7 +203,8 @@ an association, not proof of cause.)*
 | **C-index, clinical → + score** | 0.584 → 0.597 ¹ | 0.717 → 0.718 | 0.606 → 0.611 |
 | **Prespecified criterion** | — | ❌ not met | ❌ not met |
 
-¹ optimism-corrected. Full tables and every sensitivity analysis:
+¹ optimism-corrected. **Every figure and table explained in detail: [docs/RESULTS.md](docs/RESULTS.md).**
+Raw reports and every sensitivity analysis:
 [`results/validation_radiogenomics.md`](results/validation_radiogenomics.md),
 [`results/validation_acrin.md`](results/validation_acrin.md), [`results/results.md`](results/results.md).
 
@@ -153,9 +213,15 @@ an association, not proof of cause.)*
 
 ![Forest plot](figures/fig5_forest.png)
 
-- **Pooled, exploratory:** with each measurement standardized within its cohort and the Cox model stratified
-  by cohort, the five measurements were jointly associated with survival when Lung1 was included (p = 0.0027),
-  but not in the two external cohorts alone (p = 0.087).
+*Each panel is one measurement. Dots: hazard ratio per SD inside each cohort. Diamonds: all cohorts analyzed
+together, each with its own baseline and its own scale. HR below 1 = longer survival with more of the measurement.*
+
+- **Pooled, exploratory:** this asks a different question from the fixed model: *within* each hospital, do
+  patients with more muscle live longer? With each measurement standardized within its cohort and the Cox model
+  stratified by cohort, the five measurements were jointly associated with survival when Lung1 was included
+  (p = 0.0027), but not in the two external cohorts alone (p = 0.087). Muscle area, muscle attenuation and fat
+  point below 1 almost everywhere; bone goes in different directions (I² = 72%). This hints that local
+  recalibration might work better than a fixed model; it is a hypothesis, not a finding.
   [`results/pooled_exploratory.md`](results/pooled_exploratory.md)
 - **Power, post hoc:** to detect an effect 80% as large as in Lung1, power was 31% in Radiogenomics and 63%
   in ACRIN 6668, so Radiogenomics was too small to decide either way.
@@ -254,7 +320,7 @@ ct-bodycomp-nsclc/
 ├── data/             per-patient CT measurements · arm position · analysis sets · acquisition summary
 ├── results/          every result report: validation, sensitivity, pooled, post hoc, QC
 ├── figures/          main and supplementary figures (PNG + vector PDF)
-├── docs/             dated protocol log · data dictionary
+├── docs/             METHODS.md · RESULTS.md · dated protocol log · data dictionary
 ├── examples/         quickstart.py
 └── tests/            reproduction tests (run on every push)
 ```
