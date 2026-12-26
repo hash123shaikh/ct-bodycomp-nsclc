@@ -100,46 +100,10 @@ private data were used.
 
 ## 4. Workflow
 
-```mermaid
-flowchart TD
-    subgraph S1["1 · Data"]
-        A1["Lung1<br/>422 patients"]:::lung
-        A2["Radiogenomics<br/>211 patients"]:::rg
-        A3["ACRIN 6668<br/>251 patients"]:::ac
-    end
-    subgraph S2["2 · Image preparation"]
-        B["One pretreatment CT per patient<br/>written selection rules<br/>DICOM → NIfTI (HU)"]:::prep
-    end
-    subgraph S3["3 · Segmentation"]
-        C["TotalSegmentator, 4 tasks<br/>organs · vertebrae · muscle · fat"]:::seg
-    end
-    subgraph S4["4 · Measurement"]
-        D["5 measurements per patient<br/>+ contrast check + arm position"]:::meas
-    end
-    subgraph S5["5 · Development (Lung1 only)"]
-        E["Cox model<br/>clinical + tumor volume + contrast + 5 measurements"]:::dev
-    end
-    F["6 · Model fixed on 2026-12-23<br/>weights + Lung1 scaling + test script"]:::fix
-    subgraph S7["7 · External test (model unchanged)"]
-        G1["Radiogenomics"]:::rg
-        G2["ACRIN 6668<br/>(blind)"]:::ac
-    end
-    A1 & A2 & A3 --> B --> C --> D --> E --> F --> G1 & G2
-    classDef lung fill:#009090,stroke:#006d6d,color:#ffffff
-    classDef rg fill:#C4661A,stroke:#9a4f12,color:#ffffff
-    classDef ac fill:#5B5FC7,stroke:#44489f,color:#ffffff
-    classDef prep fill:#DCE6F5,stroke:#3B5B92,color:#1f2328
-    classDef seg fill:#DDF1E4,stroke:#2E8B57,color:#1f2328
-    classDef meas fill:#FBEBD0,stroke:#B7791F,color:#1f2328
-    classDef dev fill:#D5EEEE,stroke:#009090,color:#1f2328
-    classDef fix fill:#1f2328,stroke:#1f2328,color:#ffffff
-    style S1 fill:#F6F8FA,stroke:#D0D7DE,color:#57606a
-    style S2 fill:#F6F8FA,stroke:#D0D7DE,color:#57606a
-    style S3 fill:#F6F8FA,stroke:#D0D7DE,color:#57606a
-    style S4 fill:#F6F8FA,stroke:#D0D7DE,color:#57606a
-    style S5 fill:#F6F8FA,stroke:#D0D7DE,color:#57606a
-    style S7 fill:#F6F8FA,stroke:#D0D7DE,color:#57606a
-```
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/workflow-dark.svg">
+  <img src=".github/workflow-light.svg" alt="Study workflow: 1 data from TCIA (Lung1 422, Radiogenomics 211, ACRIN 6668 251 patients); 2 one pretreatment CT per patient by written rules; 3 TotalSegmentator segmentation; 4 five measurements plus contrast and arm checks; 5 Cox model developed in Lung1 (p = 0.0046, C-index 0.584 to 0.597); 6 model fixed on 23 December 2026; 7 external test with the model unchanged: Radiogenomics HR 2.45 (0.83-7.25), p = 0.10, not met; ACRIN 6668 blind HR 0.69 (0.34-1.40), p = 0.31, not met" width="100%">
+</picture>
 
 | Step | What happens | Why it is done this way |
 |:-:|---|---|
