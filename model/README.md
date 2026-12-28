@@ -1,32 +1,45 @@
-# model/
+# Model: one file, fixed before the blind test
 
-The survival model developed in Lung1 and **fixed on 2026-12-23**, before the blind external test.
+*Five weights, learned in one cohort and then never changed.*
 
-| File | Content |
+The model was fixed on 2026-12-23, before any ACRIN 6668 outcome was analyzed. It then missed its prespecified success rule in both external cohorts. It should not guide patient care.
+
+| File | What it tells you |
 |---|---|
-| `lung1_frozen_2026-12-23.json` | For each of the five measurements: the Lung1 mean and SD and the weight (log hazard ratio per Lung1 SD); the full development model; measurement definitions; the secondary coronary-calcium model; provenance (checksums of code and inputs, software versions) |
-| `SHA256SUMS` | Checksums of the model file and of the five scripts that produced and tested it |
+| [`lung1_frozen_2026-12-23.json`](lung1_frozen_2026-12-23.json) | the Lung1 mean, SD and weight of each measurement; all coefficients of the development model; measurement definitions; the secondary coronary-calcium model; checksums of code and inputs; software versions |
+| [`SHA256SUMS`](SHA256SUMS) | checksums of the model file and of five study scripts: measurement, arm check, development, fixing the model, external test |
 
-**The score**
+## The score
 
 ```text
-score = Σ  weight_k × (measurement_k − Lung1 mean_k) / Lung1 SD_k
+score = sum of  weight × (measurement − Lung1 mean) / Lung1 SD
 ```
 
-| Measurement | Lung1 mean | Lung1 SD | Weight | HR per SD |
+| Measurement | Lung1 mean | Lung1 SD | Weight (log HR per SD) | HR per SD (95% CI) |
 |---|---:|---:|---:|---:|
-| Emphysema, log(1 + %LAA−950) | 0.97 | 0.94 | −0.058 | 0.94 |
-| T4 muscle area (cm²) | 164.2 | 33.9 | −0.153 | 0.86 |
-| T4 muscle attenuation (HU) | 34.3 | 6.9 | −0.143 | 0.87 |
-| T4 subcutaneous and chest-wall fat (cm²) | 149.3 | 86.1 | −0.055 | 0.95 |
-| Thoracic vertebral bone attenuation (HU) | 159.2 | 41.2 | −0.117 | 0.89 |
+| Emphysema, log(1 + % of lung below −950 HU) | 0.97 | 0.94 | −0.058 | 0.94 (0.82 to 1.08) |
+| T4 muscle area, cm² | 164.2 | 33.9 | −0.153 | 0.86 (0.72 to 1.02) |
+| T4 muscle attenuation, HU | 34.3 | 6.9 | −0.143 | 0.87 (0.73 to 1.03) |
+| T4 subcutaneous and chest-wall fat, cm² | 149.3 | 86.1 | −0.055 | 0.95 (0.83 to 1.08) |
+| Thoracic bone attenuation, HU | 159.2 | 41.2 | −0.117 | 0.89 (0.78 to 1.01) |
 
-A higher score means a higher predicted risk of death. The Lung1 means and SDs are used in every cohort; that is
-what "fixed" means.
+A higher score means a higher predicted risk of death. Every cohort uses the Lung1 means and SDs. That is what "fixed" means. The weights come from 406 patients with 359 deaths, and every interval includes 1.
 
-**Verify** (from the repository root): `sha256sum -c model/SHA256SUMS`
+## Check and use
 
-**Use**: `from ctbodycomp import load_model` (the package ships an identical copy and checks its checksum).
+```bash
+sha256sum -c model/SHA256SUMS     # from the repository root; six lines should say OK
+```
 
-> [!WARNING]
-> The model did not meet its prespecified criterion in either external cohort. Research use only.
+```python
+from ctbodycomp import load_model, score    # after: pip install -e .
+model = load_model()                         # refuses a file with the wrong checksum
+```
+
+The package ships an identical copy of the model file. Checksums prove that the files are unchanged since they were recorded. They do not prove when that was; for the dates, see the [protocol log](../docs/protocol_log.md).
+
+License: [CC BY-NC 4.0](../LICENSE-DATA).
+
+---
+
+Up: [project](../README.md) · Before: [data](../data/README.md) · Next: [results](../results/README.md) · Written by: [`freeze_model.py`](../scripts/3_analysis/freeze_model.py)

@@ -13,7 +13,7 @@ HR, C-index or calibration slope are explained in the [glossary](METHODS.md#13-g
 3. [How robust is the Lung1 result?](#3-how-robust-is-the-lung1-result)
 4. [The external test: the main result](#4-the-external-test-the-main-result)
 5. [Marker by marker in the external cohorts](#5-marker-by-marker-in-the-external-cohorts)
-6. [Why the scans themselves differed](#6-why-the-scans-themselves-differed)
+6. [How the scans themselves differed](#6-how-the-scans-themselves-differed)
 7. [Exploratory pooled analysis](#7-exploratory-pooled-analysis)
 8. [Post hoc checks](#8-post-hoc-checks)
 9. [Coronary calcium (secondary)](#9-coronary-calcium-secondary)
@@ -37,8 +37,8 @@ for "a chest CT" ([`acquisition_by_cohort.csv`](../data/acquisition_by_cohort.cs
 | Main manufacturer | Siemens | GE | GE and Siemens |
 
 **What this means.** Radiogenomics is the odd one out: thin slices, sharp "lung" kernels, mostly with contrast and
-often with a small field of view. These are exactly the factors that change HU-based measurements. Lung1, where the
-model was built, has none of them.
+often with a small field of view. These factors are known to change HU-based measurements. Lung1, where the
+model was built, has no recorded sharp kernels, thicker slices and contrast in only 22% of scans.
 
 ---
 
@@ -62,9 +62,9 @@ Source: [`results/results.md`](../results/results.md) · n = 406, 359 deaths.
 | T4 fat area | 0.95 (0.83–1.08) | 0.41 |
 | Thoracic bone attenuation | 0.89 (0.78–1.01) | 0.074 |
 
-**How to read it.** Together the markers clearly improve the model (p = 0.0046), but each one alone is weak: no
+**How to read it.** Together the markers improve the model (p = 0.0046), but each one alone is weak: no
 single marker reaches p < 0.05, and all HRs are between 0.86 and 0.95 per SD. This pattern (a joint signal spread
-thinly across correlated markers) is typical of body composition. The gain in C-index is real but **small**:
+thinly across correlated markers) is typical of body composition. The gain in C-index is **small**:
 from 0.584 to 0.597, about 1.3 points. All HRs are below 1, so more muscle, denser muscle, more fat and denser bone
 went with **longer** survival, as expected. For emphysema the direction is unexpected (see
 [Methods §8](METHODS.md#8-building-the-model-in-lung1)).
@@ -119,8 +119,8 @@ Sources: [`validation_radiogenomics.md`](../results/validation_radiogenomics.md)
 
 **How to read panel b.** One "unit" of score is large: the score's SD is only about 0.3 in each cohort, so HR per
 unit exaggerates the size of the effect. The per-SD values (1.31 and 0.88) are easier to judge. In Radiogenomics the
-point estimate points the right way (HR > 1) but the confidence interval is wide and includes 1 (p = 0.10). In
-ACRIN 6668, the blind test, the estimate points the **wrong** way (HR < 1) and also includes 1.
+point estimate is above 1, as hoped, but the confidence interval is wide and includes 1 (p = 0.10). In
+ACRIN 6668, the blind test, the estimate is **below** 1, against the hoped direction, and its interval also includes 1.
 
 **How to read panel a and c.** Adding the score changed the C-index by +0.002 and +0.005: invisible in practice,
 and both confidence intervals include zero. The prespecified slopes (filled dots) are near zero, far from the
@@ -148,8 +148,8 @@ Each marker in the adjusted model, standardized with the **Lung1** mean and SD (
 | Thoracic bone attenuation | 0.89 | 1.06 (0.86–1.31) | ❌ | 1.21 (1.01–1.45) | ❌ |
 
 **How to read it.** Muscle area, muscle attenuation and fat point the same way in all three cohorts. Bone
-attenuation **reverses** in both external cohorts (and is nominally significant in the wrong direction in ACRIN).
-Because the score gives bone the third-largest weight, this reversal alone pulls the score toward zero.
+attenuation has an estimate **above 1** in both external cohorts, against Lung1; only the ACRIN interval excludes 1.
+Because the score gives bone the third-largest weight, this weakens the score.
 Bone attenuation is also the marker most affected by contrast and kernel, and it had no phantom calibration (§6).
 
 **Where each cohort sits on the Lung1 scale.** The mean of each marker in Lung1 SD units (0 = Lung1 average):
@@ -159,13 +159,13 @@ Bone attenuation is also the marker most affected by contrast and kernel, and it
 | Radiogenomics | **+0.86** | −0.58 | **+1.85** | +0.10 | **+0.93** |
 | ACRIN 6668 | −0.48 | +0.08 | +0.66 | +0.34 | **+1.05** |
 
-Radiogenomics muscle attenuation is almost **two Lung1 SDs** higher on average. Nobody's muscle is that different
-between two lung cancer populations; the scans are. The fixed model reads that difference as "healthier
+Radiogenomics muscle attenuation is almost **two Lung1 SDs** higher on average. Differences between
+the scans probably contribute, but the patients differ too, so the two cannot be separated here. The fixed model reads that difference as "healthier
 patients".
 
 ---
 
-## 6. Why the scans themselves differed
+## 6. How the scans themselves differed
 
 ![Marker values by cohort and scan type](../figures/fig3_markers.png)
 
@@ -174,18 +174,20 @@ or soft kernel (panel a); filled = contrast-enhanced or medium/sharp kernel. Lin
 box = interquartile range; whiskers = 5th–95th percentile; dots = patients; n under each box. Panel a uses a log
 scale.*
 
-**Panel a, emphysema and kernel.** This is the clearest effect in the study. In Radiogenomics the median emphysema
-was **9.4%** on medium/sharp kernels but **0.14%** on soft kernels: a more than 60-fold difference. Sharp kernels add image
-noise, and noise pushes normal lung voxels below the −950 HU threshold. (In Radiogenomics, kernel, slice thickness
-and depth of inspiration were intertwined, so this difference cannot be assigned to the kernel alone.)
+**Panel a, emphysema and kernel.** This is the largest difference in the study. In Radiogenomics the median emphysema
+was **9.4%** on medium/sharp kernels but **0.14%** on soft kernels: a more than 60-fold difference. On
+sharp kernels alone (n = 106) it was 12.2%. Sharp kernels add image noise, which can push normal lung voxels below the
+−950 HU threshold. But the pattern did not repeat in the other cohorts, where soft kernels gave the higher median (Lung1
+1.06% vs 0.08%, ACRIN 0.19% vs 0.07%), and in Radiogenomics kernel, slice thickness and depth of inspiration were
+intertwined, so the difference cannot be assigned to the kernel alone.
 
 **Panel c, muscle attenuation and contrast.** Contrast-enhanced scans gave higher muscle HU in every cohort:
-Lung1 33 → 42 HU, Radiogenomics 44 → 52 HU, ACRIN 37 → 41 HU. Contrast adds iodine to the blood in muscle. A
-difference of 8–9 HU is more than one Lung1 SD (6.9 HU), which is the whole range in which the model works.
+Lung1 33 → 42 HU, Radiogenomics 44 → 52 HU, ACRIN 37 → 41 HU. Contrast adds iodine to the blood in muscle. The
+difference is more than one Lung1 SD (6.9 HU) in Lung1 and Radiogenomics, but not in ACRIN (4 HU).
 
 **Panel e, bone.** Not consistent: bone HU was higher with contrast in Lung1 (147 → 178) and ACRIN (197 → 205)
 but lower in Radiogenomics (202 → 183), where contrast scans also tended to be the sharp-kernel, thin-slice ones.
-Both external cohorts read much higher than Lung1 on every scan type.
+Both external cohorts read higher than Lung1, although on enhanced scans Radiogenomics is close to it (183 vs 178).
 
 **Panels b and d, areas.** Muscle and fat areas differ less by scan type, but Radiogenomics muscle area is lower,
 partly because in 57% of its scans the body was cut off at the image edge (field-of-view truncation; median muscle
@@ -220,13 +222,13 @@ only: *within a cohort, do patients with more muscle live longer?*
 | external cohorts only | 374 | 195 | 0.087 |
 
 **How to read it.** Muscle area, muscle attenuation and fat show HRs below 1 in nearly every cohort (pooled 0.87,
-0.87 and 0.90 per SD). Without Lung1 the joint signal weakens (p = 0.087), so most of the pooled evidence still
-comes from the development data. Bone again goes in different directions: 0.90 in Lung1, 1.08 in Radiogenomics,
+0.87 and 0.90 per SD). Without Lung1 the joint test gives p = 0.087. By the rule written down before this analysis was
+run, that is "no evidence of signal outside Lung1". Bone again goes in different directions: 0.90 in Lung1, 1.08 in Radiogenomics,
 1.25 in ACRIN 6668. It is the only marker with clear heterogeneity between cohorts (I² = 72%, section F of
 [`posthoc_round1.md`](../results/posthoc_round1.md)).
 
-**What this means.** There is a hint that muscle and fat carry prognostic information within each cohort, and
-that a model rescaled to local data might behave better than a fixed one. This is a hypothesis for future work, not
+**What this means.** Muscle and fat may carry prognostic information within each cohort, and
+a model rescaled to local data might behave better than a fixed one. This is a hypothesis for future work, not
 a finding.
 
 ---
@@ -245,13 +247,13 @@ overturn them.
 | ACRIN 6668 | 132 | **63%** |
 
 Radiogenomics was too small to decide either way: even if the score worked, it would have failed the test about
-two times in three. ACRIN 6668 had a reasonable chance, and its estimate went the wrong way, so it is the more
+two times in three. ACRIN 6668 had a reasonable chance, and its estimate was below 1, so it is the more
 informative test.
 
 **Subsets (section G, Figure S3b hollow).** Seven post hoc subsets, no multiplicity correction. Only one reached
 nominal p < 0.05: Radiogenomics patients with complete clinical data (n = 158, HR 3.31, p = 0.043). Radiogenomics
 soft-kernel only, unenhanced only, or without truncation: p = 0.39, 0.06, 0.34. ACRIN soft-kernel only or without
-truncation: p = 0.18, 0.94. With seven tries, one nominal hit is what chance alone would produce; it does not change
+truncation: p = 0.18, 0.94. With seven tries, one nominal hit can easily arise by chance (about 30% if the tests were independent); it does not change
 the verdict.
 
 **Who was excluded for arms down? (section C)** In Lung1 the 14 arms-down patients lived much shorter (median 312
@@ -284,10 +286,10 @@ dedicated calcium scan.
 |---|---|---|
 | Do automated CT markers add information in the development cohort? | yes, a little | Lung1 LR p = 0.0046; C 0.584 → 0.597 |
 | Does a fixed score transfer to new centers? | **no** | not met in both cohorts; ΔC ≤ 0.005 |
-| Is the failure explained by small samples alone? | partly for Radiogenomics, not for ACRIN | power 31% vs 63%; ACRIN estimate in the wrong direction |
-| Do the scans differ in ways that move the numbers? | yes, strongly | emphysema 9.4% vs 0.14% by kernel; muscle +4 to +9 HU with contrast |
+| Is the failure explained by small samples alone? | partly for Radiogenomics, not for ACRIN | power 31% vs 63%; ACRIN estimate below 1, interval includes 1 |
+| Do the measurements differ with the type of scan? | yes | emphysema 9.4% vs 0.14% by kernel (Radiogenomics only); muscle +4 to +9 HU with contrast |
 | Is there any signal left within cohorts? | possibly for muscle and fat | pooled exploratory p = 0.0027 with Lung1, 0.087 without |
-| Which marker breaks most? | bone attenuation | reversed in both external cohorts; I² = 72% |
+| Which marker breaks most? | bone attenuation | estimate above 1 in both external cohorts; I² = 72% in the pooled analysis |
 
 **The take-home message.** An automated body-composition model is only as portable as the scans it reads. Before
 such a model is used in a clinic, it should be checked on that clinic's own scanners and protocols, with local

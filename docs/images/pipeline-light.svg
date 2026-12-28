@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="696" viewBox="0 0 880 696" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" role="img" aria-labelledby="t d">
+<title id="t">From one chest CT to a test in two new cohorts</title>
+<desc id="d">1. One chest CT: for each patient, before treatment. 2. Software outlines it: muscle, fat, bone, lungs; no editing by hand. 3. Five measurements: the same way for every patient. 4. One score: learned from Lung1 only (406 patients). 5. Model fixed: on 23 December 2026; no changes after that. 6. Two new cohorts: same score, unchanged: success rule not met.</desc>
+<rect x="1.0" y="1.0" width="878.0" height="694.0" rx="14" fill="#ffffff" stroke="#d0d7de"/>
+<text x="30.0" y="50.0" font-size="31" font-weight="700" text-anchor="start" fill="#1f2328">From one chest CT to a test in two new cohorts</text>
+<rect x="20.0" y="76.0" width="256.0" height="276.0" rx="12" fill="#f6f8fa" stroke="#d0d7de"/>
+<circle cx="45.0" cy="102.0" r="16" fill="#1f2328" stroke="none" stroke-width="0.0"/>
+<text x="45.0" y="109.0" font-size="20" font-weight="700" text-anchor="middle" fill="#ffffff">1</text>
+<text x="148.0" y="270.0" font-size="23" font-weight="700" text-anchor="middle" fill="#1f2328">One chest CT</text>
+<text x="148.0" y="300.0" font-size="19" font-weight="400" text-anchor="middle" fill="#57606a">for each patient,</text>
+<text x="148.0" y="325.0" font-size="19" font-weight="400" text-anchor="middle" fill="#57606a">before treatment</text>
+<line x1="283.0" y1="214.0" x2="301.0" y2="214.0" stroke="#57606a" stroke-width="3.5" stroke-linecap="round"/>
+<path d="M294 206.0 L303 214.0 L294 222.0" fill="none" stroke="#57606a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="60.0" y="114.0" width="176.0" height="116.0" rx="8" fill="#10151c" stroke="#d0d7de"/>
+<ellipse cx="148.0" cy="172" rx="78" ry="48" fill="#8b949e"/>
+<ellipse cx="148.0" cy="172" rx="68" ry="39" fill="#a9b1ba"/>
+<ellipse cx="148.0" cy="172" rx="56" ry="31" fill="#5c656f"/>
+<path d="M136.0 152 C118.0 138 96.0 156 98.0 178 C100.0 197 124.0 199 134.0 184 Z" fill="#22272e" stroke="#22272e" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M160.0 152 C178.0 138 200.0 156 198.0 178 C196.0 197 172.0 199 162.0 184 Z" fill="#22272e" stroke="#22272e" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="148.0" cy="194.0" r="9" fill="#e8ebee" stroke="#10151c" stroke-width="1.5"/>
+<path d="M148.0 203 V212 M136.0 206 H160.0" fill="none" stroke="#e8ebee" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="312.0" y="76.0" width="256.0" height="276.0" rx="12" fill="#f6f8fa" stroke="#d0d7de"/>
+<circle cx="337.0" cy="102.0" r="16" fill="#1f2328" stroke="none" stroke-width="0.0"/>
+<text x="337.0" y="109.0" font-size="20" font-weight="700" text-anchor="middle" fill="#ffffff">2</text>
+<text x="440.0" y="270.0" font-size="23" font-weight="700" text-anchor="middle" fill="#1f2328">Software outlines it</text>
+<text x="440.0" y="300.0" font-size="19" font-weight="400" text-anchor="middle" fill="#57606a">muscle, fat, bone, lungs;</text>
+<text x="440.0" y="325.0" font-size="19" font-weight="400" text-anchor="middle" fill="#57606a">no editing by hand</text>
+<line x1="575.0" y1="214.0" x2="593.0" y2="214.0" stroke="#57606a" stroke-width="3.5" stroke-linecap="round"/>
+<path d="M586 206.0 L595 214.0 L586 222.0" fill="none" stroke="#57606a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="352.0" y="114.0" width="176.0" height="116.0" rx="8" fill="#10151c" stroke="#d0d7de"/>
+<ellipse cx="440.0" cy="172" rx="78" ry="48" fill="#F2C230"/>
+<ellipse cx="440.0" cy="172" rx="68" ry="39" fill="#E04848"/>
+<ellipse cx="440.0" cy="172" rx="56" ry="31" fill="#5c656f"/>
+<path d="M428.0 152 C410.0 138 388.0 156 390.0 178 C392.0 197 416.0 199 426.0 184 Z" fill="#22272e" stroke="#56C8F0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M452.0 152 C470.0 138 492.0 156 490.0 178 C488.0 197 464.0 199 454.0 184 Z" fill="#22272e" stroke="#56C8F0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="440.0" cy="194.0" r="9" fill="#7FD35B" stroke="#10151c" stroke-width="1.5"/>
+<path d="M440.0 203 V212 M428.0 206 H452.0" fill="none" stroke="#7FD35B" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="604.0" y="76.0" width="256.0" height="276.0" rx="12" fill="#f6f8fa" stroke="#d0d7de"/>
+<circle cx="629.0" cy="102.0" r="16" fill="#1f2328" stroke="none" stroke-width="0.0"/>
+<text x="629.0" y="109.0" font-size="20" font-weight="700" text-anchor="middle" fill="#ffffff">3</text>
+<text x="732.0" y="270.0" font-size="23" font-weight="700" text-anchor="middle" fill="#1f2328">Five measurements</text>
+<text x="732.0" y="300.0" font-size="19" font-weight="400" text-anchor="middle" fill="#57606a">the same way</text>
+<text x="732.0" y="325.0" font-size="19" font-weight="400" text-anchor="middle" fill="#57606a">for every patient</text>
+<rect x="666.0" y="102.0" width="20.0" height="20.0" rx="4" fill="#E04848" stroke="#57606a"/>
+<text x="696.0" y="118.0" font-size="19" font-weight="400" text-anchor="start" fill="#1f2328">muscle area</text>
+<rect x="667.0" y="131.0" width="18.0" height="18.0" rx="4" fill="none" stroke="#E04848"/>
+<path d="M670 145 L681 134 M675 147 L683 139" fill="none" stroke="#E04848" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="696.0" y="146.0" font-size="19" font-weight="400" text-anchor="start" fill="#1f2328">muscle density</text>
+<rect x="666.0" y="158.0" width="20.0" height="20.0" rx="4" fill="#F2C230" stroke="#57606a"/>
+<text x="696.0" y="174.0" font-size="19" font-weight="400" text-anchor="start" fill="#1f2328">fat area</text>
+<rect x="666.0" y="186.0" width="20.0" height="20.0" rx="4" fill="#7FD35B" stroke="#57606a"/>
+<text x="696.0" y="202.0" font-size="19" font-weight="400" text-anchor="start" fill="#1f2328">bone density</text>
+<rect x="666.0" y="214.0" width="20.0" height="20.0" rx="4" fill="#56C8F0" stroke="#57606a"/>
+<text x="696.0" y="230.0" font-size="19" font-weight="400" text-anchor="start" fill="#1f2328">emphysema</text>
+<rect x="20.0" y="376.0" width="256.0" height="276.0" rx="12" fill="#f6f8fa" stroke="#d0d7de"/>
+<circle cx="45.0" cy="402.0" r="16" fill="#1f2328" stroke="none" stroke-width="0.0"/>
+<text x="45.0" y="409.0" font-size="20" font-weight="700" text-anchor="middle" fill="#ffffff">4</text>
+<text x="148.0" y="570.0" font-size="23" font-weight="700" text-anchor="middle" fill="#1f2328">One score</text>
+<text x="148.0" y="600.0" font-size="19" font-weight="400" text-anchor="middle" fill="#57606a">learned from Lung1 only</text>
+<text x="148.0" y="625.0" font-size="19" font-weight="400" text-anchor="middle" fill="#57606a">(406 patients)</text>
+<line x1="283.0" y1="514.0" x2="301.0" y2="514.0" stroke="#57606a" stroke-width="3.5" stroke-linecap="round"/>
+<path d="M294 506.0 L303 514.0 L294 522.0" fill="none" stroke="#57606a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M76.0 418 C128.0 418 128.0 470 168.0 470" fill="none" stroke="#57606a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="74.0" cy="418.0" r="9" fill="#E04848" stroke="#57606a" stroke-width="1"/>
+<path d="M76.0 444 C128.0 444 128.0 470 168.0 470" fill="none" stroke="#57606a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="74.0" cy="444.0" r="9" fill="#E04848" stroke="#57606a" stroke-width="1"/>
+<path d="M76.0 470 C128.0 470 128.0 470 168.0 470" fill="none" stroke="#57606a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="74.0" cy="470.0" r="9" fill="#F2C230" stroke="#57606a" stroke-width="1"/>
+<path d="M76.0 496 C128.0 496 128.0 470 168.0 470" fill="none" stroke="#57606a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="74.0" cy="496.0" r="9" fill="#7FD35B" stroke="#57606a" stroke-width="1"/>
+<path d="M76.0 522 C128.0 522 128.0 470 168.0 470" fill="none" stroke="#57606a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="74.0" cy="522.0" r="9" fill="#56C8F0" stroke="#57606a" stroke-width="1"/>
+<circle cx="196.0" cy="470.0" r="32" fill="#009090" stroke="none" stroke-width="0.0"/>
+<text x="196.0" y="476.0" font-size="19" font-weight="700" text-anchor="middle" fill="#ffffff">score</text>
+<rect x="312.0" y="376.0" width="256.0" height="276.0" rx="12" fill="#f6f8fa" stroke="#d0d7de"/>
+<circle cx="337.0" cy="402.0" r="16" fill="#1f2328" stroke="none" stroke-width="0.0"/>
+<text x="337.0" y="409.0" font-size="20" font-weight="700" text-anchor="middle" fill="#ffffff">5</text>
+<text x="440.0" y="570.0" font-size="23" font-weight="700" text-anchor="middle" fill="#1f2328">Model fixed</text>
+<text x="440.0" y="600.0" font-size="19" font-weight="400" text-anchor="middle" fill="#57606a">on 23 December 2026;</text>
+<text x="440.0" y="625.0" font-size="19" font-weight="400" text-anchor="middle" fill="#57606a">no changes after that</text>
+<line x1="575.0" y1="514.0" x2="593.0" y2="514.0" stroke="#57606a" stroke-width="3.5" stroke-linecap="round"/>
+<path d="M586 506.0 L595 514.0 L586 522.0" fill="none" stroke="#57606a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M416.0 462 V440 a24 24 0 0 1 48 0 V462" fill="none" stroke="#1f2328" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="398.0" y="460.0" width="84.0" height="64.0" rx="9" fill="#009090" stroke="none"/>
+<circle cx="440.0" cy="486.0" r="8" fill="#ffffff" stroke="none" stroke-width="0.0"/>
+<line x1="440.0" y1="488.0" x2="440.0" y2="506.0" stroke="#ffffff" stroke-width="6" stroke-linecap="round"/>
+<rect x="604.0" y="376.0" width="256.0" height="276.0" rx="12" fill="#f6f8fa" stroke="#d0d7de"/>
+<circle cx="629.0" cy="402.0" r="16" fill="#1f2328" stroke="none" stroke-width="0.0"/>
+<text x="629.0" y="409.0" font-size="20" font-weight="700" text-anchor="middle" fill="#ffffff">6</text>
+<text x="732.0" y="570.0" font-size="23" font-weight="700" text-anchor="middle" fill="#1f2328">Two new cohorts</text>
+<text x="732.0" y="600.0" font-size="19" font-weight="400" text-anchor="middle" fill="#57606a">same score, unchanged:</text>
+<text x="732.0" y="625.0" font-size="19" font-weight="700" text-anchor="middle" fill="#b3261e">success rule not met</text>
+<rect x="628.0" y="428.0" width="208.0" height="48.0" rx="8" fill="#ffffff" stroke="#C4661A"/>
+<text x="640.0" y="449.0" font-size="19" font-weight="700" text-anchor="start" fill="#C4661A">Radiogenomics</text>
+<text x="640.0" y="469.0" font-size="17" font-weight="400" text-anchor="start" fill="#1f2328">n = 202, not blind</text>
+<line x1="806.0" y1="444.0" x2="822.0" y2="460.0" stroke="#b3261e" stroke-width="3.5" stroke-linecap="round"/>
+<line x1="806.0" y1="460.0" x2="822.0" y2="444.0" stroke="#b3261e" stroke-width="3.5" stroke-linecap="round"/>
+<rect x="628.0" y="484.0" width="208.0" height="48.0" rx="8" fill="#ffffff" stroke="#5B5FC7"/>
+<text x="640.0" y="505.0" font-size="19" font-weight="700" text-anchor="start" fill="#5B5FC7">ACRIN 6668</text>
+<text x="640.0" y="525.0" font-size="17" font-weight="400" text-anchor="start" fill="#1f2328">n = 172, blind</text>
+<line x1="806.0" y1="500.0" x2="822.0" y2="516.0" stroke="#b3261e" stroke-width="3.5" stroke-linecap="round"/>
+<line x1="806.0" y1="516.0" x2="822.0" y2="500.0" stroke="#b3261e" stroke-width="3.5" stroke-linecap="round"/>
+<text x="30.0" y="678.0" font-size="17" font-weight="400" text-anchor="start" fill="#57606a">Drawings, not patient scans. Not blind: outcomes had been looked at before the model was fixed.</text>
+</svg>

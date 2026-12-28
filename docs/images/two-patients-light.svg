@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="372" viewBox="0 0 880 372" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" role="img" aria-labelledby="t d">
+<title id="t">Same amount of muscle, different brightness</title>
+<desc id="d">LUNG1-208, scan without contrast dye: 170 square cm, 33 HU. LUNG1-037, scan with contrast dye: 167 square cm, 43 HU.</desc>
+<rect x="1.0" y="1.0" width="878.0" height="370.0" rx="14" fill="#ffffff" stroke="#d0d7de"/>
+<text x="30.0" y="46.0" font-size="30" font-weight="700" text-anchor="start" fill="#1f2328">Same amount of muscle, different brightness</text>
+<text x="30.0" y="78.0" font-size="20" font-weight="400" text-anchor="start" fill="#57606a">Two typical patients from the same cohort</text>
+<defs><linearGradient id="g"><stop offset="0" stop-color="#2b2b2b"/><stop offset="1" stop-color="#f2f2f2"/></linearGradient></defs>
+<rect x="20.0" y="98.0" width="415.0" height="214.0" rx="10" fill="#f6f8fa" stroke="#d0d7de"/>
+<text x="40.0" y="130.0" font-size="22" font-weight="700" text-anchor="start" fill="#009090">LUNG1-208</text>
+<text x="415.0" y="130.0" font-size="19" font-weight="700" text-anchor="end" fill="#1f2328">scan without contrast dye</text>
+<text x="40.0" y="170.0" font-size="19" font-weight="400" text-anchor="start" fill="#57606a">Muscle area</text>
+<text x="415.0" y="171.0" font-size="24" font-weight="700" text-anchor="end" fill="#1f2328">170 cm²</text>
+<rect x="40.0" y="182.0" width="375.0" height="14.0" rx="7" fill="#d0d7de" stroke="none"/>
+<rect x="40.0" y="182.0" width="254.3" height="14.0" rx="7" fill="#E04848" stroke="none"/>
+<text x="40.0" y="236.0" font-size="19" font-weight="400" text-anchor="start" fill="#57606a">Muscle brightness on CT</text>
+<text x="415.0" y="237.0" font-size="24" font-weight="700" text-anchor="end" fill="#1f2328">33 HU</text>
+<rect x="40.0" y="250.0" width="375.0" height="18.0" rx="9" fill="url(#g)" stroke="#57606a"/>
+<path d="M246.10092259225922 272 l-10 18 h20 z" fill="#1f2328" stroke="none" stroke-width="0.0" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="40.0" y="292.0" font-size="16" font-weight="400" text-anchor="start" fill="#57606a">0</text>
+<text x="415.0" y="292.0" font-size="16" font-weight="400" text-anchor="end" fill="#57606a">60</text>
+<rect x="445.0" y="98.0" width="415.0" height="214.0" rx="10" fill="#f6f8fa" stroke="#d0d7de"/>
+<text x="465.0" y="130.0" font-size="22" font-weight="700" text-anchor="start" fill="#009090">LUNG1-037</text>
+<text x="840.0" y="130.0" font-size="19" font-weight="700" text-anchor="end" fill="#1f2328">scan with contrast dye</text>
+<text x="465.0" y="170.0" font-size="19" font-weight="400" text-anchor="start" fill="#57606a">Muscle area</text>
+<text x="840.0" y="171.0" font-size="24" font-weight="700" text-anchor="end" fill="#1f2328">167 cm²</text>
+<rect x="465.0" y="182.0" width="375.0" height="14.0" rx="7" fill="#d0d7de" stroke="none"/>
+<rect x="465.0" y="182.0" width="250.5" height="14.0" rx="7" fill="#E04848" stroke="none"/>
+<text x="465.0" y="236.0" font-size="19" font-weight="400" text-anchor="start" fill="#57606a">Muscle brightness on CT</text>
+<text x="840.0" y="237.0" font-size="24" font-weight="700" text-anchor="end" fill="#1f2328">43 HU</text>
+<rect x="465.0" y="250.0" width="375.0" height="18.0" rx="9" fill="url(#g)" stroke="#57606a"/>
+<path d="M731.5448531092821 272 l-10 18 h20 z" fill="#1f2328" stroke="none" stroke-width="0.0" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="465.0" y="292.0" font-size="16" font-weight="400" text-anchor="start" fill="#57606a">0</text>
+<text x="840.0" y="292.0" font-size="16" font-weight="400" text-anchor="end" fill="#57606a">60</text>
+<text x="30.0" y="346.0" font-size="20" font-weight="400" text-anchor="start" fill="#1f2328">Is the difference in the patient or in the scan? Two different people cannot tell us.</text>
+</svg>

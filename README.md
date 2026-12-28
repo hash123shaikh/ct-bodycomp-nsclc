@@ -1,502 +1,223 @@
 <p align="center">
-  <img src=".github/banner.png" alt="ct-bodycomp-nsclc: automated muscle, fat and bone measurement on the staging chest CT" width="100%">
+  <img src=".github/banner.png" alt="Chest CT slice with muscle in red, fat in yellow and bone in green. 780 patients in three public cohorts, five automated CT measurements, one model fixed before external testing." width="100%">
 </p>
 
-<p align="center">
-  <a href="https://github.com/hash123shaikh/ct-bodycomp-nsclc/actions/workflows/tests.yml"><img src="https://github.com/hash123shaikh/ct-bodycomp-nsclc/actions/workflows/tests.yml/badge.svg" alt="tests"></a>
-  <a href="https://github.com/hash123shaikh/ct-bodycomp-nsclc/tags"><img src="https://img.shields.io/github/v/tag/hash123shaikh/ct-bodycomp-nsclc?label=version&color=8250DF" alt="version"></a>
-  <img src="https://img.shields.io/badge/python-3.10%2B-3776AB?logo=python&logoColor=white" alt="python 3.10+">
-  <img src="https://img.shields.io/badge/segmentation-TotalSegmentator-2E8B57" alt="TotalSegmentator">
-  <img src="https://img.shields.io/badge/data-TCIA%20(public)-3B5B92" alt="TCIA public data">
-  <img src="https://img.shields.io/badge/reporting-TRIPOD%2BAI-B7791F" alt="TRIPOD+AI">
-  <img src="https://img.shields.io/badge/code-MIT-2EA44F" alt="MIT license">
-  <img src="https://img.shields.io/badge/data-CC%20BY--NC%204.0-lightgrey" alt="CC BY-NC 4.0">
-</p>
+# Can a CT survival score move to another hospital?
 
-<h1 align="center">External validation of an automated CT body-composition model in non-small cell lung cancer</h1>
+**We built one, locked it, and tested it on two new groups of patients. It did not pass.**
 
-<p align="center">
-  <a href="#1-overview">Overview</a> ·
-  <a href="#2-key-findings">Key findings</a> ·
-  <a href="#3-data">Data</a> ·
-  <a href="#4-workflow">Workflow</a> ·
-  <a href="#5-measurements">Measurements</a> ·
-  <a href="#6-model-and-test">Model and test</a> ·
-  <a href="#7-results">Results</a> ·
-  <a href="#8-interpretation">Interpretation</a> ·
-  <a href="#9-installation-and-usage">Usage</a> ·
-  <a href="#10-reproducibility">Reproducibility</a> ·
-  <a href="#13-citation">Citation</a>
-</p>
+[Results](docs/RESULTS.md) · [Methods](docs/METHODS.md) · [Dated decision log](docs/protocol_log.md) · [Use the tool](#measure-your-own-scans) · [Cite](#author-citation-and-licenses) · [![tests](https://github.com/hash123shaikh/ct-bodycomp-nsclc/actions/workflows/tests.yml/badge.svg)](https://github.com/hash123shaikh/ct-bodycomp-nsclc/actions/workflows/tests.yml)
 
----
+A chest CT taken for lung cancer shows more than the tumor. It also shows the patient: how much muscle they have, how much fat, how dense their bones are, how damaged their lungs. Software can now measure all of this in minutes, with no extra scan. It is tempting to turn those numbers into a survival score.
 
-## 1. Overview
-
-Every patient with lung cancer has a **staging CT**. Radiologists read it for the tumor, but the same scan also
-records the **patient**: how much skeletal muscle they have, how much fat is stored inside that muscle, their fat
-reserves, the density of their bones and the extent of emphysema. Low muscle mass (sarcopenia), fatty muscle
-(myosteatosis), emphysema and low bone density have all been linked with shorter survival in lung cancer.
-
-Until recently these findings had to be measured by hand. Open deep-learning tools such as
-[TotalSegmentator](https://github.com/wasserth/TotalSegmentator) now measure them automatically on any chest CT, at
-no extra cost and with no extra radiation. That makes it tempting to combine them into a survival model and add
-the result to the radiology report.
-
-Almost all published models, however, were developed and judged **on the same patients and the same scanners**.
-A hospital that adopts such a model will apply it to its own patients, scanned with its own equipment and
-protocols. This project tests exactly that situation.
-
-> [!IMPORTANT]
-> **Research question.** Does a survival model built from automated CT body-composition measurements in one
-> cohort keep its value, **unchanged**, in patients and scans from other centers?
->
-> **Answer in this study: no.** A model developed in one public cohort and **fixed before testing** met its
-> prespecified success criterion in neither of two external public cohorts. The automated measurements themselves
-> shifted with reconstruction kernel, contrast, field of view and arm position.
-
----
-
-## 2. Key findings
+But look at two patients from the same cohort.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset=".github/findings-dark.svg">
-  <img src=".github/findings-light.svg" alt="Key findings: development C-index 0.584 to 0.597 (p = 0.0046); external test not met (Radiogenomics HR 2.45, 0.83–7.25; ACRIN 6668 HR 0.69, 0.34–1.40); median emphysema 12.2% on sharp vs 0.14% on soft kernels in Radiogenomics" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/two-patients-dark.svg">
+  <img src="docs/images/two-patients-light.svg" width="100%" alt="Two typical patients from Lung1 with almost the same muscle area. LUNG1-208, scanned without contrast dye: 170 square cm and 33 HU. LUNG1-037, scanned with contrast dye: 167 square cm and 43 HU.">
 </picture>
 
-| # | Finding | Evidence |
-|:-:|---|---|
-| 1 | The five measurements **improved** a clinical survival model in the development cohort, but only **modestly**. | Lung1, n = 406: likelihood-ratio p = 0.0046; optimism-corrected C-index 0.584 → 0.597 |
-| 2 | The fixed model **did not transfer**: no measurable gain in either external cohort. | Radiogenomics HR 2.45 (0.83–7.25), p = 0.10; ACRIN 6668 HR 0.69 (0.34–1.40), p = 0.31 |
-| 3 | The **blind** test points in the **wrong direction**, and it had a fair chance to succeed. | ACRIN 6668 power 63% vs 31% in Radiogenomics |
-| 4 | The same software gives **different numbers on different scan protocols**. | emphysema 12.2% (sharp) vs 0.14% (soft kernel); muscle attenuation +4 to +9 HU with contrast |
-| 5 | **Bone attenuation** behaves worst: its effect reversed in both external cohorts. | HR per SD 0.89 in Lung1, 1.06 and 1.21 externally; heterogeneity I² = 72% |
+They have almost the same amount of muscle, but in the second scan it looks brighter. Our score reads brighter muscle as healthier muscle, so that difference alone lowers the second patient's predicted risk. Is it the patient, or the dye?
 
----
+<sub>Each was picked by a fixed rule as the most typical patient of their scan group.</sub>
 
-## 3. Data
+A score that cannot tell those apart may work in one hospital and fail in the next. So we tested exactly that.
 
-All data are public, from **The Cancer Imaging Archive (TCIA)**. No patient was scanned for this study and no
-private data were used.
+## What the software measures
 
-| | Lung1 (NSCLC-Radiomics) | NSCLC Radiogenomics | ACRIN 6668 |
-|---|---|---|---|
-| **Role** | ![development](https://img.shields.io/badge/-development-009090) | ![external test 1](https://img.shields.io/badge/-external%20test%201-C4661A) | ![external test 2, blind](https://img.shields.io/badge/-external%20test%202%20·%20blind-5B5FC7) |
-| **Where** | Maastricht, Netherlands | Stanford and Palo Alto VA, USA | US multicenter trial |
-| **Treatment** | radiotherapy (± chemotherapy) | surgery | chemoradiotherapy, stage III |
-| **CT used** | radiotherapy planning CT | diagnostic chest CT | PET/CT CT (66%) or diagnostic CT |
-| **Slice thickness** (median) | 3 mm | 1.25 mm | 5 mm |
-| **Sharp-kernel scans** | 0% | 52% | 1% |
-| **Contrast-enhanced** | 22% | 56% | 29% |
-| **Clinical model** | age, sex, stage, histology, tumor volume | age, sex, pathological T and N | age, sex, stage IIIA/IIIB, performance status |
-| **Analysis set** | **406** patients, 359 deaths | **202** patients, 63 deaths | **172** patients, 132 deaths |
+Five numbers from one routine scan, with no outline edited by hand.
 
-> [!NOTE]
-> **How to read it.** The three cohorts differ in country, treatment, disease stage and, above all, in **how the
-> scans were made**. Radiogenomics stands out: thin slices, sharp "lung" reconstructions, mostly with contrast.
-> That makes the test hard but realistic: a model that works across all three would likely work elsewhere.
+![Real CT images: lung outline, muscle, fat and bone at the T4 level, and a scan with the arms down that was excluded](figures/fig2_measurements.png)
 
----
+| Measurement | What it says about the patient |
+|---|---|
+| **Muscle area** | how much muscle there is |
+| **Muscle brightness** (attenuation) | how much fat is inside the muscle: darker means fattier |
+| **Fat area** | energy reserve |
+| **Bone brightness** (attenuation) | how dense the bones are |
+| **Emphysema** | how much lung tissue is destroyed |
 
-## 4. Workflow
+Muscle and fat are measured at the fourth thoracic vertebra (T4). Most research uses the lower back (L3), but a chest CT usually stops before it: L3 was fully visible in only 3% of the scans we built the score on.
+
+## Build it once, lock it, then test
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset=".github/workflow-dark.svg">
-  <img src=".github/workflow-light.svg" alt="Study workflow: 1 data from TCIA (Lung1 422, Radiogenomics 211, ACRIN 6668 251 patients); 2 one pretreatment CT per patient by written rules; 3 TotalSegmentator segmentation; 4 five measurements plus contrast and arm checks; 5 Cox model developed in Lung1 (p = 0.0046, C-index 0.584 to 0.597); 6 model fixed on 23 December 2026; 7 external test with the model unchanged: Radiogenomics HR 2.45 (0.83-7.25), p = 0.10, not met; ACRIN 6668 blind HR 0.69 (0.34-1.40), p = 0.31, not met" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/pipeline-dark.svg">
+  <img src="docs/images/pipeline-light.svg" width="100%" alt="Six steps: one chest CT per patient; software outlines muscle, fat, bone and lungs; five measurements; one score learned from 406 Lung1 patients; the model fixed on 23 December 2026; the same score tested in Radiogenomics, 202 patients, not blind, and ACRIN 6668, 172 patients, blind. The success rule was not met in either.">
 </picture>
 
-| Step | What happens | Why it is done this way |
-|:-:|---|---|
-| **1** | The three collections are downloaded from TCIA with their clinical data. | Public data make every step checkable by anyone. |
-| **2** | One pretreatment chest CT is chosen per patient by a **written rule** applied by a script, then converted to NIfTI in Hounsfield units. | Choosing scans by hand could, even unintentionally, favor the result. The rules were fixed before outcomes were analyzed. |
-| **3** | TotalSegmentator outlines lungs, every vertebra, heart, aorta, humerus, skeletal muscle and fat. No mask is edited by hand. | The same scan always gives the same numbers, at any hospital. |
-| **4** | Five measurements are computed (section 5), plus a **contrast check** (aortic blood > 100 HU) and an **arm-position check**. | Contrast brightens muscle and bone; arms beside the body add arm tissue to the chest slice. |
-| **5** | In **Lung1 only**, a Cox survival model learns how much the measurements add to the clinical factors. | Development uses one cohort, so the other two remain truly external. |
-| **6** | The weights and the Lung1 means and SDs are written to one file and **never changed again**. The test and its success rule are written down at the same time. | A model that can be adjusted after seeing the test data is not being tested. |
-| **7** | The file is applied unchanged to the two external cohorts. | This is what a hospital adopting the model would do. |
-
-> [!TIP]
-> **What it means.** Steps 1–4 are identical for every patient in every cohort; the measurement code does not
-> know which cohort a scan came from. Everything learned from Lung1 is frozen at step 6, so steps 7 onward are a
-> genuine test. Every step with exact thresholds: **[docs/METHODS.md](docs/METHODS.md)**.
-
-### Patient flow
-
-![Patient flow](figures/fig1_flow.png)
-
-> [!NOTE]
-> **How to read it.** Each column follows one cohort from all patients in the clinical file down to the analysis
-> set (gray). Side boxes give each exclusion and its count; the same rules apply in every cohort, in this order:
-> an eligible CT exists → all five measurements could be made → arms up at T4 → usable survival data (Lung1 also
-> needs the tumor volume). The bottom band shows the order of the study.
-
-> [!TIP]
-> **What it means.** 873 CTs were segmented and 780 patients analyzed. ACRIN 6668 lost the most patients (52) to
-> the arm rule because 70% of its CTs came from PET/CT, where patients often keep their arms down.
-
----
-
-## 5. Measurements
-
-![The five measurements on real CT images](figures/fig2_measurements.png)
-
-> [!NOTE]
-> **How to read it.** **(a)** Coronal view of a Lung1 patient: blue is the lung outline used for emphysema; the
-> dashed line is the T4 mid-slice where muscle and fat are measured; the inset shows the T4 vertebral body
-> (green) on a sagittal view. **(b)** The T4 mid-slice with the arms raised: red = skeletal muscle, yellow =
-> subcutaneous and chest-wall fat, green = vertebral-body core for bone density. **(c)** A patient with the arms
-> down: the humerus (pink) lies in the slice, so arm muscle and fat would be counted as chest tissue; such scans
-> are excluded. **(d)** Key with the exact Hounsfield-unit (HU) windows.
-
-| Measurement | Exact definition | Clinical meaning | Lung1 median |
-|---|---|---|---:|
-| **Emphysema** | % of lung voxels below −950 HU (tumor + 5 mm excluded); used as log(1 + %) | destroyed lung tissue, COPD | 0.9% |
-| **Muscle area** | skeletal muscle voxels between −29 and +150 HU on the T4 mid-slice, in cm² | muscle mass (sarcopenia) | 164 cm² |
-| **Muscle attenuation** | mean HU of those muscle voxels | fat infiltration of muscle (myosteatosis): lower = fattier | 34 HU |
-| **Fat area** | subcutaneous and chest-wall fat between −190 and −30 HU on the T4 slice, in cm² | energy reserve | 138 cm² |
-| **Bone attenuation** | median HU of each vertebral-body core (eroded 2 mm), averaged over all fully imaged T1–T12 | bone density (osteoporosis) | 154 HU |
-
-> [!TIP]
-> **Why T4 and not L3?** Body-composition research usually measures at the third lumbar vertebra (L3), but a chest
-> CT often stops above it: L3 was fully imaged in only **3%** of Lung1 scans and 9% of Radiogenomics scans. T4 is
-> inside almost every chest CT, so a T4 method can be used on the scans patients actually have.
-
-> [!WARNING]
-> **Why contrast and arm position are checked.** Intravenous contrast raises the HU of muscle and bone. DICOM
-> headers are unreliable for this: no Lung1 header recorded contrast, yet the images showed 94 enhanced scans.
-> Contrast is therefore detected from the image (aortic blood > 100 HU) and entered in every model. Arms-down scans
-> (humerus > 0.5 cm² on the T4 slice) are excluded, because arm tissue would inflate muscle and fat.
-
-<details>
-<summary><b>Quality control of the segmentation</b></summary>
-
-![Dice against manual contours](figures/figS2_dice.png)
-
-Lung1 comes with manual radiotherapy contours. Agreement with TotalSegmentator (Dice, 1 = perfect overlap):
-lungs 0.97, spinal cord 0.85, heart 0.82, esophagus 0.79 (median). One complete failure (LUNG1-246) does not enter
-the analysis set. All 12 Lung1 values beyond 3 SD were reviewed on the images before the model was fixed, and a
-sensitivity analysis excluded them.
-
-</details>
-
----
-
-## 6. Model and test
-
-**Development.** In Lung1, three nested Cox models were fitted: clinical factors only (M0); plus tumor volume and
-contrast (M1); plus the five measurements (M2). A likelihood-ratio test of M2 against M1 asks whether the
-measurements add information. The C-index (0.5 = chance, 1 = perfect ranking of who dies first) was corrected
-for optimism by bootstrap.
-
-**The score.** The five M2 weights combine the measurements into one number:
-
-```text
-score = Σ  weight × (measurement − Lung1 mean) / Lung1 SD
-```
-
-| Measurement | Weight (log HR per SD) | HR per SD in Lung1 | Direction |
-|---|---:|---:|---|
-| Emphysema | −0.058 | 0.94 | more emphysema, slightly *lower* hazard (unexpected; CI includes 1) |
-| Muscle area | −0.153 | 0.86 | more muscle, lower hazard |
-| Muscle attenuation | −0.143 | 0.87 | leaner muscle, lower hazard |
-| Fat area | −0.055 | 0.95 | more fat, lower hazard |
-| Bone attenuation | −0.117 | 0.89 | denser bone, lower hazard |
-
-> [!NOTE]
-> **How to read it.** A higher score means a higher predicted risk of death. The Lung1 means and SDs are used in
-> every cohort; a hospital using a fixed model would not re-standardize to its own patients.
-
-**The prespecified test.** In each external cohort, the score is added as one variable to that cohort's own
-clinical model (plus the contrast flag) and tested with a 1-degree-of-freedom likelihood-ratio test.
-Success required **p < 0.05 and HR > 1**, both together.
-
-> [!WARNING]
-> **Transparency.** The model file and test script were fixed on 2026-12-23, before ACRIN 6668 outcomes were
-> analyzed; checksums are in [`model/SHA256SUMS`](model/SHA256SUMS) and the timeline in the dated
-> [protocol log](docs/protocol_log.md). Checksums prove the files are unchanged, not when they were made.
-> Radiogenomics outcomes had been analyzed with the development code before the model was fixed, so
-> **ACRIN 6668 is the only blind test**.
-
----
-
-## 7. Results
-
-### 7.1 Development in Lung1
-
-| Model | Apparent C-index | Optimism-corrected C-index |
-|---|---:|---:|
-| M0 clinical | 0.558 | 0.532 |
-| M1 + tumor volume + contrast | 0.606 | 0.584 |
-| **M2 + five measurements** | 0.624 | **0.597** |
-
-> [!IMPORTANT]
-> **Key result.** Together the measurements improved the model (χ² = 16.9, 5 df, **p = 0.0046**), but no single
-> measurement reached p < 0.05 on its own and the gain in C-index was small (about 1.3 points).
-
-> [!TIP]
-> **What it means.** The signal is real but spread thinly across correlated measurements, which is typical of body
-> composition. Even inside Lung1 the score was expected to be about 20% weaker in new patients (optimism-corrected
-> calibration slope 0.80). The signal held when arms-down scans were included (p = 0.015), when outliers were
-> removed (0.019) and in complete cases (0.028), but not in the 91 contrast-enhanced scans (p = 0.64): a first hint
-> that contrast changes how the measurements behave.
-
-### 7.2 External validation
-
-![External validation](figures/fig4_validation.png)
-
-> [!NOTE]
-> **How to read it.** **(a)** The C-index of each cohort's clinical model (vertical bar) and with the score added
-> (dot); the further right the dot moves, the more the score helps. **(b)** The prespecified test: hazard ratio per
-> unit of the fixed score with 95% CI; success needed the whole interval above 1. **(c)** Left: the gain in
-> C-index with its confidence interval. Right: the slope of the score, where 1 means "as strong as in Lung1" and 0
-> means "no effect"; filled dots are prespecified, hollow dots post hoc.
-
-| | Radiogenomics | ACRIN 6668 (blind) |
-|---|:---:|:---:|
-| Patients / deaths | 202 / 63 | 172 / 132 |
-| HR per unit of score (95% CI) | 2.45 (0.83–7.25) | 0.69 (0.34–1.40) |
-| HR per SD of score | 1.31 | 0.88 |
-| Likelihood-ratio p | 0.10 | 0.31 |
-| C-index, clinical → + score | 0.717 → 0.718 | 0.606 → 0.611 |
-| Gain in C-index (95% CI) | +0.002 (−0.010 to +0.026) | +0.005 (−0.005 to +0.026) |
-| Prespecified criterion | ![not met](https://img.shields.io/badge/-not%20met-CF222E) | ![not met](https://img.shields.io/badge/-not%20met-CF222E) |
-
-> [!IMPORTANT]
-> **Key result.** The fixed score added no measurable prognostic information in either external cohort. In
-> Radiogenomics the estimate points the right way but is too uncertain (p = 0.10); in ACRIN 6668, the blind test,
-> it points the **wrong** way (HR 0.69). No prespecified sensitivity analysis (arms-down scans included, PET/CT
-> only, diagnostic CT only, lossy-compressed scans excluded) met the criterion.
-
-> [!TIP]
-> **What it means.** Radiogenomics was small: with 63 deaths it had only **31% power** to detect an effect 80% as
-> large as in Lung1, so on its own it cannot decide. ACRIN 6668 had **63% power** and still pointed the wrong
-> way, which makes it the informative test. One "unit" of score is large (the score's SD is about 0.3), so the
-> per-SD hazard ratios (1.31 and 0.88) give a fairer sense of size.
-
-<details>
-<summary><b>Each measurement in the external cohorts</b></summary>
-
-Hazard ratio per Lung1 SD in the adjusted model; ✅ = same direction as in Lung1.
-
-| Measurement | Lung1 | Radiogenomics | | ACRIN 6668 | |
-|---|---:|---|:-:|---|:-:|
-| Emphysema | 0.94 | 0.92 (0.70–1.22) | ✅ | 1.11 (0.87–1.41) | ❌ |
-| Muscle area | 0.86 | 0.77 (0.56–1.07) | ✅ | 0.99 (0.77–1.27) | ✅ |
-| Muscle attenuation | 0.87 | 0.83 (0.61–1.13) | ✅ | 0.97 (0.77–1.23) | ✅ |
-| Fat area | 0.95 | 0.70 (0.50–0.98) | ✅ | 0.90 (0.74–1.10) | ✅ |
-| Bone attenuation | 0.89 | 1.06 (0.86–1.31) | ❌ | 1.21 (1.01–1.45) | ❌ |
-
-Muscle and fat keep their direction; **bone attenuation reverses in both external cohorts**, and because it carries
-the third-largest weight it pulls the score toward zero. On the Lung1 scale, average Radiogenomics muscle
-attenuation sits **1.85 SD** above Lung1: the patients are not that different, the scans are.
-
-</details>
-
-### 7.3 Why: the scans themselves differ
-
-![Measurements by cohort and scan type](figures/fig3_markers.png)
-
-> [!NOTE]
-> **How to read it.** Raw values in their own units. Each box is one cohort and scan type: hollow = unenhanced
-> (or soft kernel in panel a), filled = contrast-enhanced (or medium/sharp kernel). The line is the median
-> (printed above), the box the interquartile range, whiskers the 5th–95th percentile, dots individual patients,
-> and n is printed under each box. Panel a uses a log scale.
-
-| Panel | Observation | Explanation |
-|:-:|---|---|
-| **a** | In Radiogenomics, median emphysema **12.2%** on sharp kernels vs **0.14%** on soft kernels | sharp kernels add image noise, which pushes normal lung below the −950 HU threshold |
-| **c** | Muscle attenuation higher with contrast in every cohort: Lung1 33 → 42, Radiogenomics 44 → 52, ACRIN 37 → 41 HU | iodine in the blood of the muscle; the shift exceeds one Lung1 SD (6.9 HU) |
-| **e** | Bone attenuation much higher in both external cohorts on every scan type; contrast raises it in two cohorts, lowers it in one | uncalibrated bone HU depends on scanner, kernel and contrast together |
-| **b, d** | Muscle and fat areas shift less; Radiogenomics muscle area is lower | in 57% of Radiogenomics scans the body was cut off at the image edge (median 136 vs 151 cm²) |
-
-> [!TIP]
-> **What it means.** A weight learned on Lung1's soft-kernel, mostly unenhanced planning CTs meets values on
-> other protocols that it never saw. The contrast flag in the model cannot correct this, because the size of the
-> shift also depends on kernel, timing and scanner.
-
-> [!CAUTION]
-> These are **associations** in cohorts that also differ in treatment, era and case mix. In Radiogenomics, kernel,
-> slice thickness and inspiration were intertwined, so the emphysema difference cannot be assigned to the kernel
-> alone.
-
-### 7.4 Exploratory pooled analysis
-
-![Pooled forest plot](figures/fig5_forest.png)
-
-> [!NOTE]
-> **How to read it.** Each panel is one measurement. Dots: hazard ratio per SD **within** each cohort. Diamonds:
-> all cohorts analyzed together, each with its own baseline risk and its own scale ("Pooled, no Lung1" uses only
-> the two external cohorts). A hazard ratio below 1 means longer survival with more of the measurement.
-
-> [!TIP]
-> **What it means.** This asks a different question from the fixed model: *within* each hospital, do patients
-> with more muscle live longer? The five measurements were jointly associated with survival with Lung1 included
-> (p = 0.0027) but not in the external cohorts alone (p = 0.087). Muscle area, muscle attenuation and fat point
-> below 1 almost everywhere; bone attenuation goes in different directions (I² = 72%). Local recalibration might
-> work better than a fixed model.
-
-> [!WARNING]
-> This analysis was planned **after** the external results were known. It is a hypothesis for future work, not a
-> validation.
-
-<details>
-<summary><b>Sensitivity analyses and post hoc checks</b></summary>
-
-![Sensitivity analyses](figures/figS3_sensitivity.png)
-
-**(a)** The Lung1 test under each sensitivity analysis. **(b)** The fixed score in the external cohorts under each
-prespecified sensitivity analysis (filled) and post hoc subset (hollow, dashed).
-
-- **Seven post hoc subsets**, no correction for multiplicity. One reached nominal p < 0.05 (Radiogenomics with
-  complete clinical data, n = 158, HR 3.31, p = 0.043); with seven tries, that is what chance alone would produce.
-- **Arms-down patients** in Lung1 lived much shorter (median 312 vs 573 days, p < 0.001), likely because they were
-  too ill to raise their arms; there was no such difference in the external cohorts.
-- **Contrast detection:** image-based flag vs DICOM header agreement κ = 0.79 (Radiogenomics) and 0.64 (ACRIN).
-- **Coronary calcium** (secondary) predicted death in Lung1 (HR 1.17 per SD) but not externally.
-
-</details>
-
-Every figure and table, in full: **[docs/RESULTS.md](docs/RESULTS.md)** · raw reports: **[results/](results/)**
-
----
-
-## 8. Interpretation
-
-| | Message | Detail |
-|:-:|---|---|
-| 🧭 | **The negative result is the finding** | A fixed automated body-composition score did not transfer to new centers. ACRIN 6668, blind and reasonably powered, is the informative test. |
-| 🖥️ | **Acquisition is part of the measurement** | Kernel, slice thickness, contrast, field of view and arm position moved the values by more than the differences the model relies on, and all are decided in the CT department. |
-| 🫀 | **Body composition still matters** | The study does not show that muscle or fat are unimportant; it shows that one fixed score should not be assumed to transfer between hospitals. |
-| ✅ | **Before clinical use** | Record kernel, contrast and positioning; prefer soft-kernel, arms-up, full-field-of-view reconstructions; recalibrate locally; validate on local data. |
-
----
-
-## 9. Installation and usage
-
-The **`ctbodycomp`** package measures the five markers on a new CT **exactly as in the study** (a test checks that
-the code is identical) and applies the fixed model.
+We learned the score from 406 patients in the Netherlands (Lung1). There, the five numbers added a little to what age, stage and tumor size already tell: the C-index, where 0.5 is guessing and 1 is perfect, rose from 0.584 to 0.597 (p = 0.0046).
+
+Then we locked the model file and wrote down what would count as success: **p below 0.05 and a hazard ratio above 1**, meaning that a higher score goes with a higher risk of death.
+
+Two things you should know about that lock:
+
+- **Only ACRIN 6668 is a blind test.** We had already looked at outcomes in Radiogenomics before the model was fixed.
+- **Two choices came after the first Lung1 results:** how contrast is handled, and leaving out scans with the arms down. Both were made before any ACRIN outcome was analyzed. The main Lung1 result was below 0.05 at every step, but two of its extra checks only passed after the arm rule. [Every change, with dates](docs/METHODS.md#12-changes-to-the-plan-and-why)
+
+## The answer was no, twice
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/transfer-test-dark.svg">
+  <img src="docs/images/transfer-test-light.svg" width="100%" alt="The fixed score did not pass in either new cohort. Lung1, development: C-index 0.584 to 0.597. Radiogenomics: 0.717 to 0.718, hazard ratio 2.45, interval 0.83 to 7.25, p = 0.10, not met. ACRIN 6668, blind: 0.606 to 0.611, hazard ratio 0.69, interval 0.34 to 1.40, p = 0.31, not met.">
+</picture>
+
+In both new groups, adding the score changed almost nothing.
+
+Was the test too small to see an effect? For Radiogenomics, quite possibly. With 63 deaths, it had about a 31% chance of detecting an effect 80% as strong as in Lung1. ACRIN 6668 had 63%, and its estimate still fell below 1, although the interval includes no effect. That makes ACRIN the more informative test. (These chances were worked out afterwards.)
+
+## The scans were different too
+
+The three groups were not scanned alike. Dye was used in 22%, 56% and 29% of scans. Radiogenomics used thin slices and, in about half of its scans, a "sharp" image filter that no Lung1 scan is recorded as using. And the measurements differed along with the scans.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/scan-shift-dark.svg">
+  <img src="docs/images/scan-shift-light.svg" width="100%" alt="Muscle looked brighter on scans made with contrast. Median without and with contrast: Lung1 33 and 42 HU, Radiogenomics 44 and 52 HU, ACRIN 6668 37 and 41 HU. One dot is one patient, and the groups are different patients.">
+</picture>
+
+- **Muscle** was brighter with contrast in all three groups, by 4 to 9 HU. The normal spread between Lung1 patients is 6.9 HU.
+- **Emphysema** in Radiogenomics had a median of 12.2% on sharp scans and 0.14% on soft ones. In the other two groups the pattern did not repeat, so the filter is not the whole story.
+- **Bone** was the least stable. Denser bone went with longer survival in Lung1, but the estimates pointed the other way in both new groups.
+
+These are different patients with different treatments, so this **does not prove that the scans caused the failure**. It shows that the fixed score met measurements unlike those it was built on.
+
+Is anything left inside each hospital? Looking within each group, the five measurements were linked to survival when Lung1 was included (p = 0.0027), but not in the two new groups alone (p = 0.087). By the rule we set for that analysis, there is no evidence of a signal outside Lung1.
+
+## What we would tell a hospital
+
+The study does not show that muscle or fat are unimportant. It shows that a score like this should not be trusted just because it worked somewhere else. Before using one:
+
+1. **Record how each scan was made:** image filter, slice thickness, contrast and arm position.
+2. **Prefer the same kind of scan for everyone:** soft filter, arms up, whole body in the picture.
+3. **Test it on your own patients first**, and adjust it to them if needed.
+
+**What to hold against us:** the new groups are modest in size, and they differ in treatment and era as well as scanning. The automatic outlines were checked against manual ones for organs, but not for muscle or fat. Bone brightness was not calibrated. [All results and limits](docs/RESULTS.md)
+
+## Measure your own scans
+
+You need Python 3.10 or later. This scores one patient from the study, with no scan and no GPU:
 
 ```bash
-git clone https://github.com/hash123shaikh/ct-bodycomp-nsclc.git && cd ct-bodycomp-nsclc
-pip install -e ".[segment,test]"   # omit "segment" to score existing measurements only
-pytest                             # reproduces the study's score distributions
+git clone https://github.com/hash123shaikh/ct-bodycomp-nsclc.git
+cd ct-bodycomp-nsclc
+pip install -e .
 ```
-
-| Task | Command |
-|---|---|
-| Measure one CT (NIfTI, HU), running segmentation first | `ctbodycomp measure ct.nii.gz segs/patient001 --segment --out patient001.json` |
-| Score a table of patients | `ctbodycomp score my_measurements.csv --out my_scores.csv` |
-| Score the study's own measurements | `ctbodycomp score data/ct_measurements_all.csv --out scores.csv` |
 
 ```python
-from ctbodycomp import load_model, score
-from ctbodycomp.measure import segment, measure
+import pandas as pd
+from ctbodycomp import score
 
-segment("ct.nii.gz", "segs/patient001")       # four TotalSegmentator tasks
-f = measure("ct.nii.gz", "segs/patient001")    # five markers, contrast flag, arm position
-model = load_model()                           # checks the model file's checksum
+patients = pd.read_csv("data/ct_measurements_all.csv")
+one = patients[patients.patient_id == "LUNG1-001"]
+print(score(one)[["patient_id", "score"]])   # 0.049975; the Lung1 average is 0
 ```
 
-> [!TIP]
-> **Validating the model on your own cohort:** measure your CTs, apply the same exclusions (all five measurements
-> present, arms up), compute the score, add it to your clinical Cox model and test it with a likelihood-ratio test.
-
-> [!CAUTION]
-> **Research use only.** The model did not meet its prespecified criterion on external data; do not use it for
-> patient care. The TotalSegmentator `tissue_types` task needs a free academic licence from its authors.
-
----
-
-## 10. Reproducibility
-
-The statistics can be checked **without re-segmenting anything**: per-patient measurements are in
-[`data/`](data/). Clinical data and outcomes are not redistributed; download them from TCIA and join on
-`patient_id`. Each folder has its own README.
-
-| Folder | Contents |
-|---|---|
-| [`src/ctbodycomp/`](src/ctbodycomp/) | installable package: measurement, fixed model, command-line tool |
-| [`scripts/`](scripts/) | the exact study code, byte for byte: `1_data_prep` → `2_measurement` → `3_analysis` → `4_figures` |
-| [`model/`](model/) | the fixed model file and checksums |
-| [`data/`](data/) | per-patient measurements, arm position, analysis sets, acquisition summary, data dictionary |
-| [`results/`](results/) | every result report, labeled prespecified, exploratory or post hoc |
-| [`figures/`](figures/) | the figures on this page |
-| [`docs/`](docs/) | [detailed methods](docs/METHODS.md), [results walk-through](docs/RESULTS.md), [dated protocol log](docs/protocol_log.md) |
-| [`tests/`](tests/) | reproduction tests, run automatically on every push |
-
-**Software:** Python 3.11 · TotalSegmentator 2.18.0 · nnU-Net v2 · PyTorch 2.6 · lifelines 0.30 · pandas ·
-numpy · scipy · nibabel · matplotlib ([`environment.yml`](environment.yml)).
-
----
-
-## 11. Research competencies demonstrated
-
-| Area | Evidence in this repository |
-|---|---|
-| **Quantitative medical image analysis** | automated segmentation and measurement on 873 CTs from three collections ([`extract.py`](scripts/2_measurement/extract.py)) |
-| **Study design** | development, fixed model, blind external test, dated decision log ([`protocol_log.md`](docs/protocol_log.md)) |
-| **Survival statistics** | Cox models, likelihood-ratio tests, optimism-corrected C-index, calibration, power ([`3_analysis/`](scripts/3_analysis/)) |
-| **Critical evaluation** | explanation of a negative result: acquisition, positioning, case mix ([`posthoc_round1.md`](results/posthoc_round1.md)) |
-| **Research software** | installable package, reproduction tests, continuous integration ([`src/`](src/ctbodycomp/), [`tests/`](tests/)) |
-
----
-
-## 12. Data sources, licenses and limitations
-
-| Collection | DOI | License |
-|---|---|---|
-| NSCLC-Radiomics (Lung1) | [10.7937/K9/TCIA.2015.PF0M9REI](https://doi.org/10.7937/K9/TCIA.2015.PF0M9REI) | CC BY-NC 3.0 |
-| NSCLC Radiogenomics | [10.7937/K9/TCIA.2017.7hs46erv](https://doi.org/10.7937/K9/TCIA.2017.7hs46erv) | CC BY 3.0 |
-| ACRIN-NSCLC-FDG-PET (ACRIN 6668) | [10.7937/tcia.2019.30ilqfcl](https://doi.org/10.7937/tcia.2019.30ilqfcl) | CC BY 3.0 |
-
-Code: [MIT](LICENSE). Derived data, model, results and figures: [CC BY-NC 4.0](LICENSE-DATA), because they derive
-in part from Lung1.
-
-> [!CAUTION]
-> **Limitations.**
-> - One CT per patient; segmentations were checked against manual organ contours and by review of outliers in
->   Lung1, not reader-verified in every scan.
-> - Bone attenuation is uncalibrated (no phantom) and affected by contrast and kernel.
-> - The external cohorts are modest (63 and 132 deaths), with limited power.
-> - The cohorts differ in treatment, era and scanner as well as protocol, so acquisition effects cannot be fully
->   separated from case mix.
-> - Coronary calcium was measured on non-gated scans and only as a secondary marker.
-
 <details>
-<summary><b>Glossary</b></summary>
+<summary><b>Measure a new CT, then score it</b></summary>
+<br>
 
-| Term | Meaning |
-|---|---|
-| **HU** (Hounsfield unit) | CT brightness scale: air −1000, fat about −100, water 0, muscle +30 to +60, bone +200 and up |
-| **Kernel** | the filter used to build the image; *soft* kernels are smooth, *sharp* (lung, bone) kernels are crisp but noisier |
-| **Hazard ratio (HR)** | how the risk of death changes per unit of a variable; 1 = no effect, > 1 = higher risk |
-| **C-index** | probability that the model gives the higher risk to the patient who dies first; 0.5 = chance |
-| **Optimism correction** | adjusting performance for the fact that the model was fitted on the same data |
-| **Likelihood-ratio test** | does adding variables improve the fit more than chance would? |
-| **Calibration slope** | strength of a fixed score in new data; 1 = as expected, 0 = no effect |
-| **Prespecified / post hoc** | decided before / after seeing the results |
+This adds [TotalSegmentator](https://github.com/wasserth/TotalSegmentator), a large download. The scan must be a NIfTI file in Hounsfield units.
+
+```bash
+pip install -e ".[segment]"
+ctbodycomp measure ct.nii.gz segs/patient001 --segment --out patient001.json    # no GPU? add --device cpu
+```
+
+```python
+import json
+import pandas as pd
+from ctbodycomp import score
+
+patient = pd.DataFrame([json.load(open("patient001.json"))])
+print(score(patient)[["score", "score_usable"]])
+```
+
+Two of the TotalSegmentator tasks used here, `tissue_types` and `coronary_arteries`, need a license from its authors, which is free for academic use.
 
 </details>
 
----
+<details>
+<summary><b>Score the whole study</b></summary>
+<br>
 
-## 13. Citation
+Arm positions are in a separate file. Join them first; otherwise, scans with the arms down are scored too, and nothing warns you.
 
-The manuscript is in preparation. Until it is published, please cite this repository (GitHub's
-**Cite this repository** button uses [`CITATION.cff`](CITATION.cff)):
+```python
+import pandas as pd
+from ctbodycomp import score
 
-```text
-Shaikh H. ct-bodycomp-nsclc: external validation of an automated CT body-composition and emphysema
-prognostic model in non-small cell lung cancer across three public cohorts. GitHub repository, 2026.
-https://github.com/hash123shaikh/ct-bodycomp-nsclc
+keys = ["dataset", "patient_id"]
+m = pd.read_csv("data/ct_measurements_all.csv")
+arms = pd.read_csv("data/arm_position.csv")[keys + ["arms_down_t4"]]
+scored = score(m.merge(arms, on=keys))
+print(scored.groupby("dataset").score_usable.sum())   # acrin 185, lung1 407, radiogenomics 202
 ```
 
-Please also cite [TotalSegmentator](https://doi.org/10.1148/ryai.230024) (Wasserthal et al., *Radiology:
-Artificial Intelligence*, 2023) and the TCIA collections above.
+The main analysis has 780 of these 794 patients: 13 had no usable survival data and one had no tumor volume.
 
----
+</details>
 
-<p align="center">
-  <b>Hasan Shaikh</b> · Department of Computer Science and Engineering, Aligarh Muslim University, India<br>
-  Questions and collaboration: please open a <a href="https://github.com/hash123shaikh/ct-bodycomp-nsclc/issues">GitHub issue</a>.
-</p>
+The score did not pass its own test, so it should not guide anyone's care. It is here so that others can test it. [How to test it on your own patients](src/README.md#test-the-model-on-your-cohort)
+
+## Look inside
+
+Every folder has its own short guide.
+
+| Folder | What you find there |
+|---|---|
+| [data](data/README.md) | the measurements of all 873 scanned patients |
+| [model](model/README.md) | the locked score: five weights in one file |
+| [results](results/README.md) | the reports as the code wrote them, marked prespecified, exploratory or post hoc |
+| [figures](figures/README.md) | the figures of the paper |
+| [docs](docs/README.md) | methods, results explained, and the dated log of decisions |
+| [src](src/README.md) | the tool you can install |
+| [scripts](scripts/README.md) | the study's code, as it ran |
+| [tests](tests/README.md) | checks that the tool still gives the study's scores |
+
+**What you can check yourself:** the measurements and scores, from the files here. The survival analysis also needs clinical data, which are not included here. You can get them for free from The Cancer Imaging Archive.
+
+<details>
+<summary><b>The three patient groups</b></summary>
+<br>
+
+All data are public and de-identified, from The Cancer Imaging Archive.
+
+| | Lung1 | Radiogenomics | ACRIN 6668 |
+|---|---|---|---|
+| **Role** | build the score | test 1, not blind | test 2, blind |
+| **Where** | Maastricht, Netherlands | Stanford and Palo Alto VA, USA | US multicenter trial |
+| **Treatment** | radiotherapy, some with chemotherapy | surgery | chemoradiotherapy, stage III |
+| **Analyzed / deaths** | 406 / 359 | 202 / 63 | 172 / 132 |
+| **Slice thickness**, median | 3 mm | 1.25 mm | 5 mm |
+| **Sharp filter** | 0% | 52% | 1% |
+| **Contrast** | 22% | 56% | 29% |
+| **Source and license** | [NSCLC-Radiomics](https://doi.org/10.7937/K9/TCIA.2015.PF0M9REI), CC BY-NC 3.0 | [NSCLC Radiogenomics](https://doi.org/10.7937/K9/TCIA.2017.7hs46erv), CC BY 3.0 | [ACRIN-NSCLC-FDG-PET](https://doi.org/10.7937/tcia.2019.30ilqfcl), CC BY 3.0 |
+
+Of 873 scanned patients, 780 were analyzed. Most of the others had their arms down. [Who was left out, and why](docs/METHODS.md#7-who-was-analyzed-the-patient-flow)
+
+</details>
+
+<details>
+<summary><b>Words used here</b></summary>
+<br>
+
+| Word | Meaning |
+|---|---|
+| **HU** (Hounsfield unit) | brightness on CT: air is -1000, water 0, muscle about 30 to 60 |
+| **Contrast** | a dye given into a vein before some scans |
+| **Kernel, or filter** | how the image is built: soft is smooth, sharp is crisp but noisier |
+| **C-index** | how often the patient who dies first had the higher predicted risk: 0.5 is guessing |
+| **Hazard ratio** | how the risk of death changes as the score goes up by one: 1 means no change |
+| **Blind** | nobody had looked at the outcomes before the model was fixed |
+
+[More terms](docs/METHODS.md#13-glossary)
+
+</details>
+
+## Author, citation and licenses
+
+**Hasan Shaikh**, Department of Computer Science and Engineering, Aligarh Muslim University, India. Questions are welcome as a [GitHub issue](https://github.com/hash123shaikh/ct-bodycomp-nsclc/issues).
+
+The manuscript is in preparation. Until then, please cite this repository with GitHub's **Cite this repository** button ([CITATION.cff](CITATION.cff)), together with the three collections above and [TotalSegmentator](https://doi.org/10.1148/ryai.230024) (Wasserthal et al., 2023).
+
+Code: [MIT](LICENSE). Data, model, results and figures: [CC BY-NC 4.0](LICENSE-DATA), because part of them comes from Lung1.

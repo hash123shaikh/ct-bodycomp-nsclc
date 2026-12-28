@@ -84,7 +84,7 @@ were used.
 
 The cohorts differ in country, treatment, disease stage and scanners. That makes them a **hard** test: a model
 that works across all three is likely to work elsewhere. It also means a failure cannot be blamed on one cause
-alone (see [Results §6](RESULTS.md#6-why-the-scans-themselves-differed)).
+alone (see [Results §6](RESULTS.md#6-how-the-scans-themselves-differed)).
 
 A fourth TCIA collection (Lung3) was downloaded and segmented early on but has no usable survival data, so it is
 not part of any analysis.
@@ -295,8 +295,8 @@ On **2026-12-23**, before the ACRIN 6668 outcomes were analyzed:
 - the checksums of the model and scripts were recorded ([`model/SHA256SUMS`](../model/SHA256SUMS)), and the
   date is in the [protocol log](protocol_log.md).
 
-The ACRIN 6668 test was then run **once** with outcomes, after a dry run on 9 patients without any outcome data
-([`validation_acrin_dryrun.md`](../results/validation_acrin_dryrun.md)).
+The ACRIN 6668 test was then run **once** with outcomes, after two dry runs without any outcome data: one on
+the first 9 patients (in the log) and one on all segmented patients ([`validation_acrin_dryrun.md`](../results/validation_acrin_dryrun.md)).
 
 > **What this does and does not prove.** The checksums prove the files are unchanged since they were recorded.
 > They cannot prove *when* they were recorded; for that the study relies on the dated log. Radiogenomics outcomes
@@ -372,7 +372,10 @@ All are dated in the [protocol log](protocol_log.md). The important ones:
 | — | missing clinical covariates: single imputation + indicator instead of the multiple imputation in the first draft | — |
 
 The Lung1 LR p-value under each successive choice was 0.0071 → 0.015 → 0.0046 (section H of
-[`posthoc_round1.md`](../results/posthoc_round1.md)), so the development result did not depend on these choices.
+[`posthoc_round1.md`](../results/posthoc_round1.md)), so the main development result was below 0.05 at every step.
+Some of the sensitivity analyses did depend on the arms-down rule. Before it, they gave p = 0.045 (no outliers), 0.078
+(complete cases) and 0.13 (unenhanced scans); after it, 0.019, 0.028 and 0.039 (see the [protocol log](protocol_log.md)).
+The rule was added after the Lung1 results had been seen.
 
 ---
 
