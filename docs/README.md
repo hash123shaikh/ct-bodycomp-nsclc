@@ -10,7 +10,7 @@ The study's answer is negative: the fixed model did not transfer to new hospital
 | [RESULTS.md](RESULTS.md) | what every figure and table shows, and how to read it | you want to understand the finding |
 | [protocol_log.md](protocol_log.md) | the first plan, and each later decision, problem and rerun, with its date | you want to know what was decided before the results |
 
-The pictures on the front page are in [`images/`](images/), drawn from the study's own files by [`draw_figures.py`](images/draw_figures.py).
+The pictures on the front page are in [`images/`](images/), drawn from the study's own files by [`draw_figures.py`](images/draw_figures.py). The two CT pictures in the pipeline are a real scan, LUNG1-001, prepared by [`scan_slice.py`](images/scan_slice.py).
 
 ## Dates that matter
 

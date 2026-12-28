@@ -8,6 +8,7 @@ chosen by a rule, not by hand: see typical().
 
 Run:  python docs/images/draw_figures.py     (needs pandas)
 """
+import base64
 import math
 import re
 import sys
@@ -255,18 +256,8 @@ def transfer_test(theme):
     return a.svg()
 
 
-def body(a, cx, cy, outlined):
-    """A schematic chest cross-section: plain grey, or with the outlined tissues in the overlay colours."""
-    fat, mus, lung, bone = (FAT, MUSCLE, LUNG, BONE) if outlined else ("#8b949e", "#a9b1ba", "#22272e", "#e8ebee")
-    a.box(cx - 88, cy - 58, 176, 116, "#10151c", a.t["line"], 8)
-    for rx, ry, col in ((78, 48, fat), (68, 39, mus), (56, 31, "#5c656f")):
-        a.add(f'<ellipse cx="{cx}" cy="{cy}" rx="{rx}" ry="{ry}" fill="{col}"/>')
-    for s in (-1, 1):
-        a.path(f"M{cx + s * 12} {cy - 20} C{cx + s * 30} {cy - 34} {cx + s * 52} {cy - 16} {cx + s * 50} {cy + 6} "
-               f"C{cx + s * 48} {cy + 25} {cx + s * 24} {cy + 27} {cx + s * 14} {cy + 12} Z",
-               "#22272e", lung, 3 if outlined else 0)
-    a.dot(cx, cy + 22, 9, bone, "#10151c", 1.5)
-    a.path(f"M{cx} {cy + 31} V{cy + 40} M{cx - 12} {cy + 34} H{cx + 12}", stroke=bone, width=4)
+# Header colours of the first workflow diagram, .github/workflow-light.svg
+HEADS = ("#57606a", "#3B5B92", "#2E8B57", "#B7791F", "#24292f", "#8a3b12")
 
 
 def pipeline(theme):
@@ -281,35 +272,37 @@ def pipeline(theme):
              ("One score", "learned from Lung1 only", f"({dev['n']} patients)"),
              ("Model fixed", f"on {fixed.day} {fixed:%B %Y};", "no changes after that"),
              ("Two new cohorts", "same score, unchanged:", "success rule not met")]
-    a = Art(theme, 880, 696, title, " ".join(f"{i}. {h}: {b} {c}." for i, (h, b, c) in enumerate(steps, 1)))
+    a = Art(theme, 880, 696, title, "Real CT of patient LUNG1-001. " + " ".join(f"{i}. {h}: {b} {c}." for i, (h, b, c) in enumerate(steps, 1)))
     t = a.t
     a.text(30, 50, title, 31, weight=700)
     W, H = 256, 276
     for i, (head, l1, l2) in enumerate(steps):
         x, y = 20 + (i % 3) * 292, 76 + (i // 3) * 300
-        cx, cy = x + W / 2, y + 90
+        cx, cy = x + W / 2, y + 122
         a.box(x, y, W, H, t["card"], t["line"], 12)
-        a.dot(x + 25, y + 26, 16, t["ink"])
-        a.text(x + 25, y + 33, str(i + 1), 20, t["bg"], 700, "middle")
-        a.text(cx, y + 194, head, 23, weight=700, anchor="middle")
-        a.text(cx, y + 224, l1, 19, t["soft"], anchor="middle")
-        a.text(cx, y + 249, l2, 19, t["bad"] if i == 5 else t["soft"], 700 if i == 5 else 400, "middle")
+        a.path(f"M{x} {y + 44} V{y + 12} a12 12 0 0 1 12 -12 H{x + W - 12} a12 12 0 0 1 12 12 V{y + 44} Z", HEADS[i])
+        a.dot(x + 25, y + 22, 14, "#ffffff")
+        a.text(x + 25, y + 28.5, str(i + 1), 18, HEADS[i], 700, "middle")
+        a.text(x + 48, y + 29, head, 20, "#ffffff", 700)
+        a.text(cx, y + 232, l1, 19, t["soft"], anchor="middle")
+        a.text(cx, y + 257, l2, 19, t["bad"] if i == 5 else t["soft"], 700 if i == 5 else 400, "middle")
         if i % 3 < 2:
             ax, ay = x + W + 7, y + H / 2
             a.line(ax, ay, ax + 18, ay, t["soft"], 3.5)
             a.path(f"M{ax + 11} {ay - 8} L{ax + 20} {ay} L{ax + 11} {ay + 8}", stroke=t["soft"], width=3.5)
         if i < 2:
-            body(a, cx, cy + 6, i == 1)
+            jpg = base64.b64encode((OUT / ("scan-outlined.jpg" if i else "scan-plain.jpg")).read_bytes()).decode()
+            a.add(f'<image x="{x + 1}" y="{y + 44}" width="{W - 2}" height="{(W - 2) * .6:.1f}" href="data:image/jpeg;base64,{jpg}"/>')
         elif i == 2:
-            for k, (col, name) in enumerate([(MUSCLE, "muscle area"), (MUSCLE, "muscle density"), (FAT, "fat area"),
-                                             (BONE, "bone density"), (LUNG, "emphysema")]):
-                yy = y + 36 + k * 28
+            for k, (col, name) in enumerate([(MUSCLE, "muscle area"), (MUSCLE, "muscle brightness"), (FAT, "fat area"),
+                                             (BONE, "bone brightness"), (LUNG, "emphysema")]):
+                yy = y + 72 + k * 28
                 if k == 1:  # same tissue, second property: striped
-                    a.box(x + 63, yy - 9, 18, 18, "none", col, 4)
-                    a.path(f"M{x + 66} {yy + 5} L{x + 77} {yy - 6} M{x + 71} {yy + 7} L{x + 79} {yy - 1}", stroke=col, width=2)
+                    a.box(x + 43, yy - 9, 18, 18, "none", col, 4)
+                    a.path(f"M{x + 46} {yy + 5} L{x + 57} {yy - 6} M{x + 51} {yy + 7} L{x + 59} {yy - 1}", stroke=col, width=2)
                 else:
-                    a.box(x + 62, yy - 10, 20, 20, col, t["soft"], 4)
-                a.text(x + 92, yy + 6, name, 19)
+                    a.box(x + 42, yy - 10, 20, 20, col, t["soft"], 4)
+                a.text(x + 72, yy + 6, name, 19)
         elif i == 3:
             for k, col in enumerate([MUSCLE, MUSCLE, FAT, BONE, LUNG]):
                 yy = cy - 48 + k * 26
@@ -324,12 +317,12 @@ def pipeline(theme):
             a.line(cx, cy + 22, cx, cy + 40, t["on"], 6)
         else:
             for k, (c, e) in enumerate(ext.items()):
-                yy = y + 52 + k * 56
+                yy = y + 68 + k * 58
                 a.box(x + 24, yy, W - 48, 48, t["bg"], t[c], 8)
                 a.text(x + 36, yy + 21, NAMES[c], 19, t[c], 700)
                 a.text(x + 36, yy + 41, f"n = {e['n']}, {'blind' if c == 'acrin' else 'not blind'}", 17)
                 a.cross(x + W - 46, yy + 24, 8)
-    a.text(30, 678, "Drawings, not patient scans. Not blind: outcomes had been looked at before the model was fixed.", 17, t["soft"])
+    a.text(30, 678, "Real scan: LUNG1-001. Not blind: outcomes had been looked at before the model was fixed.", 17, t["soft"])
     return a.svg()
 
 
