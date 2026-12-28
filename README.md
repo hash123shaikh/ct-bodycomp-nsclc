@@ -93,7 +93,7 @@ Of 873 scanned patients, 780 were analyzed. Most of the others had their arms be
 ![The measurements on real CT: lung outline and T4 level, tissues with the arms up, and an excluded scan with the arms down](figures/fig2_measurements.png)
 
 > [!NOTE]
-> **How to read it.** **(a)** The chest from the front, with the lung outline in blue. **(b)** The T4 slice with the arms up: muscle red, fat yellow, the core of the vertebra green. **(c)** A patient with the arms down. The arm bones, in pink, give it away, and the scan is excluded. In this figure the patient's left is on the left side; the other scans on this page follow the usual radiology view, with the patient's right on the left.
+> **How to read it.** **(a)** The chest from the front, with the lung outline in blue. **(b)** The T4 slice with the arms up: muscle red, fat yellow, the core of the vertebra green. **(c)** A patient with the arms down. The arm bones, in pink, give it away, and the scan is excluded. As in radiology, the patient's right is on the left side of every scan on this page.
 
 > [!TIP]
 > **Why T4?** Most research measures muscle in the lower back, at the vertebra L3. A chest CT usually stops before it: L3 was fully visible in only 3% of the Lung1 scans. T4 is in almost every chest CT.

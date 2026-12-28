@@ -754,6 +754,11 @@ def load_ct(pid, ds='lung1', segs=('total', 'tissue')):
     return out, tuple(float(z) for z in ct.header.get_zooms())
 
 
+def radiology_view(vols):
+    """Patient's right on the left of the picture. Only the display changes (added 2026-12-28); no measurement uses this."""
+    return [v[::-1] for v in vols]
+
+
 LUNGS = [10, 11, 12, 13, 14]
 
 
@@ -828,6 +833,7 @@ def fig2():
     axd = fig.add_axes([0.5, 0, 0.5, 0.5])
     ratio = PH / PW
     (c, t, ti, vb), sp = load_ct('LUNG1-001', segs=('total', 'tissue', 'vbody'))
+    c, t, ti, vb = radiology_view((c, t, ti, vb))
     z = t4_mid(t)
     y = int(np.argmax(np.isin(t, LUNGS).sum(axis=(0, 2))))
     cor = c[:, y, :].T
@@ -845,15 +851,15 @@ def fig2():
     scalebar(axa)
     # sagittal inset through the T4 centroid: thoracic vertebrae, T4 highlighted
     xs4 = int(np.round(np.where(t == 40)[0].mean()))
-    sag = c[xs4, :, :].T
-    tsg = t[xs4, :, :].T
+    sag = c[xs4, ::-1, :].T        # front of the body on the left
+    tsg = t[xs4, ::-1, :].T
     ys4 = np.where(tsg == 40)
     ins = axa.inset_axes([0.02, 0.02, 0.17, 0.36])
     cy_ = ys4[1].mean() * sp[1]
     zc_ = ys4[0].mean() * sp[2]
     hh = 150.0
     ri = 0.36 * PH / (0.17 * PW)
-    show(ins, sag, sp[1], sp[2], (-200, 600), cy_ + 15, zc_, hh / ri, ri)
+    show(ins, sag, sp[1], sp[2], (-200, 600), cy_ - 15, zc_, hh / ri, ri)
     thor = np.isin(tsg, [44 - i for i in range(1, 13)]) & (tsg != 40)
     overlay(ins, [(thor, 'white', 0.25), (tsg == 40, fs.BONE, 0.85)], sp[1], sp[2], sag.shape)
     ins.axhline(zl, color=fs.T4LINE, lw=0.8, ls=(0, (3, 2)))
@@ -880,6 +886,7 @@ def fig2():
     scalebar(axb)
     # c  arms down
     (c3, t3, ti3), sp3 = load_ct('LUNG1-003')
+    c3, t3, ti3 = radiology_view((c3, t3, ti3))
     z3 = t4_mid(t3)
     sl3 = c3[:, :, z3].T
     tt3 = ti3[:, :, z3].T

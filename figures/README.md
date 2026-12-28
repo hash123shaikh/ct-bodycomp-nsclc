@@ -18,7 +18,7 @@ Each figure is explained in [docs/RESULTS.md](../docs/RESULTS.md); Figures 1, 2 
 
 **Missing numbers.** The script also draws S1 (ACRIN scans affected by the last selection rule) and S4 (coronary calcium). They are not in this folder. The calcium numbers are in the [reports](../results/README.md).
 
-**How they were made.** [`make_figures_tex.py`](../scripts/4_figures/make_figures_tex.py) reads its numbers from the reports and measurements. It needs the CT scans and clinical data from TCIA, so it does not run from this repository alone; see [scripts](../scripts/README.md). The script also writes PDF and TIFF; only the PNG files are kept here.
+**How they were made.** [`make_figures_tex.py`](../scripts/4_figures/make_figures_tex.py) reads its numbers from the reports and measurements. It needs the CT scans and clinical data from TCIA, so it does not run from this repository alone; see [scripts](../scripts/README.md). The script also writes PDF and TIFF; only the PNG files are kept here. On 2026-12-28, the CT pictures of Figure 2 were flipped to the usual radiology view (patient's right on the left). No measurement changed.
 
 License: [CC BY-NC 4.0](../LICENSE-DATA).
 
