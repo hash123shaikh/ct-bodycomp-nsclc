@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Draw the two figures of the front page as SVG, each in a light and a dark version: the study workflow, and the two
-patients of the opening. The CT pictures are real scans prepared by scan_slice.py. Every number is read from data/,
+"""Draw the figures of the front page as SVG, each in a light and a dark version: the opening picture, the study workflow,
+and the two patients of the opening. The medical drawings are free ones, credited in drawings/README.md. The CT pictures are real scans prepared by scan_slice.py. Every number is read from data/,
 results/ and model/, and the two patients are chosen by a rule, not by hand: see typical().
 
 Run:  python docs/images/draw_figures.py     (needs pandas)
@@ -106,6 +106,22 @@ class Art:
     def photo(self, x, y, w, h, name):
         jpg = base64.b64encode((OUT / name).read_bytes()).decode()
         self.add(f'<image x="{x}" y="{y}" width="{w}" height="{h}" href="data:image/jpeg;base64,{jpg}"/>')
+
+    def drawing(self, x, y, w, h, name, color=None):
+        """A drawing from drawings/, fitted into the box; `color` repaints the patient silhouette."""
+        png = OUT / "drawings" / f"{name}.png"
+        s = "" if png.exists() else (OUT / "drawings" / f"{name}.svg").read_text(encoding="utf-8")
+        if color:
+            s = re.sub(r"stop-color(=\"|:)#?[0-9a-fA-F]+", lambda m: f"stop-color{m[1]}{color}", s)
+        data = base64.b64encode(png.read_bytes() if png.exists() else s.encode()).decode()
+        kind = "png" if png.exists() else "svg+xml"
+        self.add(f'<image x="{x}" y="{y}" width="{w}" height="{h}" href="data:image/{kind};base64,{data}"/>')
+
+    def arrow(self, x1, y1, x2, y2):
+        self.line(x1, y1, x2, y2, self.t["soft"])
+        a = math.atan2(y2 - y1, x2 - x1)
+        pts = " ".join(f"{x2 + 9 * math.cos(a + d):.1f},{y2 + 9 * math.sin(a + d):.1f}" for d in (0, 2.2, -2.2))
+        self.add(f'<polygon points="{pts}" fill="{self.t["soft"]}"/>')
 
     def panel(self, y, letter, title):
         self.text(12, y, letter, 25, weight=700)
@@ -213,6 +229,87 @@ def workflow(theme):
     return a.svg()
 
 
+def opening(theme):
+    dev = development()
+    ext = {c: external(c) for c in ("radiogenomics", "acrin")}
+    assert all(e["verdict"] == "NOT MET" for e in ext.values())
+    a = Art(theme, 880, 690, "From one staging CT to the question of this study",
+            "1, a patient with lung cancer has a chest CT. 2, the scan also shows muscle, fat, bone and lungs. 3, software "
+            "takes five measurements. 4, one score is built in Lung1. 5, the fixed score meets new patients. 6, it did not "
+            "pass in either cohort.")
+    t = a.t
+    X, Y = (12, 312, 612), (0, 350)
+    heads = (("1", "A patient has lung cancer", "and has a staging chest CT"),
+             ("2", "The scan shows more", "than the tumor: a real CT slice"),
+             ("3", "Software measures it", "five numbers from the same scan"),
+             ("4", "One score is built", f"in Lung1: {dev['n']} patients, {dev['deaths']} deaths"),
+             ("5", "New patients, same score", "nothing in the score is changed"),
+             ("6", "Does it still work?", "hazard ratio, 95% interval"))
+    for i, (n, head, sub) in enumerate(heads):
+        x, y = X[i % 3], Y[i // 3]
+        a.text(x, y + 30, n, 22, t["lung1"], 700)
+        a.text(x + 22, y + 30, head, 18, weight=700)
+        a.text(x + 22, y + 53, sub, 15, t["soft"])
+    for y in (180, 530):
+        a.arrow(274, y, 290, y)
+        a.arrow(580, y, 596, y)
+    a.line(12, 341, 868, 341, t["line"])
+
+    a.drawing(30, 82, 225, 194, "lung-cancer")
+    a.text(142, 304, "one lung with cancer, one healthy", 15, t["soft"], anchor="middle")
+
+    a.photo(312, 92, 258, 160, "workflow-axial.jpg")
+    for i, (name, color) in enumerate((("muscle", MUSCLE), ("fat", FAT), ("spine", BONE), ("lungs", LUNG))):
+        x = 314 + (0, 74, 124, 190)[i]
+        a.box(x, 271, 12, 12, color)
+        a.text(x + 17, 282, name, 15)
+    a.text(441, 308, "patient LUNG1-001", 14, t["soft"], anchor="middle")
+
+    for x, y, name, what, how, w, h in ((676, 78, "muscle", "Muscle", "area, brightness", 116, 72), (806, 74, "fat", "Fat", "area", 80, 80),
+                                        (676, 200, "ribcage", "Spine", "brightness", 80, 80), (806, 200, "emphysema", "Lungs", "emphysema", 80, 80)):
+        a.drawing(x - w / 2, y, w, h, name)
+        base = 172 if y < 150 else 298
+        a.text(x, base, what, 16, weight=700, anchor="middle")
+        a.text(x, base + 18, how, 14, t["soft"], anchor="middle")
+
+    lo, hi, x0, x1 = .5, .7, 40, 255
+    px = lambda v: x0 + (v - lo) / (hi - lo) * (x1 - x0)
+    for y, name, v, color in ((455, "clinical facts only", dev["c0"], t["soft"]),
+                              (520, "with the five measurements added", dev["c1"], t["lung1"])):
+        a.text(x0 + 8, y - 16, name, 14.5)
+        a.line(x0, y, px(float(v)), y, color, 3)
+        a.dot(px(float(v)), y, 8, color)
+        a.text(px(float(v)) + 15, y + 6, v, 17, weight=700)
+    a.line(x0, 425, x0, 552, t["soft"])
+    a.line(x0, 552, x1, 552, t["soft"])
+    for v in (.5, .6, .7):
+        a.line(px(v), 552, px(v), 558, t["soft"])
+        a.text(px(v), 575, f"{v:g}", 14, t["soft"], anchor="middle")
+    a.text(148, 600, "C-index: 0.5 is a coin toss, 1 is perfect", 14, t["soft"], anchor="middle")
+    a.text(148, 640, "A small gain. Then the score", 16, weight=700, anchor="middle")
+    a.text(148, 661, "was fixed.", 16, weight=700, anchor="middle")
+
+    for x, c, name, how in ((378, "radiogenomics", "Radiogenomics", "treated with surgery"), (508, "acrin", "ACRIN 6668", "chemoradiotherapy")):
+        a.drawing(x - 40, 424, 80, 172, "patient", t[c])
+        a.text(x, 620, name, 16, t[c], 700, "middle")
+        a.text(x, 640, f"{ext[c]['n']} patients", 14.5, anchor="middle")
+        a.text(x, 659, how, 14, t["soft"], anchor="middle")
+
+    x = log_scale(.25, 8, 625, 855)
+    a.box(x(1), 424, x(8) - x(1), 140, t["zone"])
+    a.text((x(1) + x(8)) / 2, 442, "to pass: fully here", 14, t["soft"], anchor="middle")
+    a.line(x(1), 424, x(1), 564, t["soft"], 1.5, "5 4")
+    for y, c in ((484, "radiogenomics"), (540, "acrin")):
+        e = ext[c]
+        a.line(x(float(e["lo"])), y, x(float(e["hi"])), y, t[c], 4)
+        a.dot(x(float(e["hr"])), y, 8, t[c])
+        a.text(x(float(e["hr"])), y - 14, e["hr"], 16, weight=700, anchor="middle")
+    a.axis(564, x, [.25, .5, 1, 2, 4, 8], "")
+    a.text(740, 612, "right of 1: higher score, higher risk", 14, t["soft"], anchor="middle")
+    a.text(740, 650, "It passed in neither.", 18, t["bad"], 700, "middle")
+    return a.svg()
+
+
 def two_patients(theme):
     a = Art(theme, 880, 356, "Two typical patients, with and without contrast dye", "")
     t, said, w, h = a.t, [], 432, 267
@@ -233,7 +330,7 @@ def two_patients(theme):
 
 
 if __name__ == "__main__":
-    for name, draw in (("workflow", workflow), ("two-patients", two_patients)):
+    for name, draw in (("opening", opening), ("workflow", workflow), ("two-patients", two_patients)):
         for theme in THEMES:
             (OUT / f"{name}-{theme}.svg").write_text(draw(theme), encoding="utf-8")
             print(OUT / f"{name}-{theme}.svg")

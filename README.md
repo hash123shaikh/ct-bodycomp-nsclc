@@ -47,6 +47,14 @@ Almost all published models, however, were developed and judged **on the same pa
 A hospital that adopts such a model will apply it to its own patients, scanned with its own equipment and
 protocols. This project tests exactly that situation.
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/opening-dark.svg">
+  <img src="docs/images/opening-light.svg" width="100%" alt="Six steps. 1, a patient has lung cancer and has a staging chest CT. 2, the scan shows more than the tumor: a real CT slice with muscle, fat, spine and lungs marked. 3, software takes five measurements. 4, one score is built in Lung1, 406 patients: C-index 0.584 with clinical facts only, 0.597 with the measurements; then the score was fixed. 5, the same score meets new patients: Radiogenomics, 202, and ACRIN 6668, 172. 6, hazard ratios 2.45 and 0.69; it passed in neither.">
+</picture>
+
+<sub>Drawings: [Servier Medical Art](https://smart.servier.com) (CC BY 3.0), DBCLS (CC BY 4.0) and Marcel Tisch (CC0), via
+[Bioicons](https://bioicons.com). [Details and changes](docs/images/drawings/README.md). CT slice: patient LUNG1-001, TCIA.</sub>
+
 > [!IMPORTANT]
 > **Research question.** Does a survival model built from automated CT body-composition measurements in one
 > cohort keep its value, **unchanged**, in patients and scans from other centers?
