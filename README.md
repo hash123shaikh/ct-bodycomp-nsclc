@@ -15,50 +15,57 @@
 
 # Can a CT survival score move to another hospital?
 
-**We built one, locked it, and tested it on two new groups of patients. It did not pass.**
+[Results](docs/RESULTS.md) · [Methods](docs/METHODS.md) · [Dated decision log](docs/protocol_log.md) · [Use the tool](#try-it-yourself) · [Cite](#author-citation-and-licenses)
 
-[Results](docs/RESULTS.md) · [Methods](docs/METHODS.md) · [Dated decision log](docs/protocol_log.md) · [Use the tool](#measure-your-own-scans) · [Cite](#author-citation-and-licenses)
+Every patient with lung cancer has a chest CT. The radiologist looks at the tumor. But the same scan has also recorded the person around it: how much muscle they have, how much fat lies inside that muscle, how dense their bones are, how damaged their lungs.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset=".github/findings-dark.svg">
-  <img src=".github/findings-light.svg" width="100%" alt="Development in Lung1: C-index 0.584 to 0.597, p = 0.0046, 406 patients. External test not met: Radiogenomics HR 2.45, 0.83 to 7.25; ACRIN 6668, blind, HR 0.69, 0.34 to 1.40. Scan protocol: median emphysema 12.2% on sharp and 0.14% on soft kernels in Radiogenomics, same software.">
-</picture>
+These things matter. Low muscle, fatty muscle, emphysema and weak bones have all been linked with shorter survival in lung cancer. Measuring them used to take an expert and a lot of time. Today, open software does it in minutes, on a scan the patient already has. So the idea is tempting: turn those measurements into a survival score, and put it in every radiology report.
 
-A chest CT taken for lung cancer shows more than the tumor. It also shows the patient: how much muscle they have, how much fat, how dense their bones are, how damaged their lungs. Software can now measure all of this in minutes, with no extra scan. It is tempting to turn those numbers into a survival score.
+We built such a score. Then we asked the question that decides whether it is worth anything to the next hospital.
 
-But look at two patients from the same cohort.
+> [!IMPORTANT]
+> **The question.** Does a survival score built from CT measurements in one group of patients keep its value, **unchanged**, in patients and scans from somewhere else?
+>
+> **The answer in this study: no.** It helped a little where it was built. In two other groups, it did not meet the rule for success that we had written down.
+
+The rest of this page is the story of how we found out, and what the scans themselves had to do with it.
+
+## Two patients, one puzzle
+
+Here are two people from the same group. Both scans are shown at the same level of the chest, with the same brightness settings.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/two-patients-dark.svg">
-  <img src="docs/images/two-patients-light.svg" width="100%" alt="Two typical patients from Lung1 with almost the same muscle area. LUNG1-208, scanned without contrast dye: 170 square cm and 33 HU. LUNG1-037, scanned with contrast dye: 167 square cm and 43 HU.">
+  <img src="docs/images/two-patients-light.svg" width="100%" alt="CT slices of two typical Lung1 patients. LUNG1-208, without contrast dye: muscle area 170 square cm, brightness 33 HU. LUNG1-037, with contrast dye, which makes the aorta white: muscle area 167 square cm, brightness 43 HU.">
 </picture>
 
-They have almost the same amount of muscle, but in the second scan it looks brighter. Our score reads brighter muscle as healthier muscle, so that difference alone lowers the second patient's predicted risk. Is it the patient, or the dye?
+They have almost the same amount of muscle. But the muscle of the second patient measures 10 units brighter, and to our score, brighter muscle means healthier muscle. That difference alone lowers the second patient's predicted risk of death.
 
-<sub>Each was picked by a fixed rule as the most typical patient of their scan group.</sub>
+Is this person really healthier? Or is it the contrast dye, which was given to make the blood vessels visible and also flows through the muscle?
 
-A score that cannot tell those apart may work in one hospital and fail in the next. So we tested exactly that.
+> [!NOTE]
+> From two different people, nobody can tell. We did not pick them to make a point: a fixed rule chose the most typical patient with dye and the most typical patient without it.
 
-## What the software measures
+Keep this puzzle in mind. It comes back later, with 780 patients.
 
-Five numbers from one routine scan, with no outline edited by hand.
+## How we set up the test
 
-![Real CT images: lung outline, muscle, fat and bone at the T4 level, and a scan with the arms down that was excluded](figures/fig2_measurements.png)
+A score can always be made to look good on the patients it was built from. The honest test is on patients it has never been fitted to, with no chance to adjust it afterwards. So we divided the work in two, with a line in between.
 
-| Measurement | What it says about the patient | How it is measured | Lung1 median |
-|---|---|---|---:|
-| **Muscle area** | how much muscle there is | muscle between -29 and 150 HU on one slice | 164 cm² |
-| **Muscle brightness** (attenuation) | fat inside the muscle: darker means fattier | average HU of that muscle | 34 HU |
-| **Fat area** | energy reserve | fat under the skin and on the chest wall, same slice | 138 cm² |
-| **Bone brightness** (attenuation) | how dense the bones are | middle of each thoracic vertebra, averaged | 154 HU |
-| **Emphysema** | how much lung tissue is destroyed | share of the lung below -950 HU | 0.9% |
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/workflow-dark.svg">
+  <img src="docs/images/workflow-light.svg" width="100%" alt="The study in four steps. a: one pretreatment chest CT per patient; Lung1, 406 of 422 analyzed, to build the score; Radiogenomics, 202 of 211, to test it; ACRIN 6668, 172 of 251, to test it blind. b: software outlines fat, muscle, lungs and spine on real CT of patient LUNG1-001 and takes five measurements. c: hazard ratios of the five measurements in Lung1; together p = 0.0046, C-index 0.584 to 0.597. The model was fixed on 23 December 2026. d: the same score in new patients: Radiogenomics 2.45, 0.83 to 7.25, and ACRIN 6668 0.69, 0.34 to 1.40; not met in either.">
+</picture>
+
+> [!NOTE]
+> **How to read it.** **(a)** Each bar is one group of patients; the pale end shows those we had to leave out. **(b)** The dashed line marks the level of the fourth thoracic vertebra (T4), where muscle and fat are measured. **(c)** Each dot is one measurement. Left of the dashed line means that more of it went with longer survival. **(d)** The same score in new patients. This time the hoped-for side is the right: a higher score should mean a higher risk.
 
 > [!TIP]
-> **Why the chest and not the belly?** Muscle and fat are measured at the fourth thoracic vertebra (T4). Most research uses the lower back (L3), but a chest CT usually stops before it: L3 was fully visible in only 3% of the scans we built the score on.
+> **Why it is done this way.** The thick line is the heart of the study. Above it, we were allowed to learn. Below it, we were only allowed to look. A score that can still be adjusted after seeing the test is not being tested.
 
-## Three groups of patients, scanned in three ways
+### The patients
 
-All data are public and de-identified, from The Cancer Imaging Archive.
+Everything is public and de-identified, from The Cancer Imaging Archive. The three groups come from different places, had different treatments and, above all, were scanned in different ways.
 
 | | Lung1 | Radiogenomics | ACRIN 6668 |
 |---|---|---|---|
@@ -71,47 +78,63 @@ All data are public and de-identified, from The Cancer Imaging Archive.
 | **Contrast** | 22% | 56% | 29% |
 | **Source and license** | [NSCLC-Radiomics](https://doi.org/10.7937/K9/TCIA.2015.PF0M9REI), CC BY-NC 3.0 | [NSCLC Radiogenomics](https://doi.org/10.7937/K9/TCIA.2017.7hs46erv), CC BY 3.0 | [ACRIN-NSCLC-FDG-PET](https://doi.org/10.7937/tcia.2019.30ilqfcl), CC BY 3.0 |
 
-Of 873 scanned patients, 780 were analyzed. Most of the others had their arms down. [Who was left out, and why](docs/METHODS.md#7-who-was-analyzed-the-patient-flow)
+Of 873 scanned patients, 780 were analyzed. Most of the others had their arms beside the body, so arm muscle would have been counted as chest muscle. [Who was left out, and why](docs/METHODS.md#7-who-was-analyzed-the-patient-flow)
 
-## Build it once, lock it, then test
+### The five measurements
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/pipeline-dark.svg">
-  <img src="docs/images/pipeline-light.svg" width="100%" alt="Six steps, with real CT of patient LUNG1-001: one chest CT per patient; software outlines muscle, fat, bone and lungs; five measurements; one score learned from 406 Lung1 patients; the model fixed on 23 December 2026; the same score tested in Radiogenomics, 202 patients, not blind, and ACRIN 6668, 172 patients, blind. The success rule was not met in either.">
-</picture>
+| Measurement | What it says about the patient | How it is measured | Lung1 median |
+|---|---|---|---:|
+| **Muscle area** | how much muscle there is | muscle between -29 and 150 HU on one slice | 164 cm² |
+| **Muscle brightness** (attenuation) | fat inside the muscle: darker means fattier | average HU of that muscle | 34 HU |
+| **Fat area** | energy reserve | fat under the skin and on the chest wall, same slice | 138 cm² |
+| **Bone brightness** (attenuation) | how dense the bones are | middle of each thoracic vertebra, averaged | 154 HU |
+| **Emphysema** | how much lung tissue is destroyed | share of the lung below -950 HU | 0.9% |
 
-<details>
-<summary><b>The same steps in technical detail</b></summary>
-<br>
+![The measurements on real CT: lung outline and T4 level, tissues with the arms up, and an excluded scan with the arms down](figures/fig2_measurements.png)
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset=".github/workflow-dark.svg">
-  <img src=".github/workflow-light.svg" width="100%" alt="Technical workflow: data from TCIA, image preparation, segmentation with TotalSegmentator 2.18, five measurements, Cox model in Lung1, model fixed on 23 December 2026, external test with the model unchanged.">
-</picture>
+> [!NOTE]
+> **How to read it.** **(a)** The chest from the front, with the lung outline in blue. **(b)** The T4 slice with the arms up: muscle red, fat yellow, the core of the vertebra green. **(c)** A patient with the arms down. The arm bones, in pink, give it away, and the scan is excluded. In this figure the patient's left is on the left side; the other scans on this page follow the usual radiology view, with the patient's right on the left.
 
-Exact thresholds and rules: [Methods, step by step](docs/METHODS.md)
+> [!TIP]
+> **Why T4?** Most research measures muscle in the lower back, at the vertebra L3. A chest CT usually stops before it: L3 was fully visible in only 3% of the Lung1 scans. T4 is in almost every chest CT.
 
-</details>
+## Did it help where it was built?
 
-We learned the score from 406 patients in the Netherlands (Lung1). There, the five numbers added a little to what age, stage and tumor size already tell: the C-index, where 0.5 is guessing and 1 is perfect, rose from 0.584 to 0.597 (p = 0.0046).
+Yes, a little. In Lung1, we first predicted survival from what doctors already know, such as age, stage and tumor size. Then we added the five measurements.
 
-Then we locked the model file and wrote down what would count as success: **p below 0.05 and a hazard ratio above 1**, meaning that a higher score goes with a higher risk of death.
+They improved the prediction (p = 0.0046), but not by much. The C-index, which says how well patients are put in order of risk, went from 0.584 to 0.597. On that scale, 0.5 is guessing and 1 is perfect. No single measurement was convincing on its own.
+
+On 23 December 2026 we saved the score in one file, wrote down what would count as success, and stopped changing it. **To pass, it needed p < 0.05 and a hazard ratio above 1 in the new patients.**
+
+> [!WARNING]
+> **What you should know before trusting the next part.**
+> - **Only ACRIN 6668 is a blind test.** We had already looked at outcomes in Radiogenomics before the model was fixed.
+> - **Two decisions came after the first Lung1 results:** how contrast is handled, and leaving out arms-down scans. Both were made before any ACRIN outcome was analyzed. The main Lung1 result was below 0.05 at every step, but two of its extra checks passed only after the arm rule. [Every change, with dates](docs/METHODS.md#12-changes-to-the-plan-and-why)
+
+## Did it work anywhere else?
+
+![The external test: C-index with and without the score, hazard ratio of the fixed score, and gain with intervals](figures/fig4_validation.png)
+
+> [!NOTE]
+> **How to read it.** **(a)** The bar is the prediction without our score, the dot is with it. The further right the dot moves, the more the score helps. **(b)** The test itself. To pass, a line should lie clearly to the right of 1. **(c)** Left: the gain, where 0 means none. Right: how strong the score is, where 1 means as strong as in Lung1 and 0 means no effect.
+
+No. The dots barely move.
+
+| | Radiogenomics | ACRIN 6668 (blind) |
+|---|:---:|:---:|
+| Patients / deaths | 202 / 63 | 172 / 132 |
+| Hazard ratio of the score (95% interval) | 2.45 (0.83 to 7.25) | 0.69 (0.34 to 1.40) |
+| p | 0.10 | 0.31 |
+| C-index, without and with the score | 0.717, 0.718 | 0.606, 0.611 |
+| Rule for success | ![not met](https://img.shields.io/badge/-not%20met-CF222E) | ![not met](https://img.shields.io/badge/-not%20met-CF222E) |
 
 > [!IMPORTANT]
-> **Two things you should know about that lock.**
-> - **Only ACRIN 6668 is a blind test.** We had already looked at outcomes in Radiogenomics before the model was fixed.
-> - **Two choices came after the first Lung1 results:** how contrast is handled, and leaving out scans with the arms down. Both were made before any ACRIN outcome was analyzed. The main Lung1 result was below 0.05 at every step, but two of its extra checks only passed after the arm rule. [Every change, with dates](docs/METHODS.md#12-changes-to-the-plan-and-why)
+> **The main result.** The fixed score added no measurable information in either new group.
 
-## The answer was no, twice
+Could we simply have had too few patients? In Radiogenomics, yes. With 63 deaths, there was only about a 31% chance of detecting an effect 80% as strong as in Lung1. ACRIN 6668 had 63%, and there the estimate even fell below 1, although its interval still includes no effect.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/transfer-test-dark.svg">
-  <img src="docs/images/transfer-test-light.svg" width="100%" alt="The fixed score did not pass in either new cohort. Lung1, development: C-index 0.584 to 0.597. Radiogenomics: 0.717 to 0.718, hazard ratio 2.45, interval 0.83 to 7.25, p = 0.10, not met. ACRIN 6668, blind: 0.606 to 0.611, hazard ratio 0.69, interval 0.34 to 1.40, p = 0.31, not met.">
-</picture>
-
-In both new groups, adding the score changed almost nothing.
-
-Was the test too small to see an effect? For Radiogenomics, quite possibly. With 63 deaths, it had about a 31% chance of detecting an effect 80% as strong as in Lung1. ACRIN 6668 had 63%, and its estimate still fell below 1, although the interval includes no effect. That makes ACRIN the more informative test. (These chances were worked out afterwards.)
+> [!TIP]
+> **What it means.** Radiogenomics alone cannot settle the question. ACRIN 6668 says more: it was blind, it was larger in deaths, and it gave no sign that the score works. We calculated these chances after the test.
 
 <details>
 <summary><b>Each measurement on its own, in all three groups</b></summary>
@@ -131,35 +154,55 @@ Most of these intervals include 1, so read the directions with care. [More](docs
 
 </details>
 
-## The scans were different too
+## Back to the puzzle: patient or scan?
 
-The three groups were not scanned alike. Dye was used in 22%, 56% and 29% of scans. Radiogenomics used thin slices and, in about half of its scans, a "sharp" image filter that no Lung1 scan is recorded as using. And the measurements differed along with the scans.
+Now we can look at the question from the beginning with all 780 patients. We split every group by how the scan was made, and compared the raw measurements.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/scan-shift-dark.svg">
-  <img src="docs/images/scan-shift-light.svg" width="100%" alt="Muscle looked brighter on scans made with contrast. Median without and with contrast: Lung1 33 and 42 HU, Radiogenomics 44 and 52 HU, ACRIN 6668 37 and 41 HU. One dot is one patient, and the groups are different patients.">
-</picture>
+![The five measurements by group and type of scan](figures/fig3_markers.png)
 
-- **Muscle** was brighter with contrast in all three groups, by 4 to 9 HU. The normal spread between Lung1 patients is 6.9 HU.
-- **Emphysema** in Radiogenomics had a median of 12.2% on sharp scans and 0.14% on soft ones. In the other two groups the pattern did not repeat, so the filter is not the whole story.
-- **Bone** was the least stable. Denser bone went with longer survival in Lung1, but the estimates pointed the other way in both new groups.
+> [!NOTE]
+> **How to read it.** Each box is one group and one type of scan. Hollow means no contrast dye, filled means dye. Panel a is different: there, hollow is a soft image filter (kernel) and filled is a medium or sharp one. The number above each box is the median.
+
+Look at panel c first. With dye, muscle was brighter in **all three groups**: 33 against 42 HU, 44 against 52, 37 against 41. The normal spread between Lung1 patients is 6.9 HU, so in two of the groups the gap is larger than that.
+
+Then panel a. In Radiogenomics, the median emphysema was 0.14% on soft filters and 9.4% on medium or sharp ones (12.2% on sharp filters alone). It is tempting to blame the filter. But in the other two groups the pattern did not repeat, so the filter cannot be the whole story.
+
+And panel e. Bone was brighter in both new groups than in Lung1. It was also the measurement that behaved least consistently: denser bone went with longer survival in Lung1, but both new estimates pointed the other way.
+
+> [!TIP]
+> **What it means.** The score learned what "normal" looks like from Lung1, where most scans had no dye and none is recorded with a sharp filter. In the new groups it met measurements unlike those it was built on.
 
 > [!CAUTION]
-> These are different patients with different treatments, so this **does not prove that the scans caused the failure**. It shows that the fixed score met measurements unlike those it was built on.
+> **This does not prove that the scans caused the failure.** The groups also differ in treatment, disease stage and time period. To solve the puzzle for good, the same patients would have to be scanned in both ways.
 
-Is anything left inside each hospital? Looking within each group, the five measurements were linked to survival when Lung1 was included (p = 0.0027), but not in the two new groups alone (p = 0.087). By the rule we set for that analysis, there is no evidence of a signal outside Lung1.
+## Is there anything left?
 
-## What we would tell a hospital
+One hope remained. Perhaps the score fails only because its scale shifts between hospitals, while inside each hospital patients with more muscle still live longer. So we compared patients only with others from their own group.
 
-The study does not show that muscle or fat are unimportant. It shows that a score like this should not be trusted just because it worked somewhere else. Before using one:
+![Hazard ratio of each measurement within each group and pooled](figures/fig5_forest.png)
 
-1. **Record how each scan was made:** image filter, slice thickness, contrast and arm position.
-2. **Prefer the same kind of scan for everyone:** soft filter, arms up, whole body in the picture.
-3. **Test it on your own patients first**, and adjust it to them if needed.
+> [!NOTE]
+> **How to read it.** Dots are single groups, diamonds are groups taken together. Left of 1 means longer survival with more of the measurement.
 
-**What to hold against us:** the new groups are modest in size, and they differ in treatment and era as well as scanning. The automatic outlines were checked against manual ones for organs, but not for muscle or fat. Bone brightness was not calibrated. [All results and limits](docs/RESULTS.md)
+With Lung1 included, the five measurements were linked to survival (p = 0.0027). In the two new groups alone, they were not (p = 0.087). By the rule we had set for this analysis, that is **no evidence of a signal outside Lung1**.
 
-## Measure your own scans
+> [!WARNING]
+> We planned this analysis after seeing the test results. It can suggest what to study next. It cannot rescue the score.
+
+## What we learned
+
+Muscle, fat and bone may still matter; this study does not say otherwise. It says that a score which worked in one place should not be trusted in another until someone has checked. The way a scan is made is part of the measurement.
+
+> [!IMPORTANT]
+> **Before a hospital uses a score like this**
+> 1. Record how every scan was made: filter, slice thickness, contrast and arm position.
+> 2. Use the same kind of scan for everyone where possible: soft filter, arms up, whole body in the picture.
+> 3. Test the score on your own patients first, and adjust it if needed.
+
+> [!CAUTION]
+> **Limits of our study.** The new groups are modest in size. The automatic outlines were checked against manual ones for organs, but not for muscle or fat. Bone brightness was not calibrated. The groups differ in more than their scans. [All results and limits](docs/RESULTS.md)
+
+## Try it yourself
 
 You need Python 3.10 or later. This scores one patient from the study, with no scan and no GPU:
 
@@ -223,11 +266,10 @@ The main analysis has 780 of these 794 patients: 13 had no usable survival data 
 
 </details>
 
-The score did not pass its own test, so it should not guide anyone's care. It is here so that others can test it. [How to test it on your own patients](src/README.md#test-the-model-on-your-cohort)
+> [!WARNING]
+> The score did not pass its own test, so it should not guide anyone's care. It is here so that others can test it. [How to test it on your own patients](src/README.md#test-the-model-on-your-cohort)
 
-## Look inside
-
-Every folder has its own short guide.
+## What is in this repository
 
 | Folder | What you find there |
 |---|---|
@@ -240,10 +282,11 @@ Every folder has its own short guide.
 | [scripts](scripts/README.md) | the study's code, as it ran |
 | [tests](tests/README.md) | checks that the tool still gives the study's scores |
 
-**What you can check yourself:** the measurements and scores, from the files here. The survival analysis also needs clinical data, which are not included here. You can get them for free from The Cancer Imaging Archive.
+> [!NOTE]
+> **What you can check yourself.** The measurements and scores, from the files here. The survival analysis also needs clinical data, which are not included; they are free from The Cancer Imaging Archive.
 
 <details>
-<summary><b>Words used here</b></summary>
+<summary><b>Words used on this page</b></summary>
 <br>
 
 | Word | Meaning |

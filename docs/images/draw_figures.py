@@ -1,14 +1,12 @@
 #!/usr/bin/env python3
-"""Draw the README figures as plain SVG, each in a light and a dark version.
-
-Every result is read from the files in data/, results/ and model/. Nothing is simulated: in scan-shift each dot
-is one patient of the primary analysis sets. The per-patient reconstruction kernel is not in this repository, so
-scan-shift shows muscle attenuation by contrast, not emphysema by kernel. The two patients of two-patients are
-chosen by a rule, not by hand: see typical().
+"""Draw the two figures of the front page as SVG, each in a light and a dark version: the study workflow, and the two
+patients of the opening. The CT pictures are real scans prepared by scan_slice.py. Every number is read from data/,
+results/ and model/, and the two patients are chosen by a rule, not by hand: see typical().
 
 Run:  python docs/images/draw_figures.py     (needs pandas)
 """
 import base64
+import json
 import math
 import re
 import sys
@@ -20,17 +18,16 @@ import pandas as pd
 
 OUT = Path(__file__).resolve().parent
 ROOT = OUT.parents[1]
-FONT = "-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif"
+FONT = "Helvetica,Arial,sans-serif"
 
-# Cohort colours: scripts/4_figures/figstyle.py; the dark versions are those of .github/banner.png.
-# Tissue colours are the CT overlay colours of figstyle.py.
+# Cohort colors: scripts/4_figures/figstyle.py; the dark versions are those of .github/banner.png.
 THEMES = {
-    "light": dict(bg="#ffffff", card="#f6f8fa", line="#d0d7de", ink="#1f2328", soft="#57606a", bad="#b3261e",
+    "light": dict(bg="#ffffff", line="#c9ced4", ink="#1f2328", soft="#57606a", bad="#b3261e", zone="#e6f3ec",
                   lung1="#009090", radiogenomics="#C4661A", acrin="#5B5FC7", on="#ffffff"),
-    "dark": dict(bg="#0d1117", card="#161b22", line="#3d444d", ink="#e6edf3", soft="#a5adb7", bad="#ff8a80",
+    "dark": dict(bg="#0d1117", line="#3d444d", ink="#e6edf3", soft="#a5adb7", bad="#ff8a80", zone="#14291f",
                  lung1="#00B0B0", radiogenomics="#E28C46", acrin="#8C90F0", on="#0d1117"),
 }
-MUSCLE, FAT, BONE, LUNG = "#E04848", "#F2C230", "#7FD35B", "#56C8F0"
+MUSCLE, FAT, BONE, LUNG = "#E04848", "#D9A514", "#5FB53C", "#2FA9D6"
 NAMES = {"lung1": "Lung1", "radiogenomics": "Radiogenomics", "acrin": "ACRIN 6668"}
 
 
@@ -64,23 +61,6 @@ def development():
                 p=re.search(r"LR test M2 vs M1.*p=([\d.]+)", text).group(1))
 
 
-def muscle():
-    """Muscle attenuation per patient, primary analysis sets; checked against the published medians."""
-    key = ["dataset", "patient_id"]
-    sets = pd.read_csv(ROOT / "data/primary_analysis_sets.csv")
-    d = pd.read_csv(ROOT / "data/ct_measurements_all.csv").merge(sets[sets.primary_analysis_set], on=key,
-                                                                 validate="one_to_one")
-    published = {(r["Cohort"].lower(), r["Group"]): r for r in rows("results/posthoc_round1.md", "### R2.1")}
-    out = {}
-    for cohort in NAMES:
-        for contrast in (False, True):
-            v = d[(d.dataset == cohort) & (d.contrast == contrast)].t4_smm_hu
-            ref = published[cohort, "contrast " + ("yes" if contrast else "no")]
-            assert len(v) == int(ref["n"]) and abs(v.median() - float(ref["T4 muscle HU"])) < .051, (cohort, contrast)
-            out[cohort, contrast] = sorted(v)
-    return out
-
-
 def typical():
     """For Lung1 without and with contrast: the patient closest to the group medians of the five standardized
     measurements and the score."""
@@ -103,33 +83,40 @@ def typical():
 class Art:
     def __init__(self, theme, w, h, title, desc):
         self.t, self.w, self.h, self.title, self.desc, self.parts = THEMES[theme], w, h, title, desc, []
-        self.box(1, 1, w - 2, h - 2, self.t["bg"], self.t["line"], 14)
+        self.box(0, 0, w, h, self.t["bg"])
 
     def add(self, s):
         self.parts.append(s)
 
-    def text(self, x, y, s, size=20, fill=None, weight=400, anchor="start"):
+    def text(self, x, y, s, size=18, fill=None, weight=400, anchor="start"):
         self.add(f'<text x="{x:.1f}" y="{y:.1f}" font-size="{size}" font-weight="{weight}" text-anchor="{anchor}" '
                  f'fill="{fill or self.t["ink"]}">{escape(s)}</text>')
 
-    def box(self, x, y, w, h, fill, stroke="none", r=10):
-        self.add(f'<rect x="{x:.1f}" y="{y:.1f}" width="{w:.1f}" height="{h:.1f}" rx="{r}" fill="{fill}" stroke="{stroke}"/>')
+    def box(self, x, y, w, h, fill, opacity=1.0):
+        self.add(f'<rect x="{x:.1f}" y="{y:.1f}" width="{w:.1f}" height="{h:.1f}" fill="{fill}" fill-opacity="{opacity}"/>')
 
-    def line(self, x1, y1, x2, y2, stroke=None, width=2.0, dash=""):
+    def line(self, x1, y1, x2, y2, stroke=None, width=1.5, dash=""):
         d = f' stroke-dasharray="{dash}"' if dash else ""
         self.add(f'<line x1="{x1:.1f}" y1="{y1:.1f}" x2="{x2:.1f}" y2="{y2:.1f}" stroke="{stroke or self.t["ink"]}" '
-                 f'stroke-width="{width}" stroke-linecap="round"{d}/>')
+                 f'stroke-width="{width}"{d}/>')
 
-    def dot(self, x, y, r, fill, stroke="none", width=0.0):
-        self.add(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{r}" fill="{fill}" stroke="{stroke}" stroke-width="{width}"/>')
+    def dot(self, x, y, r, fill):
+        self.add(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{r}" fill="{fill}" stroke="{self.t["bg"]}" stroke-width="1.5"/>')
 
-    def path(self, d, fill="none", stroke="none", width=0.0):
-        self.add(f'<path d="{d}" fill="{fill}" stroke="{stroke}" stroke-width="{width}" '
-                 'stroke-linecap="round" stroke-linejoin="round"/>')
+    def photo(self, x, y, w, h, name):
+        jpg = base64.b64encode((OUT / name).read_bytes()).decode()
+        self.add(f'<image x="{x}" y="{y}" width="{w}" height="{h}" href="data:image/jpeg;base64,{jpg}"/>')
 
-    def cross(self, x, y, r=6):
-        self.line(x - r, y - r, x + r, y + r, self.t["bad"], 3.5)
-        self.line(x - r, y + r, x + r, y - r, self.t["bad"], 3.5)
+    def panel(self, y, letter, title):
+        self.text(12, y, letter, 25, weight=700)
+        self.text(44, y, title, 21, weight=700)
+
+    def axis(self, y, x, ticks, label):
+        self.line(x(ticks[0]), y, x(ticks[-1]), y, self.t["soft"])
+        for v in ticks:
+            self.line(x(v), y, x(v), y + 6, self.t["soft"])
+            self.text(x(v), y + 24, f"{v:g}", 16, self.t["soft"], anchor="middle")
+        self.text((x(ticks[0]) + x(ticks[-1])) / 2, y + 47, label, 16, self.t["soft"], anchor="middle")
 
     def svg(self):
         return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{self.w}" height="{self.h}" viewBox="0 0 {self.w} {self.h}" '
@@ -137,225 +124,116 @@ class Art:
                 f'<desc id="d">{escape(self.desc)}</desc>\n' + "\n".join(self.parts) + "\n</svg>\n")
 
 
-def swarm(ys, gap):
-    """Sideways offsets so that dots do not cover each other; the heights stay exact."""
-    placed = []
-    for y in ys:
-        near = [(px, py) for px, py in placed if abs(py - y) < gap]
-        tries = [0.0] + [s for px, py in near for e in [math.sqrt(gap ** 2 - (py - y) ** 2)] for s in (px - e, px + e)]
-        x = min((c for c in tries if all((c - px) ** 2 + (y - py) ** 2 >= gap ** 2 - 1e-6 for px, py in near)), key=abs)
-        placed.append((x, y))
-    return [p[0] for p in placed]
+def log_scale(low, high, x0, x1):
+    return lambda v: x0 + (x1 - x0) * math.log(v / low) / math.log(high / low)
 
 
-def scan_shift(theme):
-    data = muscle()
-    med = {k: pd.Series(v).median() for k, v in data.items()}
-    title = "Muscle looked brighter on scans made with contrast"
-    a = Art(theme, 880, 690, title, "Muscle attenuation at the T4 level, one dot per patient; the two groups in each cohort are "
-            "different patients. " + " ".join(
-                f"{NAMES[c]}: median {med[c, False]:.0f} HU without contrast (n = {len(data[c, False])}), "
-                f"{med[c, True]:.0f} HU with contrast (n = {len(data[c, True])})." for c in NAMES))
+def workflow(theme):
+    flow = json.loads((ROOT / "data/flow_counts.json").read_text())
+    path = next((ROOT / "model").glob("lung1_frozen_*.json"))
+    model, dev = json.loads(path.read_text(encoding="utf-8")), development()
+    fixed = date.fromisoformat(model["frozen_on"])
+    a = Art(theme, 880, 1150, "The study in four steps",
+            "a, three public cohorts. b, five measurements from one CT. c, one score learned in Lung1. Then the model is fixed. "
+            "d, the same score tested in two new cohorts; the success rule was not met in either.")
     t = a.t
-    a.text(30, 50, title, 31, weight=700)
-    a.text(30, 84, "Contrast is a dye given for some CT scans.", 20, t["soft"])
-    a.text(30, 111, "One dot is one patient. The two groups are different patients.", 20, t["ink"], 600)
-    top, bottom, lo, hi = 206, 516, 9, 64
 
-    def at(v):
-        return bottom - (v - lo) / (hi - lo) * (bottom - top)
-    for i, c in enumerate(NAMES):
-        x0 = 74 + i * 264
-        a.box(x0, 132, 254, 488, t["card"], t["line"])
-        a.text(x0 + 127, 163, NAMES[c], 23, t[c], 700, "middle")
-        a.text(x0 + 127, 188, ["model built here", "external test 1", "external test 2"][i], 18, t["soft"], anchor="middle")
-        for v in (20, 40, 60):
-            a.line(x0 + 6, at(v), x0 + 248, at(v), t["line"], 1)
-            if i == 0:
-                a.text(x0 - 10, at(v) + 6, str(v), 18, t["soft"], anchor="end")
-        for contrast in (False, True):
-            values, x = data[c, contrast], x0 + (190 if contrast else 66)
-            ys = [at(v) for v in values]
-            for dx, y in zip(swarm(ys, 4.3), ys):
-                if contrast:
-                    a.dot(x + dx, y, 2.2, t[c])
-                else:
-                    a.dot(x + dx, y, 1.7, t["card"], t[c], 1.0)
-            y = at(med[c, contrast])
-            a.line(x - 54, y, x + 54, y, t["ink"], 4)
-            a.text(x, 543, "contrast" if contrast else "no contrast", 18, t["ink"], 600, "middle")
-            a.text(x, 575, f"{med[c, contrast]:.0f} HU", 27, weight=700, anchor="middle")
-            a.text(x, 604, f"n = {len(values)}", 18, t["soft"], anchor="middle")
-    a.text(26, 208, "HU", 18, t["soft"])
-    a.text(30, 648, "Bar and large number: median muscle brightness (attenuation, in Hounsfield units).", 18, t["soft"])
-    a.text(30, 673, "The groups may also differ in other ways, so this is not proof of cause.", 18, t["soft"])
-    return a.svg()
+    a.panel(30, "a", "Collect one pretreatment chest CT per patient")
+    for i, (c, role) in enumerate((("lung1", "to build the score"), ("radiogenomics", "to test it"), ("acrin", "to test it blind"))):
+        y, total, n = 54 + i * 38, flow[c]["clinical"], flow[c].get("analysis_development", flow[c]["analysis"])
+        a.text(44, y + 21, NAMES[c], 19, t[c], 700)
+        a.box(210, y, total, 28, t[c], .25)
+        a.box(210, y, n, 28, t[c])
+        a.text(220, y + 20, f"{n} analyzed", 17, t["on"], 700)
+        a.text(210 + total + 10, y + 20, f"of {total}", 17, t["soft"])
+        a.text(868, y + 20, role, 18, anchor="end")
 
+    a.panel(214, "b", "Let software outline the tissues and take five measurements")
+    top, high = 234, 250
+    a.photo(44, top, 226, high, "workflow-coronal.jpg")
+    ax, wide = 312, 403
+    level = top + .287 * high                                   # printed by scan_slice.py
+    for y in (top, top + high):
+        a.line(270, level, ax, y, t["soft"], 1.2, "4 4")
+    a.photo(ax, top, wide, high, "workflow-axial.jpg")
+    for fx, fy, ly, color, name, what in ((.833, .29, 256, FAT, "Fat", "area"), (.917, .40, 318, MUSCLE, "Muscle", "area, brightness"),
+                                          (.77, .47, 380, LUNG, "Lungs", "emphysema"), (.50, .615, 442, BONE, "Spine", "brightness")):
+        x, y, edge, lx = ax + fx * wide, top + fy * high, ax + wide, 738
+        ey = y + (ly - 6 - y) * (edge - x) / (lx - 6 - x)
+        a.line(x, y, edge, ey, "#000000", 4)
+        a.line(x, y, edge, ey, "#ffffff", 1.8)
+        a.line(edge, ey, lx - 6, ly - 6, t["ink"], 1.8)
+        a.add(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="4.5" fill="#ffffff" stroke="#000000" stroke-width="1.5"/>')
+        a.box(lx, ly - 13, 13, 13, color)
+        a.text(lx + 20, ly, name, 18, weight=700)
+        a.text(lx + 20, ly + 21, what, 16, t["soft"])
+    a.text(44, top + high + 23, "Patient LUNG1-001", 16, t["soft"])
+    a.text(ax, top + high + 23, "The same patient at the dashed line, seen from below", 16, t["soft"])
 
-def transfer_test(theme):
-    dev, ext = development(), {c: external(c) for c in ("radiogenomics", "acrin")}
-    title = "The fixed score did not pass in either new cohort"
-    a = Art(theme, 880, 786, title,
-            f"Lung1, development cohort: optimism-corrected C-index {dev['c0']} for the clinical model and {dev['c1']} with the five "
-            "measurements. " + " ".join(f"{NAMES[c]}, external: C-index {e['c0']} and {e['c1']} with the score, not corrected; hazard ratio "
-                                         f"{e['hr']}, 95% CI {e['lo']} to {e['hi']}, p = {e['p']:.2f}, {e['verdict'].lower()}."
-                                         for c, e in ext.items()))
-    t = a.t
-    a.text(30, 50, title, 31, weight=700)
-    a.text(30, 84, "Built in one cohort, then applied unchanged to two others.", 20, t["soft"])
-    cx0, cx1, hx0, hx1 = 312, 552, 612, 836
-    a.text(cx0 - 6, 126, "How well patients are ranked", 19, weight=700)
-    a.text(cx0 - 6, 150, "C-index: 0.5 = chance, 1 = perfect", 16, t["soft"])
-    a.text(hx0 - 6, 126, "Hazard ratio of the score", 19, weight=700)
-    a.text(hx0 - 6, 150, "line = 95% interval", 16, t["soft"])
+    a.panel(560, "c", "Learn how the five relate to survival, in Lung1 only")
+    x = log_scale(.7, 1.15, 230, 560)
+    a.line(x(1), 584, x(1), 748, t["soft"], 1.5, "5 4")
+    names = {"t4_smm_cm2": ("Muscle area", MUSCLE), "t4_smm_hu": ("Muscle brightness", MUSCLE), "t4_sat_cm2": ("Fat area", FAT),
+             "bone_hu_thoracic_mean": ("Bone brightness", BONE), "emphysema_laa950_log": ("Emphysema", LUNG)}
+    for i, (k, (name, color)) in enumerate(names.items()):
+        m, y = model["host_markers"][k], 602 + i * 32
+        a.text(44, y + 6, name, 18)
+        a.line(x(m["hr_95ci"][0]), y, x(m["hr_95ci"][1]), y, color, 4)
+        a.dot(x(m["hr_per_sd"]), y, 7.5, color)
+    a.axis(752, x, [.7, .8, .9, 1, 1.1], "hazard ratio per standard deviation, 95% interval")
+    a.add(f'<path d="M584 594 h12 v144 h-12 M596 666 h14" fill="none" stroke="{t["ink"]}" stroke-width="1.8"/>')
+    a.text(622, 636, "One score", 20, t["lung1"], 700)
+    a.text(622, 662, f"Together: p = {dev['p']}", 18)
+    a.text(622, 687, f"C-index {dev['c0']} to {dev['c1']}", 18)
+    a.text(622, 712, "One by one: none is clear", 18)
 
-    def cat(v):
-        return cx0 + (float(v) - .5) / .25 * (cx1 - cx0)
+    y = 846
+    a.line(12, y, 868, y, t["ink"], 3)
+    label = f"Model fixed on {fixed.day} {fixed:%B %Y}"
+    a.box(262, y - 16, 356, 32, t["bg"])
+    a.text(440, y + 7, label, 20, weight=700, anchor="middle")
+    a.text(440, y + 36, "Nothing in the score was changed below this line", 17, t["soft"], anchor="middle")
 
-    def hat(v):
-        return hx0 + math.log(float(v) / .25) / math.log(32) * (hx1 - hx0)
-    for i, (c, r) in enumerate([("lung1", dev), *ext.items()]):
-        y = 166 + i * 156
-        a.box(20, y, 840, 144, t["card"], t["line"])
-        a.box(20, y, 9, 144, t[c], r=4)
-        a.text(44, y + 38, NAMES[c], 25, t[c], 700)
-        a.text(44, y + 67, "Development cohort" if c == "lung1" else ["", "Test 1, not blind", "Test 2, blind"][i], 19, weight=700)
-        a.text(44, y + 94, f"{r['n']} patients", 18, t["soft"])
-        a.text(44, y + 118, f"{r['deaths']} deaths", 18, t["soft"])
-        a.text(cx0 - 6, y + 38, f"{r['c0']} → {r['c1']}", 25, weight=700)
-        a.text(cx0 - 6, y + 64, "optimism-corrected" if c == "lung1" else "not corrected", 17, t["soft"], 600 if c == "lung1" else 400)
-        a.line(cx0, y + 100, cx1, y + 100, t["line"], 3)
-        a.line(cx0, y + 90, cx0, y + 110, t["soft"], 2)
-        a.dot(cat(r["c0"]), y + 100, 10, t["card"], t["ink"], 2.5)
-        a.dot(cat(r["c1"]), y + 100, 5.5, t[c])
-        if c == "lung1":
-            a.text(hx0 - 6, y + 38, "Not a test", 22, weight=700)
-            for k, s in enumerate(["The score was built on", "these patients. Adding the", f"measurements: p = {r['p']}"]):
-                a.text(hx0 - 6, y + 66 + 25 * k, s, 18, t["soft"])
-            continue
-        a.text(hx0 - 6, y + 38, r["hr"], 25, weight=700)
-        a.text(hx0 + 54, y + 38, f"({r['lo']} to {r['hi']})", 20)
-        a.cross(hx0 + 2, y + 62)
-        a.text(hx0 + 18, y + 69, r["verdict"].capitalize(), 20, t["bad"], 700)
-        a.text(hx1 + 12, y + 69, f"p = {r['p']:.2f}", 18, t["soft"], anchor="end")
-        a.line(hat(1), y + 84, hat(1), y + 134, t["ink"], 2, "2 5")
-        a.line(hat(r["lo"]), y + 108, hat(r["hi"]), y + 108, t[c], 5)
-        a.add(f'<rect x="{hat(r["hr"]) - 7:.1f}" y="{y + 101}" width="14" height="14" fill="{t[c]}" stroke="{t["card"]}" stroke-width="2"/>')
-    for v in (.5, .6, .7):
-        a.text(cat(v), 650, f"{v}", 17, t["soft"], anchor="middle")
-    for v in (.5, 1, 2, 4):
-        a.text(hat(v), 650, f"{v:g}", 17, t["ink"] if v == 1 else t["soft"], 700 if v == 1 else 400, "middle")
-    a.dot(40, 681, 9, t["bg"], t["ink"], 2.5)
-    a.text(57, 687, "clinical model alone", 18)
-    a.dot(252, 681, 6, t["ink"])
-    a.text(266, 687, "with the CT score added", 18)
-    for k, line in enumerate(["Blind: no outcome was looked at before the model was fixed. Radiogenomics had been looked at.",
-                              "To pass: p below 0.05 and a hazard ratio above 1. Each cohort has its own clinical model",
-                              "(Lung1 includes tumor volume), so compare within a row, not between rows."]):
-        a.text(30, 718 + 24 * k, line, 17, t["soft"])
-    return a.svg()
-
-
-# Header colours of the first workflow diagram, .github/workflow-light.svg
-HEADS = ("#57606a", "#3B5B92", "#2E8B57", "#B7791F", "#24292f", "#8a3b12")
-
-
-def pipeline(theme):
-    dev, ext = development(), {c: external(c) for c in ("radiogenomics", "acrin")}
-    fixed = date.fromisoformat(re.search(r"\d{4}-\d\d-\d\d", next((ROOT / "model").glob("lung1_frozen_*.json")).name).group())
-    not_met = all(e["verdict"] == "NOT MET" for e in ext.values())
-    assert not_met
-    title = "From one chest CT to a test in two new cohorts"
-    steps = [("One chest CT", "for each patient,", "before treatment"),
-             ("Software outlines it", "muscle, fat, bone, lungs;", "no editing by hand"),
-             ("Five measurements", "the same way", "for every patient"),
-             ("One score", "learned from Lung1 only", f"({dev['n']} patients)"),
-             ("Model fixed", f"on {fixed.day} {fixed:%B %Y};", "no changes after that"),
-             ("Two new cohorts", "same score, unchanged:", "success rule not met")]
-    a = Art(theme, 880, 696, title, "Real CT of patient LUNG1-001. " + " ".join(f"{i}. {h}: {b} {c}." for i, (h, b, c) in enumerate(steps, 1)))
-    t = a.t
-    a.text(30, 50, title, 31, weight=700)
-    W, H = 256, 276
-    for i, (head, l1, l2) in enumerate(steps):
-        x, y = 20 + (i % 3) * 292, 76 + (i // 3) * 300
-        cx, cy = x + W / 2, y + 122
-        a.box(x, y, W, H, t["card"], t["line"], 12)
-        a.path(f"M{x} {y + 44} V{y + 12} a12 12 0 0 1 12 -12 H{x + W - 12} a12 12 0 0 1 12 12 V{y + 44} Z", HEADS[i])
-        a.dot(x + 25, y + 22, 14, "#ffffff")
-        a.text(x + 25, y + 28.5, str(i + 1), 18, HEADS[i], 700, "middle")
-        a.text(x + 48, y + 29, head, 20, "#ffffff", 700)
-        a.text(cx, y + 232, l1, 19, t["soft"], anchor="middle")
-        a.text(cx, y + 257, l2, 19, t["bad"] if i == 5 else t["soft"], 700 if i == 5 else 400, "middle")
-        if i % 3 < 2:
-            ax, ay = x + W + 7, y + H / 2
-            a.line(ax, ay, ax + 18, ay, t["soft"], 3.5)
-            a.path(f"M{ax + 11} {ay - 8} L{ax + 20} {ay} L{ax + 11} {ay + 8}", stroke=t["soft"], width=3.5)
-        if i < 2:
-            jpg = base64.b64encode((OUT / ("scan-outlined.jpg" if i else "scan-plain.jpg")).read_bytes()).decode()
-            a.add(f'<image x="{x + 1}" y="{y + 44}" width="{W - 2}" height="{(W - 2) * .6:.1f}" href="data:image/jpeg;base64,{jpg}"/>')
-        elif i == 2:
-            for k, (col, name) in enumerate([(MUSCLE, "muscle area"), (MUSCLE, "muscle brightness"), (FAT, "fat area"),
-                                             (BONE, "bone brightness"), (LUNG, "emphysema")]):
-                yy = y + 72 + k * 28
-                if k == 1:  # same tissue, second property: striped
-                    a.box(x + 43, yy - 9, 18, 18, "none", col, 4)
-                    a.path(f"M{x + 46} {yy + 5} L{x + 57} {yy - 6} M{x + 51} {yy + 7} L{x + 59} {yy - 1}", stroke=col, width=2)
-                else:
-                    a.box(x + 42, yy - 10, 20, 20, col, t["soft"], 4)
-                a.text(x + 72, yy + 6, name, 19)
-        elif i == 3:
-            for k, col in enumerate([MUSCLE, MUSCLE, FAT, BONE, LUNG]):
-                yy = cy - 48 + k * 26
-                a.path(f"M{cx - 72} {yy} C{cx - 20} {yy} {cx - 20} {cy + 4} {cx + 20} {cy + 4}", stroke=t["soft"], width=2.5)
-                a.dot(cx - 74, yy, 9, col, t["soft"], 1)
-            a.dot(cx + 48, cy + 4, 32, t["lung1"])
-            a.text(cx + 48, cy + 10, "score", 19, t["on"], 700, "middle")
-        elif i == 4:
-            a.path(f"M{cx - 24} {cy - 4} V{cy - 26} a24 24 0 0 1 48 0 V{cy - 4}", stroke=t["ink"], width=9)
-            a.box(cx - 42, cy - 6, 84, 64, t["lung1"], r=9)
-            a.dot(cx, cy + 20, 8, t["on"])
-            a.line(cx, cy + 22, cx, cy + 40, t["on"], 6)
-        else:
-            for k, (c, e) in enumerate(ext.items()):
-                yy = y + 68 + k * 58
-                a.box(x + 24, yy, W - 48, 48, t["bg"], t[c], 8)
-                a.text(x + 36, yy + 21, NAMES[c], 19, t[c], 700)
-                a.text(x + 36, yy + 41, f"n = {e['n']}, {'blind' if c == 'acrin' else 'not blind'}", 17)
-                a.cross(x + W - 46, yy + 24, 8)
-    a.text(30, 678, "Real scan: LUNG1-001. Not blind: outcomes had been looked at before the model was fixed.", 17, t["soft"])
+    a.panel(928, "d", "Test the same score on new patients")
+    x = log_scale(.25, 8, 230, 560)
+    a.box(x(1), 948, x(8) - x(1), 124, t["zone"])
+    a.text((x(1) + x(8)) / 2, 967, "to pass, lie fully here", 16, t["soft"], anchor="middle")
+    a.line(x(1), 948, x(1), 1072, t["soft"], 1.5, "5 4")
+    for i, c in enumerate(("radiogenomics", "acrin")):
+        e, y = external(c), 995 + i * 48
+        assert e["verdict"] == "NOT MET"
+        a.text(44, y, NAMES[c], 19, t[c], 700)
+        a.text(44, y + 20, f"{e['n']} patients, {e['deaths']} deaths", 16, t["soft"])
+        a.line(x(float(e["lo"])), y + 4, x(float(e["hi"])), y + 4, t[c], 4)
+        a.dot(x(float(e["hr"])), y + 4, 8, t[c])
+        a.text(622, y, f"{e['hr']} ({e['lo']} to {e['hi']})", 19, weight=700)
+        a.text(622, y + 21, f"p = {e['p']:.2g}0" if e["p"] == .1 else f"p = {e['p']:.2g}", 18)
+        a.text(868, y, "not met", 19, t["bad"], 700, "end")
+    a.axis(1076, x, [.25, .5, 1, 2, 4, 8], "hazard ratio per unit of the score, 95% interval")
     return a.svg()
 
 
 def two_patients(theme):
-    a = Art(theme, 880, 372, "Same amount of muscle, different brightness", "")
-    t, said = a.t, []
-    a.text(30, 46, "Same amount of muscle, different brightness", 30, weight=700)
-    a.text(30, 78, "Two typical patients from the same cohort", 20, t["soft"])
-    a.add('<defs><linearGradient id="g"><stop offset="0" stop-color="#2b2b2b"/><stop offset="1" stop-color="#f2f2f2"/></linearGradient></defs>')
-    for i, (p, how) in enumerate(zip(typical(), ("scan without contrast dye", "scan with contrast dye"))):
-        x, w = 20 + i * 425, 415
-        a.box(x, 98, w, 214, t["card"], t["line"])
-        a.text(x + 20, 130, p.patient_id, 22, t["lung1"], 700)
-        a.text(x + w - 20, 130, how, 19, t["ink"], 700, "end")
-        a.text(x + 20, 170, "Muscle area", 19, t["soft"])
-        a.text(x + w - 20, 171, f"{p.t4_smm_cm2:.0f} cm\u00b2", 24, weight=700, anchor="end")
-        a.box(x + 20, 182, w - 40, 14, t["line"], r=7)
-        a.box(x + 20, 182, (w - 40) * p.t4_smm_cm2 / 250, 14, MUSCLE, r=7)
-        a.text(x + 20, 236, "Muscle brightness on CT", 19, t["soft"])
-        a.text(x + w - 20, 237, f"{p.t4_smm_hu:.0f} HU", 24, weight=700, anchor="end")
-        a.box(x + 20, 250, w - 40, 18, "url(#g)", t["soft"], 9)
-        at = x + 20 + (w - 40) * p.t4_smm_hu / 60
-        a.path(f"M{at} 272 l-10 18 h20 z", t["ink"])
-        a.text(x + 20, 292, "0", 16, t["soft"])
-        a.text(x + w - 20, 292, "60", 16, t["soft"], anchor="end")
-        said.append(f"{p.patient_id}, {how}: {p.t4_smm_cm2:.0f} square cm, {p.t4_smm_hu:.0f} HU.")
-    a.text(30, 346, "Is the difference in the patient or in the scan? Two different people cannot tell us.", 20)
+    a = Art(theme, 880, 356, "Two typical patients, with and without contrast dye", "")
+    t, said, w, h = a.t, [], 432, 267
+    for i, (p, how) in enumerate(zip(typical(), ("without contrast dye", "with contrast dye"))):
+        x = i * 448
+        a.photo(x, 0, w, h, f"patient-{p.patient_id[-3:]}.jpg")
+        marks = [("muscle", 20, 40, (.137, .47) if i == 0 else (.155, .48))] + ([("dye in the aorta", 222, 30, (.565, .40))] if i else [])
+        for word, tx, ty, (fx, fy) in marks:
+            a.text(x + tx, ty, word, 18, "#ffffff", 700)
+            a.line(x + tx + 26, ty + 8, x + fx * w, fy * h, "#ffffff", 1.8)
+            a.add(f'<circle cx="{x + fx * w:.1f}" cy="{fy * h:.1f}" r="4.5" fill="#ffffff" stroke="#000000" stroke-width="1.5"/>')
+        a.text(x, 296, f"{p.patient_id}, {how}", 19, weight=700)
+        a.text(x, 322, f"Muscle area {p.t4_smm_cm2:.0f} cm\u00b2", 19)
+        a.text(x, 347, f"Muscle brightness {p.t4_smm_hu:.0f} HU", 19, t["bad"] if i else None, 700 if i else 400)
+        said.append(f"{p.patient_id}, {how}: muscle area {p.t4_smm_cm2:.0f} square cm, brightness {p.t4_smm_hu:.0f} HU.")
     a.desc = " ".join(said)
     return a.svg()
 
 
 if __name__ == "__main__":
-    for name, draw in (("two-patients", two_patients), ("scan-shift", scan_shift), ("transfer-test", transfer_test), ("pipeline", pipeline)):
+    for name, draw in (("workflow", workflow), ("two-patients", two_patients)):
         for theme in THEMES:
             (OUT / f"{name}-{theme}.svg").write_text(draw(theme), encoding="utf-8")
             print(OUT / f"{name}-{theme}.svg")
