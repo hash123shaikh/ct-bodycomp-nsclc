@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.1.0, 29 December 2026
+
+**Added**
+- An [interactive website](https://hash123shaikh.github.io/ct-bodycomp-nsclc/): switch muscle, fat, bone and emphysema on and off on a real CT slice, build the score for any of the 780 patients, and see the external test and the differences between scans
+- Two tests: the website gives the same scores as the package, and its data file is up to date
+
+Data, model and results are the same as in 1.0.0.
+
 ## 1.0.1, 29 December 2026
 
 Clearer pages and one corrected figure. **The data, the fixed model and every result are the same as in 1.0.0.**

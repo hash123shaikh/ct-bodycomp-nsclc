@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:">
+<title>One chest CT, five measurements: does the score travel?</title>
+<meta name="description" content="Explore a survival score made from muscle, fat, bone and emphysema on chest CT: 780 real lung cancer patients, three public cohorts, and a test at new hospitals that it did not pass.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cellipse cx='16' cy='16' rx='15' ry='10' fill='%23f4c430'/%3E%3Cellipse cx='16' cy='16' rx='12' ry='7.5' fill='%23e85454'/%3E%3Cellipse cx='11' cy='15' rx='4' ry='5' fill='%23111'/%3E%3Cellipse cx='21' cy='15' rx='4' ry='5' fill='%23111'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<script src="theme.js"></script>
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<a class="skip" href="#score">Skip to the score</a>
+<header class="top">
+  <strong>CT body composition</strong>
+  <nav aria-label="Sections">
+    <a href="#score">The score</a><a href="#test">The test</a><a href="#scans">The scans</a>
+    <a href="https://github.com/hash123shaikh/ct-bodycomp-nsclc">Code on GitHub</a>
+  </nav>
+  <button id="theme" type="button">Dark</button>
+</header>
+<main>
+<section class="hero">
+  <div>
+    <h1>A CT made to look at the tumor also shows the patient</h1>
+    <p class="lead">Software measured muscle, fat, bone and emphysema on the scans of 780 people with lung cancer. One hospital's patients gave a survival score. Then the score was fixed and tested on patients from other hospitals. It did not pass.</p>
+    <div class="layers" role="group" aria-label="Show on the scan">
+      <button type="button" data-layer="muscle" aria-pressed="true">Muscle</button><button type="button" data-layer="fat" aria-pressed="false">Fat</button><button type="button" data-layer="bone" aria-pressed="false">Bone</button><button type="button" data-layer="lung" aria-pressed="false">Emphysema</button>
+    </div>
+    <p id="layer-text" aria-live="polite"></p>
+  </div>
+  <figure class="ct">
+    <div class="stack"><img src="ct.jpg" width="900" height="558" alt="CT slice through the upper chest of patient LUNG1-001"><img src="layer-muscle.png" data-for="muscle" alt=""><img src="layer-fat.png" data-for="fat" alt="" hidden><img src="layer-bone.png" data-for="bone" alt="" hidden><img src="layer-lung.png" data-for="lung" alt="" hidden></div>
+    <figcaption class="soft small">Real scan of patient LUNG1-001 at the fourth thoracic vertebra (T4). As in radiology, the patient's right is on the left.</figcaption>
+  </figure>
+</section>
+
+<section id="score" aria-labelledby="score-title">
+  <h2 id="score-title">Build the score for one patient</h2>
+  <p class="note"><strong>This page explains a study. It is not medical advice.</strong> The score did not pass its test at other hospitals, so it cannot tell how long anyone will live.</p>
+  <div class="tool">
+    <form id="values" autocomplete="off">
+      <div class="pick" role="group" aria-label="Start from a real patient"><span>Start from a real patient of the study:</span>
+        <button type="button" data-from="lung1">Any from Lung1</button><button type="button" data-from="radiogenomics">Any from Radiogenomics</button><button type="button" data-from="acrin">Any from ACRIN 6668</button>
+      </div>
+      <p id="who" aria-live="polite"></p>
+      <div id="fields"></div>
+      <p class="soft small">Move a slider to see what one measurement does. The thin line on each slider is the Lung1 average.</p>
+      <p id="mini" aria-hidden="true"></p>
+    </form>
+    <div id="result">
+      <p class="soft">The fixed score</p>
+      <p id="total">Loading</p>
+      <p id="meaning"></p>
+      <figure id="place"></figure>
+      <h3>What each measurement adds</h3>
+      <div id="parts"></div>
+      <p class="key small"><span class="up">raises the score</span><span class="down">lowers the score</span></p>
+      <p class="soft small">Each bar is the weight of the measurement times its distance from the Lung1 average. On average, a Lung1 patient has a score of 0. More emphysema lowers the score a little: that was unexpected, and the uncertainty is large.</p>
+    </div>
+  </div>
+</section>
+
+<section id="test" aria-labelledby="test-title">
+  <h2 id="test-title">The same score meets new patients</h2>
+  <p class="lead">To pass, a higher score had to go with a higher risk of death (hazard ratio above 1), with p below 0.05. Nothing could be changed after the score was fixed. Choose the whole score or one measurement.</p>
+  <div class="choice" id="test-choice" role="group" aria-label="What to show"></div>
+  <p id="test-text" class="say" aria-live="polite"></p>
+  <figure id="test-chart"></figure>
+  <p class="soft small">Dot: hazard ratio. Line: 95% confidence interval. If the line crosses 1, the data fit both a higher and a lower risk. ACRIN 6668 is the only blind test: the Radiogenomics outcomes had been analyzed before the score was fixed.</p>
+</section>
+
+<section id="scans" aria-labelledby="scans-title">
+  <h2 id="scans-title">The scans are different too</h2>
+  <p class="lead">A CT number depends on the patient, but also on how the scan was made. Here are all 780 patients, split by contrast dye. The dashed line shows the values you chose above.</p>
+  <div class="choice" id="scan-choice" role="group" aria-label="Measurement"></div>
+  <p id="scan-text" class="say" aria-live="polite"></p>
+  <figure id="scan-chart"></figure>
+  <p class="soft small">Each dot is one patient; the thick mark is the median. The groups hold different people, so the dye may not be the only reason for a difference, and this does not prove why the score failed.</p>
+  <details><summary>Show the medians as a table</summary><div id="table" class="scroll"></div></details>
+</section>
+</main>
+<footer>
+  <p>By Hasan Shaikh. Scans and patients: <a href="https://doi.org/10.7937/K9/TCIA.2015.PF0M9REI">NSCLC-Radiomics (Lung1)</a>, CC BY-NC 3.0, <a href="https://doi.org/10.7937/K9/TCIA.2017.7hs46erv">NSCLC Radiogenomics</a>, CC BY 3.0, and <a href="https://doi.org/10.7937/tcia.2019.30ilqfcl">ACRIN-NSCLC-FDG-PET (ACRIN 6668)</a>, CC BY 3.0, from The Cancer Imaging Archive. The CT picture is cropped and colored by us. Measured with <a href="https://github.com/wasserth/TotalSegmentator">TotalSegmentator</a>.</p>
+  <p>Patients are shown by their public archive number. Measurements, model and pictures: CC BY-NC 4.0. What you do here stays in your browser. <a href="https://github.com/hash123shaikh/ct-bodycomp-nsclc#readme">Read the full study</a>.</p>
+</footer>
+</body>
+</html>

@@ -6,10 +6,11 @@ authors:
   - family-names: Shaikh
     given-names: Hasan
     affiliation: "Department of Computer Science and Engineering, Aligarh Muslim University, India"
-version: 1.0.1
+version: 1.1.0
 date-released: 2026-12-29
 license: MIT
 repository-code: "https://github.com/hash123shaikh/ct-bodycomp-nsclc"
+url: "https://hash123shaikh.github.io/ct-bodycomp-nsclc/"
 keywords:
   - computed tomography
   - body composition

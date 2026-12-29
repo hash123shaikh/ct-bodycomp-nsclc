@@ -44,6 +44,13 @@ This is the study's record, not a one-command pipeline. The code is kept as it r
 | [`make_figures_tex.py`](4_figures/make_figures_tex.py) | draws the figures from the reports and measurements | [`figures/`](../figures/README.md) |
 | [`figstyle.py`](4_figures/figstyle.py) | colors, fonts and saving | used by the script above |
 
+## 5. Website (added after the study)
+
+| Script | What it does | Out |
+|---|---|---|
+| [`export_web.py`](5_website/export_web.py) | collects model, measurements and reported results from this repository | [`web/data/study.json`](../web/README.md) |
+| [`ct_layers.py`](5_website/ct_layers.py) | cuts one real CT slice and its tissue layers | `web/ct.jpg`, `web/layer-*.png` |
+
 ## If you want to run them
 
 1. Create the environment from [`environment.yml`](../environment.yml). The `tissue_types` and `coronary_arteries` tasks also need a license from the TotalSegmentator authors, free for academic use.

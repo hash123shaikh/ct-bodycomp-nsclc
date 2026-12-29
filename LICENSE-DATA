@@ -1,7 +1,8 @@
 Derived data, model file, results and figures
 =============================================
 
-The contents of data/, model/, results/, figures/ and src/ctbodycomp/data/ are
+The contents of data/, model/, results/, figures/, src/ctbodycomp/data/,
+web/data/ and the CT pictures in web/ are
 Copyright (c) 2026 Hasan Shaikh and are licensed under the Creative Commons
 Attribution-NonCommercial 4.0 International License (CC BY-NC 4.0):
 https://creativecommons.org/licenses/by-nc/4.0/

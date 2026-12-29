@@ -3,6 +3,7 @@
 </p>
 
 <p align="center">
+  <a href="https://hash123shaikh.github.io/ct-bodycomp-nsclc/"><img src="https://img.shields.io/badge/interactive%20website-open-0B7285" alt="interactive website"></a>
   <a href="https://github.com/hash123shaikh/ct-bodycomp-nsclc/actions/workflows/tests.yml"><img src="https://github.com/hash123shaikh/ct-bodycomp-nsclc/actions/workflows/tests.yml/badge.svg" alt="tests"></a>
   <a href="https://github.com/hash123shaikh/ct-bodycomp-nsclc/releases"><img src="https://img.shields.io/github/v/tag/hash123shaikh/ct-bodycomp-nsclc?label=version&color=8250DF" alt="version"></a>
   <img src="https://img.shields.io/badge/python-3.10%2B-3776AB?logo=python&logoColor=white" alt="python 3.10+">
@@ -14,6 +15,10 @@
 </p>
 
 <h1 align="center">External validation of an automated CT body-composition model in non-small cell lung cancer</h1>
+
+<p align="center">
+  <b><a href="https://hash123shaikh.github.io/ct-bodycomp-nsclc/">Try it in your browser</a></b>: pick a real patient, change the five measurements, and see why the score did not travel.
+</p>
 
 <p align="center">
   <a href="#1-overview">Overview</a> ·
@@ -433,6 +438,8 @@ pip install -e ".[segment,test]"   # omit "segment" to score existing measuremen
 pytest                             # reproduces the study's score distributions
 ```
 
+**Try it with nothing to install:** the [interactive website](https://hash123shaikh.github.io/ct-bodycomp-nsclc/) computes the same score in your browser ([how it works](web/README.md)).
+
 **Try it in one minute**, with no scan and no GPU. This scores one patient of the study:
 
 ```python
@@ -507,12 +514,13 @@ The statistics can be checked **without re-segmenting anything**: per-patient me
 | [`results/`](results/) | every result report, labeled prespecified, exploratory or post hoc |
 | [`figures/`](figures/) | the figures on this page |
 | [`docs/`](docs/) | [detailed methods](docs/METHODS.md), [results walk-through](docs/RESULTS.md), [dated protocol log](docs/protocol_log.md) |
+| [`web/`](web/) | the [interactive website](https://hash123shaikh.github.io/ct-bodycomp-nsclc/), made from the files of this repository |
 | [`tests/`](tests/) | reproduction tests, run automatically on every push |
 
 **Software:** Python 3.11 · TotalSegmentator 2.18.0 · nnU-Net v2 · PyTorch 2.6 · lifelines 0.30 · pandas ·
 numpy · scipy · nibabel · matplotlib ([`environment.yml`](environment.yml)).
 
-**Versions:** what changed in each one is in [`CHANGELOG.md`](CHANGELOG.md). Data, model and results are the same in 1.0.0 and 1.0.1.
+**Versions:** what changed in each one is in [`CHANGELOG.md`](CHANGELOG.md). Data, model and results are the same in all of them.
 
 ---
 
