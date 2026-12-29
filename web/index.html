@@ -26,6 +26,7 @@
   <div>
     <h1>A CT made to look at the tumor also shows the patient</h1>
     <p class="lead">Software measured muscle, fat, bone and emphysema on the scans of 780 people with lung cancer. One hospital's patients gave a survival score. Then the score was fixed and tested on patients from other hospitals. It did not pass.</p>
+    <p><a class="go" href="#score">Choose a real patient</a></p>
     <div class="layers" role="group" aria-label="Show on the scan">
       <button type="button" data-layer="muscle" aria-pressed="true">Muscle</button><button type="button" data-layer="fat" aria-pressed="false">Fat</button><button type="button" data-layer="bone" aria-pressed="false">Bone</button><button type="button" data-layer="lung" aria-pressed="false">Emphysema</button>
     </div>
@@ -33,21 +34,22 @@
   </div>
   <figure class="ct">
     <div class="stack"><img src="ct.jpg" width="900" height="558" alt="CT slice through the upper chest of patient LUNG1-001"><img src="layer-muscle.png" data-for="muscle" alt=""><img src="layer-fat.png" data-for="fat" alt="" hidden><img src="layer-bone.png" data-for="bone" alt="" hidden><img src="layer-lung.png" data-for="lung" alt="" hidden></div>
-    <figcaption class="soft small">Real scan of patient LUNG1-001 at the fourth thoracic vertebra (T4). As in radiology, the patient's right is on the left.</figcaption>
+    <figcaption class="soft small">Real scan of patient LUNG1-001, always the same example, at the fourth thoracic vertebra (T4). As in radiology, the patient's right is on the left.</figcaption>
   </figure>
 </section>
 
 <section id="score" aria-labelledby="score-title">
-  <h2 id="score-title">Build the score for one patient</h2>
+  <h2 id="score-title">Choose a real patient and see the score</h2>
   <p class="note"><strong>This page explains a study. It is not medical advice.</strong> The score did not pass its test at other hospitals, so it cannot tell how long anyone will live.</p>
   <div class="tool">
     <form id="values" autocomplete="off">
-      <div class="pick" role="group" aria-label="Start from a real patient"><span>Start from a real patient of the study:</span>
-        <button type="button" data-from="lung1">Any from Lung1</button><button type="button" data-from="radiogenomics">Any from Radiogenomics</button><button type="button" data-from="acrin">Any from ACRIN 6668</button>
+      <div class="pick">
+        <label for="patient">Real patient (780 in the list)</label>
+        <select id="patient"></select><button type="button" id="random">Random patient</button>
       </div>
       <p id="who" aria-live="polite"></p>
       <div id="fields"></div>
-      <p class="soft small">Move a slider to see what one measurement does. The thin line on each slider is the Lung1 average.</p>
+      <p class="soft small">These are the measurements from this patient's own CT. Move a slider to ask "what if?". The thin line on each slider is the Lung1 average.</p>
       <p id="mini" aria-hidden="true"></p>
     </form>
     <div id="result">

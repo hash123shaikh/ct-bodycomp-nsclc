@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.1.1, 29 December 2026
+
+**Changed**
+- The website now has a list of all 780 patients and a button at the top that leads to it
+
+Data, model and results are the same as in 1.0.0.
+
 ## 1.1.0, 29 December 2026
 
 **Added**

@@ -43,7 +43,8 @@ figure { margin: 1rem 0; }
 .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 1.5rem clamp(2rem, 4vw, 3.5rem); align-items: center; padding-top: 1rem; } .hero + section { border: 0; padding-top: 0; }
 .hero h1 { font-size: clamp(2rem, 4.1vw, 3.1rem); }
 .ct { margin: 0; } .stack { position: relative; background: #000; border-radius: 6px; overflow: hidden; } .stack img { display: block; width: 100%; height: auto; } .stack img + img { position: absolute; inset: 0; } .stack img[hidden] { display: none; } figcaption { margin-top: .5rem; }
-.layers, .pick { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin-top: 1.4rem; } .pick { margin-top: 0; } .pick span { width: 100%; color: var(--soft); }
+.layers, .pick { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin-top: 1.4rem; } .pick { margin-top: 0; } .pick label { width: 100%; font-weight: 650; } .pick select { flex: 1 1 12rem; min-width: 0; font: inherit; color: inherit; background: var(--page); border: 2px solid var(--accent); border-radius: 6px; padding: .4rem .6rem; min-height: 2.75rem; }
+.go { display: inline-block; margin-top: 1.2rem; background: var(--accent); color: var(--on-accent); font-weight: 650; text-decoration: none; border-radius: 6px; padding: .65rem 1.15rem; }
 .layers button { border-width: 2px; border-color: var(--c); } .layers button[aria-pressed="true"] { background: var(--c); border-color: var(--c); color: var(--page); font-weight: 650; }
 [data-layer="muscle"] { --c: var(--muscle); } [data-layer="fat"] { --c: var(--fat); } [data-layer="bone"] { --c: var(--bone); } [data-layer="lung"] { --c: var(--lung); }
 #layer-text { min-height: 4.7em; margin-top: .9rem; } #who { margin: .8rem 0 .6rem; min-height: 3.1em; }

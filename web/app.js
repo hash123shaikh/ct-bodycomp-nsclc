@@ -79,6 +79,7 @@ function showScore() {
 }
 
 function showWho() {
+  $("patient").value = who ? who.id : "";
   $("who").textContent = who ? `${COHORT[who.cohort]}, patient ${who.id}. Scan ${who.dye ? "with" : "without"} contrast dye.${who.cut ? " The body is cut off at the edge of the picture, so muscle and fat may be too low." : ""}`
     : "Your own values, not a patient of the study.";
 }
@@ -149,12 +150,13 @@ try {
   $("scan-choice").innerHTML = buttons(NAMES.map(n => [n, FIELDS[n][0]]));
   for (const b of $("test-choice").children) b.onclick = () => { testKey = b.dataset.key; showTest(); };
   for (const b of $("scan-choice").children) b.onclick = () => { scanKey = b.dataset.key; showScans(); };
-  for (const b of document.querySelectorAll("[data-from]")) b.onclick = () => {
-    const from = people.filter(p => p.cohort === b.dataset.from && p !== who);
-    choose(from[Math.floor(Math.random() * from.length)]);
-  };
+  $("patient").innerHTML = `<option value="" hidden>Your own values</option>` + Object.entries(COHORT).map(([c, name]) => {
+    const list = people.filter(p => p.cohort === c);
+    return `<optgroup label="${name} (${list.length} patients)">${list.map(p => `<option>${p.id}</option>`).join("")}</optgroup>`; }).join("");
+  $("patient").onchange = () => choose(people.find(p => p.id === $("patient").value));
+  $("random").onclick = () => { const others = people.filter(p => p !== who); choose(others[Math.floor(Math.random() * others.length)]); };
   $("values").addEventListener("submit", e => e.preventDefault());
-  $("values").addEventListener("input", e => { now[e.target.id] = fromSlider(e.target.id, Number(e.target.value)); who = null; showWho(); showScore(); showScans(); });
+  $("values").addEventListener("input", e => { if (e.target.type !== "range") return; now[e.target.id] = fromSlider(e.target.id, Number(e.target.value)); who = null; showWho(); showScore(); showScans(); });
   $("table").innerHTML = `<table><thead><tr><th>Cohort</th><th>Patients</th>${NAMES.map(n => `<th>${FIELDS[n][0]}</th>`).join("")}</tr></thead><tbody>${GROUPS.map(([c, dye]) =>
     `<tr><td>${COHORT[c]}, ${dye ? "with" : "without"} dye</td><td>${valuesOf("fat", c, dye).length}</td>${NAMES.map(n => `<td>${quantile(valuesOf(n, c, dye), .5).toFixed(n === "emphysema" ? 2 : 0)}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
   choose(people.find(p => p.id === "LUNG1-001"));

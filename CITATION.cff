@@ -6,7 +6,7 @@ authors:
   - family-names: Shaikh
     given-names: Hasan
     affiliation: "Department of Computer Science and Engineering, Aligarh Muslim University, India"
-version: 1.1.0
+version: 1.1.1
 date-released: 2026-12-29
 license: MIT
 repository-code: "https://github.com/hash123shaikh/ct-bodycomp-nsclc"
