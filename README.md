@@ -4,7 +4,7 @@
 
 <p align="center">
   <a href="https://github.com/hash123shaikh/ct-bodycomp-nsclc/actions/workflows/tests.yml"><img src="https://github.com/hash123shaikh/ct-bodycomp-nsclc/actions/workflows/tests.yml/badge.svg" alt="tests"></a>
-  <a href="https://github.com/hash123shaikh/ct-bodycomp-nsclc/tags"><img src="https://img.shields.io/github/v/tag/hash123shaikh/ct-bodycomp-nsclc?label=version&color=8250DF" alt="version"></a>
+  <a href="https://github.com/hash123shaikh/ct-bodycomp-nsclc/releases"><img src="https://img.shields.io/github/v/tag/hash123shaikh/ct-bodycomp-nsclc?label=version&color=8250DF" alt="version"></a>
   <img src="https://img.shields.io/badge/python-3.10%2B-3776AB?logo=python&logoColor=white" alt="python 3.10+">
   <img src="https://img.shields.io/badge/segmentation-TotalSegmentator-2E8B57" alt="TotalSegmentator">
   <img src="https://img.shields.io/badge/data-TCIA%20(public)-3B5B92" alt="TCIA public data">
@@ -511,6 +511,8 @@ The statistics can be checked **without re-segmenting anything**: per-patient me
 
 **Software:** Python 3.11 · TotalSegmentator 2.18.0 · nnU-Net v2 · PyTorch 2.6 · lifelines 0.30 · pandas ·
 numpy · scipy · nibabel · matplotlib ([`environment.yml`](environment.yml)).
+
+**Versions:** what changed in each one is in [`CHANGELOG.md`](CHANGELOG.md). Data, model and results are the same in 1.0.0 and 1.0.1.
 
 ---
 
