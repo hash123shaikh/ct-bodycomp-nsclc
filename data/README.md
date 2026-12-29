@@ -19,7 +19,7 @@ The same software gave very different numbers on different kinds of scan. In Rad
 | NSCLC Radiogenomics | `radiogenomics` | external test 1 | 211 | 202 | 63 |
 | ACRIN 6668 | `acrin` | external test 2, blind | 240 | 172 | 132 |
 
-**Not here:** images, clinical variables and survival outcomes. Get them from The Cancer Imaging Archive (TCIA) and join on `dataset` and `patient_id` (the TCIA patient ID).
+**Not here:** full scans, clinical variables and survival outcomes. Get them from The Cancer Imaging Archive (TCIA) and join on `dataset` and `patient_id` (the TCIA patient ID). One slice per patient is on the [website](../web/README.md).
 
 ## Use it
 

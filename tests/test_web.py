@@ -24,6 +24,24 @@ def test_data_file_is_up_to_date():
     assert pd.Series([p[0] for p in study["patients"]]).value_counts().to_dict() == {"lung1": 406, "radiogenomics": 202, "acrin": 172}
 
 
+def test_every_patient_has_a_scan():
+    ids = {p[1] for p in json.loads((ROOT / "web/data/study.json").read_text())["patients"]}
+    assert set(json.loads((ROOT / "web/ct/index.json").read_text())) == ids
+    for end in ("webp", "png"):
+        assert {f.stem for f in (ROOT / "web/ct").glob(f"*.{end}")} == ids
+
+
+def test_the_colors_match_the_measurements():
+    """Muscle and fat counted on the small pictures are close to the study's values, for every patient."""
+    image = pytest.importorskip("PIL.Image")
+    width = json.loads((ROOT / "web/ct/index.json").read_text())
+    for p in json.loads((ROOT / "web/data/study.json").read_text())["patients"]:
+        found = np.asarray(image.open(ROOT / f"web/ct/{p[1]}.png").convert("L")) // 16
+        cm2 = (width[p[1]] / found.shape[1]) ** 2 / 100
+        for bit, real in ((1, p[3]), (2, p[5])):
+            assert abs(((found & bit) > 0).sum() * cm2 - real) < 1 + .03 * real, p[1]
+
+
 @pytest.mark.skipif(not shutil.which("node"), reason="needs Node.js")
 def test_same_scores_as_the_package(tmp_path):
     study = json.loads((ROOT / "web/data/study.json").read_text())

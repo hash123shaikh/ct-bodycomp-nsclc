@@ -17,7 +17,7 @@
 <h1 align="center">External validation of an automated CT body-composition model in non-small cell lung cancer</h1>
 
 <p align="center">
-  <b><a href="https://hash123shaikh.github.io/ct-bodycomp-nsclc/">Try it in your browser</a></b>: pick a real patient, change the five measurements, and see why the score did not travel.
+  <b><a href="https://hash123shaikh.github.io/ct-bodycomp-nsclc/">Try it in your browser</a></b>: choose any of the 780 patients, see their CT with the segmentation, change the five measurements, and see why the score did not travel.
 </p>
 
 <p align="center">

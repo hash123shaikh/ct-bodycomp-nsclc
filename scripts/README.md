@@ -49,7 +49,7 @@ This is the study's record, not a one-command pipeline. The code is kept as it r
 | Script | What it does | Out |
 |---|---|---|
 | [`export_web.py`](5_website/export_web.py) | collects model, measurements and reported results from this repository | [`web/data/study.json`](../web/README.md) |
-| [`ct_layers.py`](5_website/ct_layers.py) | cuts one real CT slice and its tissue layers | `web/ct.jpg`, `web/layer-*.png` |
+| [`ct_layers.py`](5_website/ct_layers.py) | cuts the T4 slice of every patient and the tissue found on it; stops a patient whose areas differ from the study | [`web/ct/`](../web/README.md) |
 
 ## If you want to run them
 

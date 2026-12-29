@@ -16,8 +16,9 @@ repository and the source collections:
 - NSCLC Radiogenomics: doi:10.7937/K9/TCIA.2017.7hs46erv (CC BY 3.0)
 - ACRIN-NSCLC-FDG-PET: doi:10.7937/tcia.2019.30ilqfcl (CC BY 3.0)
 
-No images, clinical variables or survival outcomes are redistributed here;
-obtain them from TCIA under its data usage policy.
+No full scans, clinical variables or survival outcomes are redistributed here;
+obtain them from TCIA under its data usage policy. The website (web/ct/) and the
+figures show single CT slices, cropped and made smaller, under the licenses above.
 
 The source code (src/, scripts/, tests/, examples/) is licensed separately
 under the MIT License (see LICENSE).

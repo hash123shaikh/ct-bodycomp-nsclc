@@ -1,6 +1,6 @@
 # Tests: does the package still give the study's numbers?
 
-*Six quick checks that the package, the website and the study have not drifted apart.*
+*Eight quick checks that the package, the website and the study have not drifted apart.*
 
 They use only files in this repository: no scans, no outcomes, no GPU. They run on every push and pull request, on Python 3.10 and 3.12 ([workflow](../.github/workflows/tests.yml)).
 
@@ -11,6 +11,7 @@ They use only files in this repository: no scans, no outcomes, no GPU. They run 
 | | Radiogenomics: 202 scores, mean −0.34, SD 0.30 | [`validation_radiogenomics.md`](../results/validation_radiogenomics.md) |
 | | ACRIN: 185 scores, mean −0.22, SD 0.33 | [`validation_acrin.md`](../results/validation_acrin.md) |
 | [`test_web.py`](test_web.py) | the website gives the same scores as the package, for all 780 patients and 500 random sets of values | [`model.py`](../src/ctbodycomp/model.py) |
+| | every patient has a scan, and the colored muscle and fat fit the measurements | [`ct_measurements_all.csv`](../data/README.md) |
 | | the website's data file is up to date | [`export_web.py`](../scripts/5_website/export_web.py) |
 
 ACRIN has 185 scores here and 172 patients in the final test, because 13 have no usable survival data.

@@ -7,11 +7,11 @@ const FIELDS = {   // label, unit, digits, slider from and to, color
   muscle_hu: ["Muscle brightness", "HU", 0, 10, 63, "muscle"], fat: ["Fat area", "cm²", 0, 0, 500, "fat"], bone: ["Bone brightness", "HU", 0, 65, 370, "bone"],
 };
 const NAMES = Object.keys(FIELDS);
-const LAYERS = {
-  muscle: "Red is muscle: 182 cm² on this slice. Its area shows how much muscle there is; its brightness shows how much fat lies inside it (darker means more).",
-  fat: "Yellow is fat under the skin and on the chest wall: 151 cm² on this slice.",
-  bone: "Green is the inside of the vertebra. Its brightness, averaged over the thoracic spine, stands for bone density: 103 HU in this patient.",
-  lung: "Blue outline: the lungs. Blue points: very dark lung, below −950 HU, counted as emphysema: 6.3% of this patient's lungs. The tumor and 5 mm around it are left out.",
+const LAYERS = {   // bit in the picture, color, what it says for a patient
+  muscle: [1, [232, 84, 84], .58, v => `Red: muscle, ${show("muscle_area", v.muscle_area)} on this slice. Its brightness, ${show("muscle_hu", v.muscle_hu)}, tells how much fat lies inside it (darker means more).`],
+  fat: [2, [244, 196, 48], .58, v => `Yellow: fat under the skin and on the chest wall, ${show("fat", v.fat)} on this slice.`],
+  bone: [4, [120, 214, 88], .58, v => `Green: the inside of the vertebra. Averaged over the thoracic spine, its brightness is ${show("bone", v.bone)}, which stands for bone density.`],
+  lung: [8, [86, 200, 240], .9, v => `Blue line: the lungs. Blue points: very dark lung, below −950 HU, counted as emphysema: ${show("emphysema", v.emphysema)} (all slices together).`],
 };
 const EFFECT = {
   emphysema: "Median emphysema was more than six times higher in Radiogenomics than in Lung1. In Radiogenomics it was 12.2% on sharp images and 0.14% on smooth ones: sharp images carry more noise, which can look like emphysema.",
@@ -32,19 +32,95 @@ const nameTheme = () => { themeButton.textContent = root.dataset.theme === "dark
 nameTheme();
 themeButton.onclick = () => { localStorage.setItem("theme", root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark"); nameTheme(); };
 
-const layerButtons = [...document.querySelectorAll("[data-layer]")];
-$("layer-text").textContent = LAYERS.muscle;
+// ---- the list of patients ------------------------------------------------------------------------------------------
+let study, people, lung1Scores, scales, who, now, visible = [], testKey = "score", scanKey = "muscle_hu";
+
+function showList() {
+  const cohort = $("cohort").value, text = $("find").value.trim().toLowerCase(), order = $("sort").value;
+  visible = people.filter(p => (!cohort || p.cohort === cohort) && p.id.toLowerCase().includes(text));
+  if (order !== "id") visible.sort((a, b) => (order === "up" ? 1 : -1) * (a.score - b.score));
+  $("count").textContent = visible.length ? `${visible.length} patient${visible.length > 1 ? "s" : ""}, with their score` : "No patient has this number. Clear the search or choose another group.";
+  $("list").innerHTML = visible.map(p => `<li><button type="button" style="--c:var(--${p.cohort})" data-id="${p.id}"${p === who ? ' aria-current="true"' : ""}><span>${p.id}</span>${signed(p.score)}</button></li>`).join("");
+  mark();
+}
+
+function mark() {   // the chosen patient, kept in view inside the list (never moving the page)
+  const list = $("list");
+  list.querySelector("[aria-current]")?.removeAttribute("aria-current");
+  const b = who && list.querySelector(`[data-id="${who.id}"]`);
+  if (b) {
+    b.setAttribute("aria-current", "true");
+    const y = b.offsetTop - list.offsetTop;
+    if (y < list.scrollTop || y + b.offsetHeight > list.scrollTop + list.clientHeight) list.scrollTop = y - list.clientHeight / 2;
+  }
+  const i = visible.indexOf(who);
+  $("previous").disabled = !visible.length || i === 0;
+  $("next").disabled = !visible.length || i === visible.length - 1;
+  $("random").disabled = !visible.some(p => p !== who);
+}
+
+function step(by) {
+  const i = visible.indexOf(who);
+  choose(visible[i < 0 ? 0 : Math.min(visible.length - 1, Math.max(0, i + by))]);
+}
+
+// ---- the scan ------------------------------------------------------------------------------------------------------
+const canvas = $("ct"), pen = canvas.getContext("2d", { willReadFrequently: true }), { width: W0, height: H0 } = canvas;
+const layerButtons = [...document.querySelectorAll("[data-layer]")], isOn = b => b.getAttribute("aria-pressed") === "true";
+let scan = null, lastLayer = "muscle";
+
+function pixels(image) { pen.clearRect(0, 0, W0, H0); pen.drawImage(image, 0, 0); return pen.getImageData(0, 0, W0, H0); }
+async function picture(src) { const i = new Image(); i.src = src; await i.decode(); return i; }
+
+async function showScan() {
+  const p = who;
+  $("wait").textContent = "Loading the scan"; $("wait").hidden = false;
+  try {
+    const [gray, found] = await Promise.all([picture(`ct/${p.id}.webp`), picture(`ct/${p.id}.png`)]);
+    if (p !== who) return;                 // another patient was chosen in the meantime
+    scan = { found: pixels(found).data, gray: pixels(gray) };
+    paint();
+    $("wait").hidden = true;
+    $("scale").style.width = `${10000 / scales[p.id]}%`;
+    $("scale").textContent = "10 cm";
+    const after = visible[visible.indexOf(p) + 1];
+    if (after) for (const end of ["webp", "png"]) new Image().src = `ct/${after.id}.${end}`;
+  } catch {
+    if (p !== who) return;
+    scan = null; pen.clearRect(0, 0, W0, H0);
+    $("wait").textContent = "This scan could not be loaded. Choose the patient again.";
+  }
+}
+
+function paint() {
+  if (!scan) return;
+  const out = new ImageData(new Uint8ClampedArray(scan.gray.data), W0, H0), d = out.data;
+  const on = layerButtons.filter(isOn).map(b => LAYERS[b.dataset.layer]);
+  for (let i = 0; i < d.length; i += 4) {
+    const bits = Math.round(scan.found[i] / 16);
+    if (bits) for (const [bit, color, strength] of on) if (bits & bit) for (let k = 0; k < 3; k++) d[i + k] += (color[k] - d[i + k]) * strength;
+  }
+  pen.putImageData(out, 0, 0);
+}
+
+function showLayerText() {
+  $("layer-text").textContent = lastLayer ? LAYERS[lastLayer][3](who.values) : "The plain scan, as the software received it. Switch on a color to see what was found.";
+  $("plain").setAttribute("aria-pressed", !layerButtons.some(isOn));
+  canvas.setAttribute("aria-label", `CT slice through the upper chest of patient ${who.id}. Shown in color: ${layerButtons.filter(isOn).map(b => b.textContent.toLowerCase()).join(", ") || "nothing"}.`);
+}
 for (const b of layerButtons) b.onclick = () => {
-  const on = b.getAttribute("aria-pressed") !== "true", name = b.dataset.layer;
-  b.setAttribute("aria-pressed", on);
-  document.querySelector(`[data-for=${name}]`).hidden = !on;
-  const left = on ? b : layerButtons.findLast(x => x.getAttribute("aria-pressed") === "true");
-  $("layer-text").textContent = left ? LAYERS[left.dataset.layer] : "The plain scan. Switch on a color to see what the software found.";
+  b.setAttribute("aria-pressed", !isOn(b));
+  lastLayer = isOn(b) ? b.dataset.layer : layerButtons.findLast(isOn)?.dataset.layer;
+  showLayerText(); paint();
+};
+$("plain").onclick = () => {
+  const show = !layerButtons.some(isOn);           // a second click brings the colors back
+  for (const b of layerButtons) b.setAttribute("aria-pressed", show);
+  lastLayer = show ? "muscle" : null;
+  showLayerText(); paint();
 };
 
 // ---- the score -----------------------------------------------------------------------------------------------------
-let study, people, lung1Scores, now, who, testKey = "score", scanKey = "muscle_hu";
-
 const toSlider = (name, v) => name === "emphysema" ? Math.log1p(v) : v;      // emphysema: finer steps for low values
 const fromSlider = (name, v) => name === "emphysema" ? Math.expm1(v) : v;
 
@@ -75,19 +151,26 @@ function showScore() {
   $("place").innerHTML = `<svg viewBox="0 0 500 126" role="img" aria-label="The score among the 406 Lung1 patients">
     ${counts.map((c, i) => c ? `<rect x="${10 + 480 / bins * i + 1}" width="${480 / bins - 2}" y="${94 - 70 * c / top}" height="${70 * c / top}" rx="1.5" fill="var(--lung1)" opacity=".45"/>` : "").join("")}
     <line x1="10" x2="490" y1="94" y2="94" stroke="var(--rest)"/>${[-1.5, -1, -.5, 0, .5, 1].map(v => `<text x="${X(v)}" y="113" text-anchor="middle">${String(v).replace("-", "−")}</text>`).join("")}
-    <line x1="${x}" x2="${x}" y1="18" y2="94" stroke="var(--ink)" stroke-width="2.5"/><text class="strong" x="${Math.min(440, Math.max(60, x))}" y="12" text-anchor="middle">this patient</text><text x="490" y="${s > .7 ? 40 : 30}" text-anchor="end">bars: Lung1</text></svg>`;
+    <line x1="${x}" x2="${x}" y1="18" y2="94" stroke="var(--ink)" stroke-width="2.5"/><text class="strong" x="${Math.min(440, Math.max(60, x))}" y="12" text-anchor="middle">${NAMES.every(n => now[n] === who.values[n]) ? "this patient" : "your values"}</text><text x="490" y="${s > .7 ? 40 : 30}" text-anchor="end">bars: Lung1</text></svg>`;
 }
 
 function showWho() {
-  $("patient").value = who ? who.id : "";
-  $("who").textContent = who ? `${COHORT[who.cohort]}, patient ${who.id}. Scan ${who.dye ? "with" : "without"} contrast dye.${who.cut ? " The body is cut off at the edge of the picture, so muscle and fat may be too low." : ""}`
-    : "Your own values, not a patient of the study.";
+  const changed = NAMES.some(n => now[n] !== who.values[n]);
+  $("who").textContent = `${who.id}, ${COHORT[who.cohort]}. Scan ${who.dye ? "with" : "without"} contrast dye.${who.cut ? " The body is cut off at the edge, so muscle and fat may be too low." : ""}`;
+  $("mine").textContent = changed ? `Values changed by you, starting from ${who.id}` : `Measured on the CT of ${who.id}`;
+  $("reset").disabled = !changed;
+}
+
+function setValues() {
+  now = { ...who.values };
+  for (const n of NAMES) $(n).value = toSlider(n, now[n]);
+  showWho(); showScore(); showScans();
 }
 
 function choose(p) {
-  who = p; now = { ...p.values };
-  for (const n of NAMES) $(n).value = toSlider(n, now[n]);
-  showWho(); showScore(); showScans();
+  who = p;
+  history.replaceState(null, "", `?patient=${p.id}${location.hash}`);
+  setValues(); mark(); showLayerText(); showScan();
 }
 
 // ---- the test ------------------------------------------------------------------------------------------------------
@@ -142,24 +225,36 @@ function showScans() {
 
 // ---- start ---------------------------------------------------------------------------------------------------------
 try {
-  study = await (await fetch("data/study.json")).json();
+  [study, scales] = await Promise.all(["data/study.json", "ct/index.json"].map(async f => (await fetch(f)).json()));
   people = study.patients.map(([cohort, id, ...v]) => ({ cohort, id, values: Object.fromEntries(study.model.map((m, i) => [m.name, v[i]])), dye: v[5], cut: v[6] }));
-  lung1Scores = people.filter(p => p.cohort === "lung1").map(p => score(study.model, p.values).score).sort((a, b) => a - b);
+  for (const p of people) p.score = score(study.model, p.values).score;
+  lung1Scores = people.filter(p => p.cohort === "lung1").map(p => p.score).sort((a, b) => a - b);
   buildFields();
   $("test-choice").innerHTML = buttons([["score", "The whole score"], ...NAMES.map(n => [n, FIELDS[n][0]])]);
   $("scan-choice").innerHTML = buttons(NAMES.map(n => [n, FIELDS[n][0]]));
   for (const b of $("test-choice").children) b.onclick = () => { testKey = b.dataset.key; showTest(); };
   for (const b of $("scan-choice").children) b.onclick = () => { scanKey = b.dataset.key; showScans(); };
-  $("patient").innerHTML = `<option value="" hidden>Your own values</option>` + Object.entries(COHORT).map(([c, name]) => {
-    const list = people.filter(p => p.cohort === c);
-    return `<optgroup label="${name} (${list.length} patients)">${list.map(p => `<option>${p.id}</option>`).join("")}</optgroup>`; }).join("");
-  $("patient").onchange = () => choose(people.find(p => p.id === $("patient").value));
-  $("random").onclick = () => { const others = people.filter(p => p !== who); choose(others[Math.floor(Math.random() * others.length)]); };
+  $("cohort").innerHTML = `<option value="">All ${people.length} patients</option>` + Object.entries(COHORT).map(([c, name]) => `<option value="${c}">${name} (${people.filter(p => p.cohort === c).length})</option>`).join("");
+  for (const id of ["cohort", "sort"]) $(id).onchange = showList;
+  $("find").oninput = showList;
+  $("find").onkeydown = e => { if (e.key === "Enter" && visible.length) choose(visible[0]); };
+  $("list").onclick = e => { const b = e.target.closest("button"); if (b) choose(people.find(p => p.id === b.dataset.id)); };
+  $("list").onkeydown = e => {
+    if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
+    e.preventDefault(); step(e.key === "ArrowDown" ? 1 : -1);
+    $("list").querySelector("[aria-current]")?.focus({ preventScroll: true });
+  };
+  $("previous").onclick = () => step(-1);
+  $("next").onclick = () => step(1);
+  $("random").onclick = () => { const others = visible.filter(p => p !== who); choose(others[Math.floor(Math.random() * others.length)]); };
+  $("reset").onclick = setValues;
   $("values").addEventListener("submit", e => e.preventDefault());
-  $("values").addEventListener("input", e => { if (e.target.type !== "range") return; now[e.target.id] = fromSlider(e.target.id, Number(e.target.value)); who = null; showWho(); showScore(); showScans(); });
+  $("values").addEventListener("input", e => { now[e.target.id] = fromSlider(e.target.id, Number(e.target.value)); showWho(); showScore(); showScans(); });
   $("table").innerHTML = `<table><thead><tr><th>Cohort</th><th>Patients</th>${NAMES.map(n => `<th>${FIELDS[n][0]}</th>`).join("")}</tr></thead><tbody>${GROUPS.map(([c, dye]) =>
     `<tr><td>${COHORT[c]}, ${dye ? "with" : "without"} dye</td><td>${valuesOf("fat", c, dye).length}</td>${NAMES.map(n => `<td>${quantile(valuesOf(n, c, dye), .5).toFixed(n === "emphysema" ? 2 : 0)}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
-  choose(people.find(p => p.id === "LUNG1-001"));
+  const asked = new URLSearchParams(location.search).get("patient");
+  who = people.find(p => p.id === asked) || people.find(p => p.id === "LUNG1-001");
+  showList(); choose(who);
   showTest();
   phone.onchange = () => { showTest(); showScans(); };
 } catch (error) {

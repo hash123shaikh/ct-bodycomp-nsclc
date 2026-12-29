@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.2.0, 29 December 2026
+
+**Added**
+- The website shows the real CT slice of every one of the 780 patients, with muscle, fat, bone and emphysema in color
+- A patient list with search, groups and order by score; buttons for previous, next and random; a link for each patient
+- Two tests: every patient has a scan, and the colored areas fit the measurements
+
+Data, model and results are the same as in 1.0.0.
+
 ## 1.1.1, 29 December 2026
 
 **Changed**

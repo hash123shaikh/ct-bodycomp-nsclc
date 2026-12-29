@@ -12,44 +12,54 @@
 <script type="module" src="app.js"></script>
 </head>
 <body>
-<a class="skip" href="#score">Skip to the score</a>
+<a class="skip" href="#patients">Skip to the patients</a>
 <header class="top">
   <strong>CT body composition</strong>
   <nav aria-label="Sections">
-    <a href="#score">The score</a><a href="#test">The test</a><a href="#scans">The scans</a>
+    <a href="#patients">Patients</a><a href="#score">Score</a><a href="#test">Test at other hospitals</a><a href="#scans">Differences between scans</a>
     <a href="https://github.com/hash123shaikh/ct-bodycomp-nsclc">Code on GitHub</a>
   </nav>
   <button id="theme" type="button">Dark</button>
 </header>
 <main>
-<section class="hero">
-  <div>
-    <h1>A CT made to look at the tumor also shows the patient</h1>
-    <p class="lead">Software measured muscle, fat, bone and emphysema on the scans of 780 people with lung cancer. One hospital's patients gave a survival score. Then the score was fixed and tested on patients from other hospitals. It did not pass.</p>
-    <p><a class="go" href="#score">Choose a real patient</a></p>
-    <div class="layers" role="group" aria-label="Show on the scan">
-      <button type="button" data-layer="muscle" aria-pressed="true">Muscle</button><button type="button" data-layer="fat" aria-pressed="false">Fat</button><button type="button" data-layer="bone" aria-pressed="false">Bone</button><button type="button" data-layer="lung" aria-pressed="false">Emphysema</button>
-    </div>
-    <p id="layer-text" aria-live="polite"></p>
+<section class="intro">
+  <h1>A CT made to look at the tumor also shows the patient</h1>
+  <p class="lead">Choose one of 780 real people with lung cancer. See their scan, what the software measured on it, and the survival score that follows.</p>
+</section>
+
+<section id="patients" class="bench" aria-label="Choose a patient and see the scan">
+  <div class="list">
+    <h2><span class="step">1</span> Choose a patient</h2>
+    <label for="cohort">Group</label>
+    <select id="cohort"></select>
+    <label for="find">Number</label>
+    <input id="find" type="search" placeholder="for example 037" autocomplete="off">
+    <label for="sort">Order</label>
+    <select id="sort"><option value="id">Patient number</option><option value="up">Lowest score first</option><option value="down">Highest score first</option></select>
+    <p id="count" class="soft small" aria-live="polite"></p>
+    <ul id="list" aria-label="Patients"></ul>
   </div>
-  <figure class="ct">
-    <div class="stack"><img src="ct.jpg" width="900" height="558" alt="CT slice through the upper chest of patient LUNG1-001"><img src="layer-muscle.png" data-for="muscle" alt=""><img src="layer-fat.png" data-for="fat" alt="" hidden><img src="layer-bone.png" data-for="bone" alt="" hidden><img src="layer-lung.png" data-for="lung" alt="" hidden></div>
-    <figcaption class="soft small">Real scan of patient LUNG1-001, always the same example, at the fourth thoracic vertebra (T4). As in radiology, the patient's right is on the left.</figcaption>
-  </figure>
+  <div class="viewer">
+    <h2><span class="step">2</span> See the scan</h2>
+    <div class="walk"><button type="button" id="previous">Previous</button><button type="button" id="next">Next</button><button type="button" id="random">Random</button><p id="who" aria-live="polite"></p></div>
+    <div class="stack"><canvas id="ct" width="720" height="450" role="img" aria-label="CT slice"></canvas><p id="wait" hidden>Loading the scan</p><span id="scale"></span></div>
+    <div class="layers" role="group" aria-label="Show on the scan">
+      <button type="button" data-layer="muscle" aria-pressed="true">Muscle</button><button type="button" data-layer="fat" aria-pressed="true">Fat</button><button type="button" data-layer="bone" aria-pressed="true">Bone</button><button type="button" data-layer="lung" aria-pressed="true">Emphysema</button><button type="button" id="plain">Plain scan</button>
+    </div>
+    <p id="layer-text" class="small" aria-live="polite"></p>
+    <p class="soft small">One slice at the fourth thoracic vertebra (T4). As in radiology, the patient's right is on the left. Software made the colors, and it can be wrong, for example where a tumor touches the chest wall. <a href="#score">Go to this patient's score</a></p>
+  </div>
 </section>
 
 <section id="score" aria-labelledby="score-title">
-  <h2 id="score-title">Choose a real patient and see the score</h2>
+  <h2 id="score-title"><span class="step">3</span> Read the score</h2>
   <p class="note"><strong>This page explains a study. It is not medical advice.</strong> The score did not pass its test at other hospitals, so it cannot tell how long anyone will live.</p>
   <div class="tool">
     <form id="values" autocomplete="off">
-      <div class="pick">
-        <label for="patient">Real patient (780 in the list)</label>
-        <select id="patient"></select><button type="button" id="random">Random patient</button>
-      </div>
-      <p id="who" aria-live="polite"></p>
+      <p id="mine"></p>
       <div id="fields"></div>
-      <p class="soft small">These are the measurements from this patient's own CT. Move a slider to ask "what if?". The thin line on each slider is the Lung1 average.</p>
+      <p class="soft small">Move a slider to ask "what if?". The thin line on each slider is the Lung1 average.</p>
+      <button type="button" id="reset" disabled>Back to the patient's own values</button>
       <p id="mini" aria-hidden="true"></p>
     </form>
     <div id="result">
@@ -85,7 +95,7 @@
 </section>
 </main>
 <footer>
-  <p>By Hasan Shaikh. Scans and patients: <a href="https://doi.org/10.7937/K9/TCIA.2015.PF0M9REI">NSCLC-Radiomics (Lung1)</a>, CC BY-NC 3.0, <a href="https://doi.org/10.7937/K9/TCIA.2017.7hs46erv">NSCLC Radiogenomics</a>, CC BY 3.0, and <a href="https://doi.org/10.7937/tcia.2019.30ilqfcl">ACRIN-NSCLC-FDG-PET (ACRIN 6668)</a>, CC BY 3.0, from The Cancer Imaging Archive. The CT picture is cropped and colored by us. Measured with <a href="https://github.com/wasserth/TotalSegmentator">TotalSegmentator</a>.</p>
+  <p>By Hasan Shaikh. Scans and patients: <a href="https://doi.org/10.7937/K9/TCIA.2015.PF0M9REI">NSCLC-Radiomics (Lung1)</a>, CC BY-NC 3.0, <a href="https://doi.org/10.7937/K9/TCIA.2017.7hs46erv">NSCLC Radiogenomics</a>, CC BY 3.0, and <a href="https://doi.org/10.7937/tcia.2019.30ilqfcl">ACRIN-NSCLC-FDG-PET (ACRIN 6668)</a>, CC BY 3.0, from The Cancer Imaging Archive. The CT pictures are cropped, made smaller and colored by us. Measured with <a href="https://github.com/wasserth/TotalSegmentator">TotalSegmentator</a>.</p>
   <p>Patients are shown by their public archive number. Measurements, model and pictures: CC BY-NC 4.0. What you do here stays in your browser. <a href="https://github.com/hash123shaikh/ct-bodycomp-nsclc#readme">Read the full study</a>.</p>
 </footer>
 </body>
