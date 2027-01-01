@@ -32,6 +32,7 @@
   <p class="lead">Choose one of 780 real people with lung cancer. See their scan, what the software measured on it, and the survival score that follows.</p>
 </section>
 
+<p class="opening" data-in="patients">A CT scan is a stack of X-ray slices through the body. Doctors order it to look at the tumor, but the same pictures show muscle, fat, bone and lung tissue. This page starts at the beginning of the study. What can software measure on one ordinary chest scan, without anyone drawing on it by hand?</p>
 <section id="patients" data-in="patients" class="bench" aria-label="Choose a patient and see the scan">
   <div class="list">
     <h2>Choose a patient</h2>
@@ -54,7 +55,23 @@
     <p class="soft small">One slice at the fourth thoracic vertebra (T4). As in radiology, the patient's right is on the left. Software made the colors, and it can be wrong, for example where a tumor touches the chest wall. <a href="#score">Go to this patient's score</a></p>
   </div>
 </section>
+<section class="explain" data-in="patients" aria-label="Explanation">
+  <div>
+    <article><h3>What you can do here</h3><p>The page opens with patient LUNG1-001. Type a number in the search box, click a name in the list, or use Previous, Next and Random. Filter and sort lets you show one of the three patient groups (Lung1, Radiogenomics or ACRIN 6668), or order the patients from lowest to highest score. The number beside each name is that patient's score, which the next page explains. Below the scan, four buttons switch the colors on and off, and Plain scan removes them all so that you can compare.</p></article>
+    <article><h3>What the colors mean</h3><p>Red is muscle, yellow is fat under the skin and on the chest wall, and green is the inner part of the vertebra. Blue draws the edge of the lungs and marks very dark spots inside them, counted as emphysema. Three of them use fixed brightness limits: muscle from −29 to +150 HU, fat from −190 to −30 HU, emphysema below −950 HU. Where the tumor has been outlined, the tumor and 5 mm around it are left out of the emphysema count.</p></article>
+    <article><h3>How it was made</h3><p>The program TotalSegmentator, version 2.18.0, outlined the organs and tissues on 873 scans. Nobody corrected an outline by hand. Of these, 780 patients could be analyzed: 406 from Lung1 in the Netherlands, 202 from Radiogenomics and 172 from ACRIN 6668, both in the USA. Muscle and fat are measured on the one slice you see. Bone is averaged over the thoracic vertebrae that are fully in the scan, and emphysema is measured in the whole lungs.</p></article>
+    <article><h3>Keep in mind</h3><p>The outlines were compared with hand-drawn ones only in Lung1, and only for organs: the typical (median) overlap, called Dice, where 1 is perfect, was 0.97 for the lungs and 0.82 for the heart. Muscle and fat had no hand-drawn outlines to compare with. In 156 of the 780 scans the body touches the edge of the picture, so some muscle and fat may be missing; the line above the scan tells you when. The website contains no survival data for single patients.</p></article>
+  </div>
+  <dl>
+    <div><dt>HU (Hounsfield unit)</dt><dd>The brightness scale of CT: air is about −1000, water is 0, muscle is roughly +30 to +60, and bone is higher.</dd></div>
+    <div><dt>Emphysema</dt><dd>Lung disease in which the walls of the small air sacs are destroyed, so parts of the lung look darker than normal on CT.</dd></div>
+    <div><dt>T4</dt><dd>The fourth of the twelve chest vertebrae, used here because it lies inside almost every chest CT.</dd></div>
+    <div><dt>Muscle brightness</dt><dd>How light the muscle looks on the scan; darker muscle contains more fat.</dd></div>
+    <div><dt>Contrast dye</dt><dd>A fluid containing iodine, given into a vein, that makes blood look brighter on the scan.</dd></div>
+  </dl>
+</section>
 
+<p class="opening" data-in="score">The first page gave five measurements for one patient. This page shows how the study turned them into a single number, and how much each one contributes. The rule was learned from the 406 Lung1 patients only and was fixed on December 23, 2026.</p>
 <section id="score" data-in="score" aria-labelledby="score-title">
   <h2 id="score-title">Read the score</h2>
   <p class="note"><strong>This page explains a study. It is not medical advice.</strong> The score did not pass its test at other hospitals, so it cannot tell how long anyone will live.</p>
@@ -78,24 +95,69 @@
     </div>
   </div>
 </section>
+<section class="explain" data-in="score" aria-label="Explanation">
+  <div>
+    <article><h3>What you can do here</h3><p>The five sliders start at the values measured on the scan you chose. Move one and the score, the bars and the vertical line in the small chart change at once. For example, 34 cm² less muscle area, which is one standard deviation in Lung1, raises the score by 0.15. The button under the sliders brings back the patient's own values. The emphysema slider moves in finer steps at the low end, because the model uses the logarithm of the percentage.</p></article>
+    <article><h3>How to read it</h3><p>A higher score means a higher predicted risk of death. Under the number, the blue bars show how the scores of the Lung1 patients are spread, and the vertical line shows where this score falls. In the lower chart, orange bars to the right raise the score and blue bars to the left lower it. If a bar would be longer than 0.25, all bars shrink to fit, so compare the printed numbers when you move from one patient to another.</p></article>
+    <article><h3>How it was made</h3><p>A Cox survival model in Lung1 already knew age, sex, stage (how far the cancer has spread), tumor type, tumor volume and contrast dye. Then the five measurements were added. Their weights per standard deviation are −0.153 for muscle area, −0.143 for muscle brightness, −0.117 for bone, −0.058 for emphysema and −0.055 for fat. All are negative, so a value above the Lung1 average always lowers the score. For emphysema this does not mean that lung damage protects anyone. The five weighted distances from the average are simply added up.</p></article>
+    <article><h3>What we found, and what to keep in mind</h3><p>Together the five measurements improved the Lung1 model (p = 0.0046), but only a little: the C-index, corrected for optimism, rose from 0.584 to 0.597. No single measurement reached p below 0.05. The score covers only the five scan measurements, not age, stage or tumor size. Moving a slider changes the arithmetic, not a person: the study did not test whether gaining muscle or bone would change anyone's survival.</p></article>
+  </div>
+  <dl>
+    <div><dt>Standard deviation (SD)</dt><dd>A measure of how much patients usually differ from the average; it puts measurements in different units on one scale.</dd></div>
+    <div><dt>Cox model</dt><dd>A standard statistical method that links patient features to the risk of death over time.</dd></div>
+    <div><dt>C-index</dt><dd>The share of patient pairs in which the model gives the higher risk to the person who dies first: 0.5 is chance and 1 is perfect.</dd></div>
+    <div><dt>Corrected for optimism</dt><dd>Adjusted downward because a model always looks better on the patients it was built from.</dd></div>
+    <div><dt>p-value</dt><dd>How often chance alone would give a result at least this strong if there were no real effect.</dd></div>
+  </dl>
+</section>
 
+<p class="opening" data-in="test">A score often looks good on the patients it was built from. The real question is whether it still works for other patients, at other hospitals, without any adjustment. This page shows that test for the score you just used, and the answer is no: it did not pass in either group.</p>
 <section id="test" data-in="test" aria-labelledby="test-title">
   <h2 id="test-title">The same score meets new patients</h2>
-  <p class="lead">To pass, a higher score had to go with a higher risk of death (hazard ratio above 1), with p below 0.05. Nothing could be changed after the score was fixed. Choose the whole score or one measurement.</p>
+  <p class="lead">To pass, a higher score had to go with a higher risk of death (hazard ratio above 1), with p below 0.05. The score could not be changed after it was fixed. Choose the whole score or one measurement.</p>
   <div class="choice" id="test-choice" role="group" aria-label="What to show"></div>
   <p id="test-text" class="say" aria-live="polite"></p>
   <figure id="test-chart"></figure>
   <p class="soft small">Dot: hazard ratio. Line: 95% confidence interval. If the line crosses 1, the data fit both a higher and a lower risk. ACRIN 6668 is the only blind test: the Radiogenomics outcomes had been analyzed before the score was fixed.</p>
 </section>
+<section class="explain" data-in="test" aria-label="Explanation">
+  <div>
+    <article><h3>What you can do here</h3><p>The first button, The whole score, shows the test that decides the result. The other five buttons show one measurement at a time and add Lung1 as a third row, to show whether it points the same way in each group. These five views do not change the verdict. A dot left of the dashed line means that a higher value goes with a lower risk of death; a dot right of it, with a higher risk. The hazard ratio and its interval are printed with each row.</p></article>
+    <article><h3>How it was tested</h3><p>Each patient's score was calculated with the Lung1 weights, averages and standard deviations, all unchanged. In each new group the score was then added to a clinical model made for that group, including contrast dye. This asks a fair question: does the score add anything to what the doctors already know? The rule for success was written down before the ACRIN 6668 outcomes were analyzed, and that test was run once.</p></article>
+    <article><h3>What we found</h3><p>In Radiogenomics the hazard ratio was 2.45, interval 0.83 to 7.25. In ACRIN 6668 it was 0.69, interval 0.34 to 1.40, so there a higher score did not go with higher risk. Both intervals include 1, so neither shows a clear effect. Adding the score hardly changed the C-index: 0.717 to 0.718, and 0.606 to 0.611. Muscle area, muscle brightness and fat pointed the same way in all three groups. Bone pointed the other way in both new groups, and it has the third-largest weight in the score.</p></article>
+    <article><h3>Keep in mind</h3><p>The score stayed fixed, but the rule for choosing ACRIN 6668 scans was changed afterward, on December 23 and 24, 2026, before its outcomes were analyzed. Radiogenomics, with 63 deaths, had only a 31% chance (power, calculated later) of detecting an effect 80% as strong as in Lung1; ACRIN 6668, with 132, had 63%, so it is more informative. Treatments differed: mainly radiotherapy in Lung1, surgery in Radiogenomics, chemotherapy with radiotherapy in ACRIN 6668. A failed test does not prove that body composition is unimportant.</p></article>
+  </div>
+  <dl>
+    <div><dt>Hazard ratio</dt><dd>How the risk of death changes when a value goes up by one step: 1 means no change, 2 means double, 0.5 means half.</dd></div>
+    <div><dt>95% confidence interval</dt><dd>The range of values that fit the data reasonably well; a wide range means an uncertain result.</dd></div>
+    <div><dt>Blind test</dt><dd>A test in which the score and the rule for success are fixed before anyone analyzes the outcomes of the new patients.</dd></div>
+    <div><dt>Power</dt><dd>The chance that a test detects an effect of a given size if that effect is real.</dd></div>
+  </dl>
+</section>
 
+<p class="opening" data-in="scans">The score did not pass at the other hospitals. One possible reason is that the same software reads different numbers from different kinds of scans. This page compares the five measurements in all 780 patients, by group and by contrast dye.</p>
 <section id="scans" data-in="scans" aria-labelledby="scans-title">
   <h2 id="scans-title">The scans are different too</h2>
-  <p class="lead">A CT number depends on the patient, but also on how the scan was made. Here are all 780 patients, split by contrast dye. The dashed line shows the patient you chose.</p>
+  <p class="lead">A CT number depends on the patient, but also on how the scan was made. Here are all 780 patients, split by contrast dye. The dashed line shows the values you chose with the sliders of the score.</p>
   <div class="choice" id="scan-choice" role="group" aria-label="Measurement"></div>
   <p id="scan-text" class="say" aria-live="polite"></p>
   <figure id="scan-chart"></figure>
   <p class="soft small">Each dot is one patient; the thick mark is the median. The groups hold different people, so the dye may not be the only reason for a difference, and this does not prove why the score failed.</p>
   <details><summary>Show the medians as a table</summary><div id="table" class="scroll"></div></details>
+</section>
+<section class="explain" data-in="scans" aria-label="Explanation">
+  <div>
+    <article><h3>What you see</h3><p>Five buttons choose the measurement. The chart has six rows: each of the three groups, without and with contrast dye, and the number of scans in brackets. Blue dots are Lung1, purple dots are Radiogenomics and orange dots are ACRIN 6668. The dashed line follows your sliders, so it moves if you changed the values on the score page. For emphysema the axis is logarithmic, because most values are small and a few are very large. Dots are spread up and down only to keep them apart.</p></article>
+    <article><h3>What we found</h3><p>Muscle looked brighter with dye in every group: the median went from 33 to 42 HU in Lung1, from 44 to 52 in Radiogenomics and from 37 to 41 in ACRIN 6668. The score reads brighter muscle as lower risk, so dye could make a patient look healthier than they are. Bone was not consistent: it was brighter with dye in Lung1 (147 to 178 HU) and ACRIN 6668 (197 to 205), but darker in Radiogenomics (202 to 183). Therefore one simple correction for dye would not fit all groups.</p></article>
+    <article><h3>More than dye</h3><p>The median slice was 3 mm in Lung1, 1.25 mm in Radiogenomics and 5 mm in ACRIN 6668. Where the image filter was known, sharp filters made up 52% of Radiogenomics scans, 1% in ACRIN 6668 and none in Lung1. Sharp images carry more noise (random grain), which can push healthy lung below the emphysema limit. In Radiogenomics, sharp images showed far more emphysema than smooth ones. The other groups had almost no sharp images, and medium filters did not show this, so the filter alone may not explain it.</p></article>
+    <article><h3>Keep in mind</h3><p>Two Lung1 patients show the problem. LUNG1-208, without dye, and LUNG1-037, with dye, have almost the same muscle area, 170 and 167 cm², but their muscle measures 33 and 43 HU. Nobody can tell from two different people whether the second has leaner muscle or whether the dye made it brighter. Only scanning the same person both ways could settle it. Before a hospital uses a score like this, it should be checked on that hospital's own scanners.</p></article>
+  </div>
+  <dl>
+    <div><dt>Median</dt><dd>The middle value: half of the patients are below it and half are above it.</dd></div>
+    <div><dt>Image filter (kernel)</dt><dd>The setting that turns raw scanner data into a picture: soft filters give smooth images, sharp filters give crisp edges and more noise.</dd></div>
+    <div><dt>Slice thickness</dt><dd>How much of the body, from top to bottom, is combined into one CT picture.</dd></div>
+    <div><dt>Logarithmic axis</dt><dd>A scale on which equal steps multiply the value instead of adding to it, so small and large values fit in one chart.</dd></div>
+  </dl>
 </section>
 </main>
 <script src="steps.js"></script>
