@@ -21,10 +21,10 @@
   <button id="theme" type="button">Dark</button>
 </header>
 <nav class="steps" aria-label="Steps"><ol>
-  <li><a href="#patients"><b>1</b><span>Patient</span></a></li>
-  <li><a href="#score"><b>2</b><span>Score</span></a></li>
-  <li><a href="#test"><b>3</b><span>New hospitals</span></a></li>
-  <li><a href="#scans"><b>4</b><span>Scan types</span></a></li>
+  <li><a href="#patients"><b>1</b><span>Choose a patient</span></a></li>
+  <li><a href="#score"><b>2</b><span>Read the score</span></a></li>
+  <li><a href="#test"><b>3</b><span>Test at other hospitals</span></a></li>
+  <li><a href="#scans"><b>4</b><span>Differences between scans</span></a></li>
 </ol></nav>
 <main>
 <section class="intro" data-in="patients">
@@ -51,12 +51,12 @@
       <button type="button" data-layer="muscle" aria-pressed="true">Muscle</button><button type="button" data-layer="fat" aria-pressed="true">Fat</button><button type="button" data-layer="bone" aria-pressed="true">Bone</button><button type="button" data-layer="lung" aria-pressed="true">Emphysema</button><button type="button" id="plain">Plain scan</button>
     </div>
     <p id="layer-text" class="small" aria-live="polite"></p>
-    <details class="more"><summary>About this picture</summary><p class="soft small">One slice at the fourth thoracic vertebra (T4). As in radiology, the patient's right is on the left. Software made the colors, and it can be wrong, for example where a tumor touches the chest wall.</p></details>
+    <p class="soft small">One slice at the fourth thoracic vertebra (T4). As in radiology, the patient's right is on the left. Software made the colors, and it can be wrong, for example where a tumor touches the chest wall. <a href="#score">Go to this patient's score</a></p>
   </div>
 </section>
 
 <section id="score" data-in="score" aria-labelledby="score-title">
-  <h2 id="score-title">Read this patient's score</h2>
+  <h2 id="score-title">Read the score</h2>
   <p class="note"><strong>This page explains a study. It is not medical advice.</strong> The score did not pass its test at other hospitals, so it cannot tell how long anyone will live.</p>
   <div class="tool">
     <form id="values" autocomplete="off">
@@ -74,7 +74,7 @@
       <h3>What each measurement adds</h3>
       <div id="parts"></div>
       <p class="key small"><span class="up">raises the score</span><span class="down">lowers the score</span></p>
-      <details class="more"><summary>How to read the bars</summary><p class="soft small">Each bar is the weight of the measurement times its distance from the Lung1 average. On average, a Lung1 patient has a score of 0. More emphysema lowers the score a little: that was unexpected, and the uncertainty is large.</p></details>
+      <p class="soft small">Each bar is the weight of the measurement times its distance from the Lung1 average. On average, a Lung1 patient has a score of 0. More emphysema lowers the score a little: that was unexpected, and the uncertainty is large.</p>
     </div>
   </div>
 </section>
@@ -85,7 +85,7 @@
   <div class="choice" id="test-choice" role="group" aria-label="What to show"></div>
   <p id="test-text" class="say" aria-live="polite"></p>
   <figure id="test-chart"></figure>
-  <details class="more"><summary>How to read this chart</summary><p class="soft small">Dot: hazard ratio. Line: 95% confidence interval. If the line crosses 1, the data fit both a higher and a lower risk. ACRIN 6668 is the only blind test: the Radiogenomics outcomes had been analyzed before the score was fixed.</p></details>
+  <p class="soft small">Dot: hazard ratio. Line: 95% confidence interval. If the line crosses 1, the data fit both a higher and a lower risk. ACRIN 6668 is the only blind test: the Radiogenomics outcomes had been analyzed before the score was fixed.</p>
 </section>
 
 <section id="scans" data-in="scans" aria-labelledby="scans-title">
@@ -94,7 +94,7 @@
   <div class="choice" id="scan-choice" role="group" aria-label="Measurement"></div>
   <p id="scan-text" class="say" aria-live="polite"></p>
   <figure id="scan-chart"></figure>
-  <details class="more"><summary>How to read this chart</summary><p class="soft small">Each dot is one patient; the thick mark is the median. The groups hold different people, so the dye may not be the only reason for a difference, and this does not prove why the score failed.</p></details>
+  <p class="soft small">Each dot is one patient; the thick mark is the median. The groups hold different people, so the dye may not be the only reason for a difference, and this does not prove why the score failed.</p>
   <details><summary>Show the medians as a table</summary><div id="table" class="scroll"></div></details>
 </section>
 </main>
