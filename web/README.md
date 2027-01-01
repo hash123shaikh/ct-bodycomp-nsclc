@@ -7,13 +7,14 @@ The fixed score is computed in the visitor's browser. There is no server, and no
 | File | What it holds |
 |---|---|
 | `index.html`, `style.css`, `theme.js` | the page, its look, light and dark |
+| `steps.js`, `steps.css` | one numbered step at a time, with Back and Next; fonts and colors of the portfolio. Without JavaScript all steps are on one page |
 | `app.js` | sliders, charts and texts |
 | `model.js` | the fixed score, as in [`model.py`](../src/ctbodycomp/model.py) |
 | `data/study.json` | the model, the reported test results, and for each of the 780 patients the public TCIA number, five measurements, contrast dye and whether the body is cut off at the image edge; no outcomes |
 | `ct/ID.webp` | the real CT slice of each of the 780 patients, at the middle of T4 |
 | `ct/ID.png` | what the software found on it, by the study's own limits; values added up per pixel and multiplied by 16: 1 muscle, 2 fat, 4 vertebra, 8 lung outline and emphysema |
 | `ct/index.json` | width of each picture in mm |
-| `fonts/` | Schibsted Grotesk (SIL Open Font License) |
+| `fonts/` | Source Serif 4, Source Sans 3 and Schibsted Grotesk (SIL Open Font License) |
 
 **Look at it:** `python -m http.server 8080 --directory web`, then open <http://localhost:8080>.
 
